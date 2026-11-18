@@ -19,6 +19,7 @@ public class ZombieStats : MonoBehaviour, IDamageable
     private bool m_damageEnabled = true;
     private bool m_deathRaised;
 
+    public ZombieScriptableObject Data => m_zombieData;
     public float CurrentHealth => m_currentHealth;
     public float MaxHealth => m_runtimeMaxHealth;
     public float MoveSpeed => m_runtimeMoveSpeed;

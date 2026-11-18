@@ -397,7 +397,7 @@ Terrain:
   m_TreeCrossFadeLength: 5
   m_TreeMaximumFullLODCount: 50
   m_DetailObjectDistance: 130
-  m_DetailObjectDensity: 1
+  m_DetailObjectDensity: 0.16
   m_HeightmapPixelError: 5
   m_SplatMapDistance: 1000
   m_HeightmapMinimumLODSimplification: 0
@@ -457,13 +457,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
   m_SerializedVersion: 0
   m_AgentTypeID: 0
-  m_CollectObjects: 0
+  m_CollectObjects: 2
   m_Size: {x: 10, y: 10, z: 10}
   m_Center: {x: 0, y: 2, z: 0}
   m_LayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_UseGeometry: 0
+  m_UseGeometry: 1
   m_DefaultArea: 0
   m_GenerateLinks: 0
   m_IgnoreNavMeshAgent: 1
@@ -1172,6 +1172,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: RiflePickup
       objectReference: {fileID: 0}
+    - target: {fileID: 5161425765836639380, guid: 34f2c6357963c7a4d9c2711009650eeb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8737287876871061761, guid: 34f2c6357963c7a4d9c2711009650eeb, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.069748
@@ -1616,7 +1620,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6502819831603285025, guid: e62a92af76ad5d542aa6053c1b85171a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 256.1
+      value: 261.1
       objectReference: {fileID: 0}
     - target: {fileID: 6502819831603285025, guid: e62a92af76ad5d542aa6053c1b85171a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4580,7 +4584,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3762130176197513039, guid: 585ece814c3aaca4289831e670ab538e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 247.02615
+      value: 240.02615
       objectReference: {fileID: 0}
     - target: {fileID: 3762130176197513039, guid: 585ece814c3aaca4289831e670ab538e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4642,7 +4646,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3762130176197513039, guid: 585ece814c3aaca4289831e670ab538e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 247.02615
+      value: 240.02615
       objectReference: {fileID: 0}
     - target: {fileID: 3762130176197513039, guid: 585ece814c3aaca4289831e670ab538e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5394,7 +5398,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3889828901477873715, guid: b673e78b6ab8a4d4ea5d2119b6724883, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 228.32535
+      value: 222.32535
       objectReference: {fileID: 0}
     - target: {fileID: 3889828901477873715, guid: b673e78b6ab8a4d4ea5d2119b6724883, type: 3}
       propertyPath: m_LocalRotation.w
@@ -6445,6 +6449,10 @@ PrefabInstance:
     - target: {fileID: 26882092510226227, guid: 98a4bcdb9b255ab43ab0ee1c53abd39f, type: 3}
       propertyPath: m_Name
       value: ShotgunPickup
+      objectReference: {fileID: 0}
+    - target: {fileID: 26882092510226227, guid: 98a4bcdb9b255ab43ab0ee1c53abd39f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8024415167301585951, guid: 98a4bcdb9b255ab43ab0ee1c53abd39f, type: 3}
       propertyPath: m_LocalPosition.x

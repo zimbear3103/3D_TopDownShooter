@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -25,6 +26,7 @@ public class GamePlayController : Singleton<GamePlayController>
 
     [Header("Session References")]
     [SerializeField] private ZombieSpawner m_zombieSpawner;
+    [SerializeField] private LootDropController m_lootDropController;
 
     [Header("Game State")]
     [SerializeField, ReadOnly] private GameStateType m_gameState = GameStateType.None;
@@ -35,10 +37,12 @@ public class GamePlayController : Singleton<GamePlayController>
     private GameStateType m_settingReturnState = GameStateType.None;
     private PlayerStats m_subscribedPlayerStats;
     private ZombieSpawner m_subscribedSpawner;
+    private Action<ZombieController> m_killedHandler;
     private Coroutine m_resultCoroutine;
     private string m_runName;
     private string m_runScoreKey;
     private float m_remainingTime;
+    private float m_runDuration;
     private float m_savedTimeScale = 1f;
     private int m_killCount;
     private int m_runVersion;
@@ -136,7 +140,8 @@ public class GamePlayController : Singleton<GamePlayController>
 
         m_zombieSpawner.SetGameplayEnabled(false);
         SubscribeRuntimeEvents();
-        m_remainingTime = level.SurvivalDuration;
+        m_runDuration = level.SurvivalDuration;
+        m_remainingTime = m_runDuration;
         m_runName = level.LevelName;
         m_runScoreKey = $"level_{level.LevelId}";
         m_killCount = 0;
@@ -145,6 +150,7 @@ public class GamePlayController : Singleton<GamePlayController>
         LastRunResult = default;
 
         m_isRunActive = true;
+        m_lootDropController?.BeginRun(m_playerController, m_zombieSpawner, m_runVersion);
         // MainStateManager shows the HUD before the next gameplay tick opens input and spawning.
         SetGameState(GameStateType.Playing);
         error = null;
@@ -198,11 +204,15 @@ public class GamePlayController : Singleton<GamePlayController>
         if (m_subscribedSpawner != m_zombieSpawner)
         {
             if (m_subscribedSpawner != null)
-                m_subscribedSpawner.ZombieKilled -= OnZombieKilled;
+                m_subscribedSpawner.ZombieKilled -= m_killedHandler;
 
             m_subscribedSpawner = m_zombieSpawner;
             if (m_subscribedSpawner != null)
-                m_subscribedSpawner.ZombieKilled += OnZombieKilled;
+            {
+                int runVersion = m_runVersion;
+                m_killedHandler = zombie => OnZombieKilled(zombie, runVersion);
+                m_subscribedSpawner.ZombieKilled += m_killedHandler;
+            }
         }
     }
 
@@ -216,9 +226,10 @@ public class GamePlayController : Singleton<GamePlayController>
 
         if (m_subscribedSpawner != null)
         {
-            m_subscribedSpawner.ZombieKilled -= OnZombieKilled;
+            m_subscribedSpawner.ZombieKilled -= m_killedHandler;
             m_subscribedSpawner = null;
         }
+        m_killedHandler = null;
     }
 
     private void OnPlayerDied()
@@ -229,9 +240,9 @@ public class GamePlayController : Singleton<GamePlayController>
         m_resultCoroutine = StartCoroutine(PlayerLose(m_playerDeadWaitingTime));
     }
 
-    private void OnZombieKilled(ZombieController zombie)
+    private void OnZombieKilled(ZombieController zombie, int runVersion)
     {
-        if (m_isRunActive && !m_resultResolved)
+        if (m_runVersion == runVersion && m_isRunActive && !m_resultResolved)
             m_killCount++;
     }
 
@@ -328,6 +339,7 @@ public class GamePlayController : Singleton<GamePlayController>
         }
 
         m_remainingTime = Mathf.Max(0f, m_remainingTime - Time.deltaTime);
+        m_lootDropController?.UpdateRunTime(m_runDuration - m_remainingTime);
         if (m_remainingTime > 0f)
             return;
 
@@ -490,7 +502,9 @@ public class GamePlayController : Singleton<GamePlayController>
 
         m_resultResolved = true;
         m_isRunActive = false;
+        m_lootDropController?.EndRun();
         SetGameplayEnabled(false);
+        OnGetUIIngame()?.ClearAmmoPickup();
         m_zombieSpawner?.EndRun();
         RestoreTimeScale();
         RecordRunResult(isWin);
@@ -666,7 +680,9 @@ public class GamePlayController : Singleton<GamePlayController>
     public void OnFreeData()
     {
         CancelDelayedCallbacks();
+        m_lootDropController?.EndRun();
         SetGameplayEnabled(false);
+        OnGetUIIngame()?.ClearAmmoPickup();
 
         if (SoundManager.HasInstance)
             SoundManager.Instance.StopAllGameplaySounds();

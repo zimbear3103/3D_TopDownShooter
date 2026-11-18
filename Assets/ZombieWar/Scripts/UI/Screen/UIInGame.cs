@@ -6,6 +6,8 @@ using Utility;
 
 public class UIInGame : UIScreen
 {
+    private const float m_ammoPickupDisplayDuration = 1.5f;
+
     [Header("Top UI")]
     [SerializeField] private Button m_settingButton;
     [SerializeField] private TextMeshProUGUI m_timerText;
@@ -14,6 +16,7 @@ public class UIInGame : UIScreen
     [SerializeField] private TextMeshProUGUI m_gunText;
     [SerializeField] private TextMeshProUGUI m_statsText;
     [SerializeField] private TextMeshProUGUI m_playerHealthText;
+    [SerializeField] private TextMeshProUGUI m_ammoPickupText;
     [Header("Gameplay Actions")]
     [SerializeField] private Button m_bombButton;
     [SerializeField] private Button m_swapButton;
@@ -22,10 +25,11 @@ public class UIInGame : UIScreen
     private WeaponController m_displayedWeapon;
     private WeaponKind? m_displayedWeaponKind;
     private int m_displayedAmmoInMagazine;
-    private int m_displayedTotalAmmo;
+    private int m_displayedReserveAmmo;
     private int m_displayedBombCount;
     private int m_displayedRemainingSeconds;
     private float m_displayedHealth;
+    private float m_ammoPickupDisplayUntil;
 
     private void OnEnable()
     {
@@ -50,6 +54,8 @@ public class UIInGame : UIScreen
     private void LateUpdate()
     {
         RefreshHud();
+        if (m_ammoPickupDisplayUntil > 0f && Time.time >= m_ammoPickupDisplayUntil)
+            ClearAmmoPickup();
     }
 
     private void OnDisable()
@@ -62,6 +68,23 @@ public class UIInGame : UIScreen
             m_swapButton.onClick.RemoveListener(OnSwapButtonPressed);
         if (m_reloadButton != null)
             m_reloadButton.onClick.RemoveListener(OnReloadButtonPressed);
+        ClearAmmoPickup();
+    }
+
+    public void ShowAmmoPickup(WeaponKind kind, int acceptedRounds)
+    {
+        if (m_ammoPickupText == null || acceptedRounds <= 0 || !isActiveAndEnabled)
+            return;
+
+        m_ammoPickupText.text = $"Picked up {acceptedRounds} {kind} ammo";
+        m_ammoPickupDisplayUntil = Time.time + m_ammoPickupDisplayDuration;
+    }
+
+    internal void ClearAmmoPickup()
+    {
+        m_ammoPickupDisplayUntil = 0f;
+        if (m_ammoPickupText != null)
+            m_ammoPickupText.text = string.Empty;
     }
 
     private void RefreshHud(bool force = false)
@@ -72,7 +95,7 @@ public class UIInGame : UIScreen
         WeaponScriptableObject weaponData = weapon != null ? weapon.Data : null;
         WeaponKind? weaponKind = weaponData != null ? weaponData.Kind : (WeaponKind?)null;
         int ammoInMagazine = weapon != null ? weapon.AmmoInMagazine : 0;
-        int totalAmmo = weapon != null ? weapon.TotalAmmo : 0;
+        int reserveAmmo = weapon != null ? weapon.ReserveAmmo : 0;
         int bombCount = player != null ? player.BombCount : 0;
         PlayerStats playerStats = player != null ? player.Stats : null;
         float health = playerStats != null ? playerStats.CurrentHealth : 0f;
@@ -91,10 +114,10 @@ public class UIInGame : UIScreen
         }
 
         if (force || ammoInMagazine != m_displayedAmmoInMagazine ||
-            totalAmmo != m_displayedTotalAmmo || bombCount != m_displayedBombCount)
+            reserveAmmo != m_displayedReserveAmmo || bombCount != m_displayedBombCount)
         {
             if (m_statsText != null)
-                m_statsText.text = $"{ammoInMagazine}/{totalAmmo} Bomb: {bombCount}";
+                m_statsText.text = $"{ammoInMagazine}/{reserveAmmo} Bomb: {bombCount}";
         }
 
         if (force || health != m_displayedHealth)
@@ -106,7 +129,7 @@ public class UIInGame : UIScreen
         m_displayedWeapon = weapon;
         m_displayedWeaponKind = weaponKind;
         m_displayedAmmoInMagazine = ammoInMagazine;
-        m_displayedTotalAmmo = totalAmmo;
+        m_displayedReserveAmmo = reserveAmmo;
         m_displayedBombCount = bombCount;
         m_displayedRemainingSeconds = remainingSeconds;
         m_displayedHealth = health;
