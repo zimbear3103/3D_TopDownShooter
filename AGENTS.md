@@ -2,11 +2,11 @@
 
 ## Project Structure & Module Organization
 
-- `Assets/ZombieWar/Scripts/` contains C# code grouped into `Core`, `Player`, `Enemies`, `Combat`, `UI`, `Audio`, `Effects`, and `Utilities`.
+- `Assets/ZombieWar/Scripts/` groups C# code into `Core`, `Player`, `Enemies`, `Combat`, `Loot`, `UI`, `Audio`, `Effects`, and `Utilities`.
 - Scenes live in `Assets/ZombieWar/Scenes/`; enabled build order is `LoadScene.unity`, then `GameplayZombie.unity`. Home UI lives in gameplay; `MainMenu.unity` is disabled.
 - Tests live in `Assets/Tests/`; `Assets/ZombieWar/Scenes/Tests/ScopeBTest.unity` and cloned assets isolate prototypes.
 - Prefabs, ScriptableObjects, input actions, animation, particles, and artwork live in sibling folders under `Assets/ZombieWar/`.
-- `Packages/manifest.json` defines dependencies; `ProjectSettings/` stores Unity configuration. Generated `.sln`/`.csproj` files are not source configuration.
+- `Packages/manifest.json` defines dependencies. `ProjectSettings/` stores Unity configuration.
 
 ## Build, Test, and Development Commands
 
@@ -14,7 +14,7 @@ Use Unity **6000.6.0f1** (`ProjectSettings/ProjectVersion.txt`). Set `$env:UNITY
 
 - Open locally: `& "$env:UNITY_EDITOR" -projectPath .`
 - Run: open `LoadScene.unity` and enter Play Mode for startup validation, or open `GameplayZombie.unity` for the Home > Start flow.
-- Build: **File > Build Profiles**; confirm `Assets/Settings/Build Profiles/Windows.asset` and preserve enabled scene order. No custom build command or CI exists.
+- Build from **File > Build Profiles** using `Assets/Settings/Build Profiles/Windows.asset` and the enabled scene order.
 
 ## Coding Style & Naming Conventions
 
@@ -30,12 +30,12 @@ With Editor open, use **Window > General > Test Runner** or `ScopeBTestRunnerCap
 & "$env:UNITY_EDITOR" -batchmode -projectPath . -runTests -testPlatform EditMode -assemblyNames ZombieWar.EditMode.Tests -testResults Logs/EditMode-results.xml -logFile Logs/EditMode.log
 ```
 
-Use `PlayMode` for runtime tests. Prototype in a test scene, tune Inspector values, and visually verify affected flows before integration. Report static checks separately from Play Mode evidence.
+For runtime tests, change the platform to `PlayMode`, the assembly to `ZombieWar.PlayMode.Tests` and the output paths to fresh files. Prototype in the test scene, tune Inspector values and play through the affected flow before integration.
 
 ## Commit & Pull Request Guidelines
 
-This checkout lacks Git metadata, so historical conventions cannot be verified. Use `feature/short-change-name` branches and descriptive commit messages; no fixed prefix is required. PRs should explain behavior changes, validation, related issues, and include screenshots or clips for visual changes.
+Use `feature/short-change-name` branches. The first two commits use short subjects such as `add src`. Write a descriptive subject in your own words. In a PR, describe the gameplay change, link related issues and list tests run. Include a Game view screenshot or clip for visual changes.
 
 ## Risks & Repository Hygiene
 
-Preserve asset `.meta` files and serialized values when renaming fields. Honor Git LFS rules. Exclude generated caches and builds. `/AGENTS.md` is currently ignored by `.gitignore`, which affects sharing this guide through Git.
+Move assets with their `.meta` files to preserve GUIDs. Preserve Inspector values when renaming serialized fields. Honor Git LFS rules and exclude generated caches and builds.

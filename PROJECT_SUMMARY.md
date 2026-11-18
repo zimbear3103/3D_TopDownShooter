@@ -1,6 +1,18 @@
 # Tóm tắt project 3D_TopDownShooter
 
-Ngày rà soát: **16/11/2026**. Tài liệu mô tả source và serialized configuration tại thời điểm đọc; chưa xác nhận bằng build hoặc Play Mode.
+## Trạng thái bản chơi và prototype
+
+**Mốc sau Task 4.** Bản chơi chính dùng căn cứ quân sự và gameplay sinh tồn bắn zombie. Bảng dưới đối chiếu năm hạng mục của đề với những gì đã chạy được và phần còn lại của phương án B. Các mục 1–12 bên dưới lưu bản rà soát ban đầu ngày 16/11/2026.
+
+| Hạng mục đề bài | Đã có hoặc đã kiểm chứng | Phần tiếp theo của phương án B |
+|---|---|---|
+| Tài nguyên, bản đồ | Map test dùng camera 40°. Zombie đã đi hết cả 14 tuyến từ điểm spawn. Player đi được qua lối phía tây tới lều tiếp tế. | Kiểm tra vật che khuất khi có đàn đông, rồi đưa map vào scene chính. |
+| Điều khiển, combat | Di chuyển tám hướng, aim để tự bắn, đổi súng, reload và ném lựu đạn. Ba súng có magazine và reserve riêng. | Hiện sát thương của từng hit trúng, kiểm tra độ rõ của hit và vụ nổ. |
+| AI, waves, boss | Bản gốc có một loại zombie và hai cấu hình wave, wave cuối lặp lại. | Thêm Walker, Runner, Tank, hai gun carrier và boss có thanh máu cùng vòng báo đòn. |
+| Loot, tiến trình | Map test chỉ rơi và nhận đạn cho súng đã sở hữu, kể cả súng đang cất. Chạm thùng tiếp tế nạp đầy reserve. Đã test riêng cơ chế carrier rơi súng. | Gắn Rifle carrier vào wave 3 và Shotgun carrier vào wave 6, kiểm tra lượng đạn trong một lượt 180 giây. |
+| UI, điểm, âm thanh | Đã có Home, HUD, Settings, Result, best score và audio. HUD test hiển thị số viên trong băng và số viên dự trữ. | Hoàn thiện Welcome, nối BGM với trạng thái chơi và lưu Top 5 theo level qua lần mở game kế tiếp. |
+
+[Tiến độ và kết quả test](.verification/scope-b/progress.md) · [Đối chiếu với rubric gốc](docs/superpowers/specs/2026-11-17-zombie-shooter-scope-b-design.md) · [Kế hoạch triển khai](docs/superpowers/plans/2026-11-17-zombie-shooter-scope-b.md)
 
 ## 1. Tổng quan và phạm vi đọc
 
