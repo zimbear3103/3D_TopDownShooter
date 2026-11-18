@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 06:03:43Z" end-time="2026-11-17 06:03:51Z" duration="7.4521945">
+  <test-suite type="TestSuite" id="1010" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-11-17 06:03:43Z" end-time="2026-11-17 06:03:51Z" duration="7.452195" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1019" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-11-17 06:03:43Z" end-time="2026-11-17 06:03:51Z" duration="7.427166" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1014" name="BaselineCombatTests" fullname="BaselineCombatTests" classname="BaselineCombatTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-11-17 06:03:43Z" end-time="2026-11-17 06:03:51Z" duration="7.413370" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1017" name="WeaponPickup_OverlappingPlayer_CollectsRifle" fullname="BaselineCombatTests.WeaponPickup_OverlappingPlayer_CollectsRifle" methodname="WeaponPickup_OverlappingPlayer_CollectsRifle" classname="BaselineCombatTests" runstate="Runnable" seed="1040730964" result="Failed" start-time="2026-11-17 06:03:43Z" end-time="2026-11-17 06:03:51Z" duration="7.379925" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[Unhandled log message: '[Error] Tag: Bomb is not defined.'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+            <stack-trace><![CDATA[UnityEngine.Component:CompareTag (string)
+PlayerCollector:OnTriggerEnter (UnityEngine.Collider) (at Assets/ZombieWar/Scripts/Player/PlayerCollector.cs:21)
+
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Tag: Bomb is not defined.
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

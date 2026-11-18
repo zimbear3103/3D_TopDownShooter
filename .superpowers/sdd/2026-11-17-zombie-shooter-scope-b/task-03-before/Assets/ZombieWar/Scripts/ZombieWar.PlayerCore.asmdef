@@ -1,0 +1,6 @@
+{
+  "name": "ZombieWar.PlayerCore",
+  "rootNamespace": "",
+  "references": ["Unity.InputSystem", "Unity.Cinemachine", "Unity.AI.Navigation", "Unity.Animation.Rigging", "Unity.TextMeshPro", "UnityEngine.UI"],
+  "autoReferenced": true
+}

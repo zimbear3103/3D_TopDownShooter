@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 09:49:29Z" end-time="2026-11-17 09:49:30Z" duration="0.3061111">
+  <test-suite type="TestSuite" id="1000" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-11-17 09:49:29Z" end-time="2026-11-17 09:49:30Z" duration="0.306111" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1017" name="ZombieWar.EditMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-11-17 09:49:29Z" end-time="2026-11-17 09:49:30Z" duration="0.204560" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1013" name="ScopeBTestRunnerCaptureTests" fullname="ScopeBTestRunnerCaptureTests" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-11-17 09:49:29Z" end-time="2026-11-17 09:49:30Z" duration="0.202105" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1014" name="Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput" fullname="ScopeBTestRunnerCaptureTests.Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput" methodname="Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" seed="1874373290" result="Failed" label="Error" start-time="2026-11-17 09:49:30Z" end-time="2026-11-17 09:49:30Z" duration="0.012608" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[System.InvalidOperationException : Cannot create a new scene additively with an untitled scene unsaved.]]></message>
+            <stack-trace><![CDATA[  at (wrapper managed-to-native) UnityEditor.SceneManagement.EditorSceneManager.NewScene_Injected(UnityEditor.SceneManagement.NewSceneSetup,UnityEditor.SceneManagement.NewSceneMode,UnityEngine.SceneManagement.Scene&)
+  at UnityEditor.SceneManagement.EditorSceneManager.NewScene (UnityEditor.SceneManagement.NewSceneSetup setup, UnityEditor.SceneManagement.NewSceneMode mode) [0x00000] in <2194b77af8ea43e69caba13ba778a69a>:0 
+  at ScopeBTestRunnerCaptureTests.Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput () [0x0003e] in F:\3D_TopDownShooter\Assets\Tests\EditMode\ScopeBTestRunnerCaptureTests.cs:16 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 ]]></stack-trace>
+          </failure>
+          <output><![CDATA[Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

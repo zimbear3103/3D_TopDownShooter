@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Failed(Child)" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 10:29:47Z" end-time="2026-11-17 10:29:48Z" duration="0.2601242">
+  <test-suite type="TestSuite" id="1000" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-11-17 10:29:47Z" end-time="2026-11-17 10:29:48Z" duration="0.260124" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1020" name="ZombieWar.EditMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-11-17 10:29:47Z" end-time="2026-11-17 10:29:48Z" duration="0.159055" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1013" name="ScopeBTestRunnerCaptureTests" fullname="ScopeBTestRunnerCaptureTests" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-11-17 10:29:47Z" end-time="2026-11-17 10:29:48Z" duration="0.156433" total="4" passed="2" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1017" name="Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput" fullname="ScopeBTestRunnerCaptureTests.Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput" methodname="Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" seed="1517079168" result="Passed" start-time="2026-11-17 10:29:48Z" end-time="2026-11-17 10:29:48Z" duration="0.037057" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1014" name="Run_ExistingXml_PreservesSentinelAndState" fullname="ScopeBTestRunnerCaptureTests.Run_ExistingXml_PreservesSentinelAndState" methodname="Run_ExistingXml_PreservesSentinelAndState" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" seed="1400983386" result="Failed" start-time="2026-11-17 10:29:48Z" end-time="2026-11-17 10:29:48Z" duration="0.004384" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected: String containing "XML"
+  But was:  "Mode must be EditMode or PlayMode."
+]]></message>
+            <stack-trace><![CDATA[at ScopeBTestRunnerCaptureTests.Run_ExistingXml_PreservesSentinelAndState () [0x00089] in F:\3D_TopDownShooter\Assets\Tests\EditMode\ScopeBTestRunnerCaptureTests.cs:23
+]]></stack-trace>
+          </failure>
+        </test-case>
+        <test-case id="1016" name="Run_InvalidMode_PreservesSessionOutputAndOptions" fullname="ScopeBTestRunnerCaptureTests.Run_InvalidMode_PreservesSessionOutputAndOptions" methodname="Run_InvalidMode_PreservesSessionOutputAndOptions" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" seed="1248860708" result="Passed" start-time="2026-11-17 10:29:48Z" end-time="2026-11-17 10:29:48Z" duration="0.000882" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1015" name="Run_XmlTextPath_RejectsBeforeStateMutation" fullname="ScopeBTestRunnerCaptureTests.Run_XmlTextPath_RejectsBeforeStateMutation" methodname="Run_XmlTextPath_RejectsBeforeStateMutation" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" seed="318742684" result="Failed" start-time="2026-11-17 10:29:48Z" end-time="2026-11-17 10:29:48Z" duration="0.001194" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected: String containing ".txt"
+  But was:  "Mode must be EditMode or PlayMode."
+]]></message>
+            <stack-trace><![CDATA[at ScopeBTestRunnerCaptureTests.Run_XmlTextPath_RejectsBeforeStateMutation () [0x0006b] in F:\3D_TopDownShooter\Assets\Tests\EditMode\ScopeBTestRunnerCaptureTests.cs:41
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

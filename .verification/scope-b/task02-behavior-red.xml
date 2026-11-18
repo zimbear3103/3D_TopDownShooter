@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Failed(Child)" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 10:41:54Z" end-time="2026-11-17 10:41:58Z" duration="4.2484619">
+  <test-suite type="TestSuite" id="1020" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-11-17 10:41:54Z" end-time="2026-11-17 10:41:58Z" duration="4.248462" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1019" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-11-17 10:41:54Z" end-time="2026-11-17 10:41:58Z" duration="4.225117" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1004" name="AmmoInventoryTests" fullname="AmmoInventoryTests" classname="AmmoInventoryTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-11-17 10:41:54Z" end-time="2026-11-17 10:41:58Z" duration="4.215619" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1007" name="Collect_DuringReload_PreservesShotReloadAndProjectile" fullname="AmmoInventoryTests.Collect_DuringReload_PreservesShotReloadAndProjectile" methodname="Collect_DuringReload_PreservesShotReloadAndProjectile" classname="AmmoInventoryTests" runstate="Runnable" seed="311484150" result="Failed" start-time="2026-11-17 10:41:54Z" end-time="2026-11-17 10:41:56Z" duration="2.459872" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected: 12
+  But was:  0
+]]></message>
+            <stack-trace><![CDATA[at AmmoInventoryTests+<Collect_DuringReload_PreservesShotReloadAndProjectile>d__6.MoveNext () [0x00177] in F:\3D_TopDownShooter\Assets\Tests\PlayMode\AmmoInventoryTests.cs:98
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+PistolGun(Clone) firing at (0.00, 0.00, 1.00) with 11/12 rounds loaded and 1 rounds in reserve.
+Before PLay Sound
+Play Sound
+PistolGun(Clone) starting reload with 1 rounds in reserve.
+]]></output>
+        </test-case>
+        <test-case id="1006" name="Collect_InvalidRequestsAndCapacity_ClampsWithoutOverflow" fullname="AmmoInventoryTests.Collect_InvalidRequestsAndCapacity_ClampsWithoutOverflow" methodname="Collect_InvalidRequestsAndCapacity_ClampsWithoutOverflow" classname="AmmoInventoryTests" runstate="Runnable" seed="173037620" result="Failed" start-time="2026-11-17 10:41:56Z" end-time="2026-11-17 10:41:57Z" duration="0.300652" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected: 1
+  But was:  0
+]]></message>
+            <stack-trace><![CDATA[at AmmoInventoryTests+<Collect_InvalidRequestsAndCapacity_ClampsWithoutOverflow>d__5.MoveNext () [0x000f0] in F:\3D_TopDownShooter\Assets\Tests\PlayMode\AmmoInventoryTests.cs:68
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+]]></output>
+        </test-case>
+        <test-case id="1008" name="DuplicateWeapon_Collect_EquipsExistingInstanceWithoutRefill" fullname="AmmoInventoryTests.DuplicateWeapon_Collect_EquipsExistingInstanceWithoutRefill" methodname="DuplicateWeapon_Collect_EquipsExistingInstanceWithoutRefill" classname="AmmoInventoryTests" runstate="Runnable" seed="140004333" result="Passed" start-time="2026-11-17 10:41:57Z" end-time="2026-11-17 10:41:58Z" duration="1.017031" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+PistolGun(Clone) firing at (0.00, 0.00, 1.00) with 11/12 rounds loaded and 7 rounds in reserve.
+Before PLay Sound
+Play Sound
+]]></output>
+        </test-case>
+        <test-case id="1005" name="Inventory_OwnershipAndCapacity_UsesHolsteredWeapon" fullname="AmmoInventoryTests.Inventory_OwnershipAndCapacity_UsesHolsteredWeapon" methodname="Inventory_OwnershipAndCapacity_UsesHolsteredWeapon" classname="AmmoInventoryTests" runstate="Runnable" seed="1884260330" result="Failed" start-time="2026-11-17 10:41:58Z" end-time="2026-11-17 10:41:58Z" duration="0.314393" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected: 24
+  But was:  0
+]]></message>
+            <stack-trace><![CDATA[at AmmoInventoryTests+<Inventory_OwnershipAndCapacity_UsesHolsteredWeapon>d__4.MoveNext () [0x000c1] in F:\3D_TopDownShooter\Assets\Tests\PlayMode\AmmoInventoryTests.cs:34
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

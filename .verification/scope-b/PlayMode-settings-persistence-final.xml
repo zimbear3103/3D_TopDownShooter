@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 10:16:35Z" end-time="2026-11-17 10:16:38Z" duration="3.4352605">
+  <test-suite type="TestSuite" id="1015" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-17 10:16:35Z" end-time="2026-11-17 10:16:38Z" duration="3.435261" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1014" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-17 10:16:35Z" end-time="2026-11-17 10:16:38Z" duration="3.408938" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1004" name="BaselineCombatTests" fullname="BaselineCombatTests" classname="BaselineCombatTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-17 10:16:35Z" end-time="2026-11-17 10:16:38Z" duration="3.397236" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1011" name="Settings_ContinueAndRestart_ResumeGameplay" fullname="BaselineCombatTests.Settings_ContinueAndRestart_ResumeGameplay" methodname="Settings_ContinueAndRestart_ResumeGameplay" classname="BaselineCombatTests" runstate="Runnable" seed="191886395" result="Passed" start-time="2026-11-17 10:16:35Z" end-time="2026-11-17 10:16:38Z" duration="3.366449" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

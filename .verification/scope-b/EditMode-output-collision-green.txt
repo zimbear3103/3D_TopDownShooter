@@ -1,0 +1,16 @@
+Discovered tree: 6 cases
+ScopeBTestRunnerCaptureTests.Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput Passed 
+
+ScopeBTestRunnerCaptureTests.Run_ExistingXml_PreservesSentinelAndState Passed 
+
+ScopeBTestRunnerCaptureTests.Run_InvalidMode_PreservesSessionOutputAndOptions Passed 
+
+ScopeBTestRunnerCaptureTests.Run_XmlTextPath_RejectsBeforeStateMutation Passed 
+
+ScopeBTestRunnerCaptureTests Passed 
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll Passed 
+
+3D_TopDownShooter Passed 
+
+Result: Passed passed: 4 failed: 0 skipped: 0

@@ -1,0 +1,16 @@
+Discovered tree: 4 cases
+BaselineCombatTests.MissingPlayerPrefab_Start_ReturnsControlledError Passed 
+
+BaselineCombatTests.PlayerInput_KeyboardAndGamepad_InvokesMoveAndAim Passed 
+
+BaselineCombatTests.Start_ValidTestScene_CreatesPlayerAndWeapon Passed 
+
+BaselineCombatTests.WeaponPickup_OverlappingPlayer_CollectsRifle Passed 
+
+BaselineCombatTests Passed 
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Passed 
+
+3D_TopDownShooter Passed 
+
+Result: Passed passed: 4 failed: 0 skipped: 0

@@ -1,0 +1,22 @@
+Discovered tree: 13 cases
+Editor options: originalEnabled=True originalFlags=3 runEnabled=True runFlags=2
+AmmoInventoryTests.Collect_DuringReload_PreservesShotReloadAndProjectile Failed   Expected: not equal to (255.12, 1.48, 240.35)
+  But was:  (255.12, 1.48, 240.35)
+
+at AmmoInventoryTests+<Collect_DuringReload_PreservesShotReloadAndProjectile>d__6.MoveNext () [0x00261] in F:\3D_TopDownShooter\Assets\Tests\PlayMode\AmmoInventoryTests.cs:105
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+
+AmmoInventoryTests.Collect_InvalidRequestsAndCapacity_ClampsWithoutOverflow Passed 
+
+AmmoInventoryTests.DuplicateWeapon_Collect_EquipsExistingInstanceWithoutRefill Passed 
+
+AmmoInventoryTests.Inventory_OwnershipAndCapacity_UsesHolsteredWeapon Passed 
+
+AmmoInventoryTests Failed(Child) One or more child tests had errors
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Failed(Child) One or more child tests had errors
+
+3D_TopDownShooter Failed(Child) One or more child tests had errors
+
+Result: Failed(Child) passed: 3 failed: 1 skipped: 0
+Restored Editor options: enabled=True flags=3

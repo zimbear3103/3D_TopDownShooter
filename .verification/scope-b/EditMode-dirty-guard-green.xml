@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 09:52:21Z" end-time="2026-11-17 09:52:21Z" duration="0.237559">
+  <test-suite type="TestSuite" id="1000" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-17 09:52:21Z" end-time="2026-11-17 09:52:21Z" duration="0.237559" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1017" name="ZombieWar.EditMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-17 09:52:21Z" end-time="2026-11-17 09:52:21Z" duration="0.138060" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1013" name="ScopeBTestRunnerCaptureTests" fullname="ScopeBTestRunnerCaptureTests" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-17 09:52:21Z" end-time="2026-11-17 09:52:21Z" duration="0.135950" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1014" name="Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput" fullname="ScopeBTestRunnerCaptureTests.Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput" methodname="Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" seed="1087087305" result="Passed" start-time="2026-11-17 09:52:21Z" end-time="2026-11-17 09:52:21Z" duration="0.026212" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

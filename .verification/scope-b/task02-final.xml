@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 10:46:19Z" end-time="2026-11-17 10:46:26Z" duration="7.5706351">
+  <test-suite type="TestSuite" id="1020" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-17 10:46:19Z" end-time="2026-11-17 10:46:26Z" duration="7.570635" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1019" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-17 10:46:19Z" end-time="2026-11-17 10:46:26Z" duration="7.544378" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1004" name="AmmoInventoryTests" fullname="AmmoInventoryTests" classname="AmmoInventoryTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-17 10:46:19Z" end-time="2026-11-17 10:46:26Z" duration="7.533840" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1007" name="Collect_DuringReload_PreservesShotReloadAndProjectile" fullname="AmmoInventoryTests.Collect_DuringReload_PreservesShotReloadAndProjectile" methodname="Collect_DuringReload_PreservesShotReloadAndProjectile" classname="AmmoInventoryTests" runstate="Runnable" seed="904832480" result="Passed" start-time="2026-11-17 10:46:19Z" end-time="2026-11-17 10:46:24Z" duration="5.659939" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+PistolGun(Clone) firing at (0.00, 0.00, 1.00) with 11/12 rounds loaded and 1 rounds in reserve.
+Before PLay Sound
+Play Sound
+PistolGun(Clone) firing at (0.00, 0.00, 1.00) with 10/12 rounds loaded and 1 rounds in reserve.
+Before PLay Sound
+Play Sound
+PistolGun(Clone) starting reload with 1 rounds in reserve.
+PistolGun(Clone) reloading to 12/12 rounds.
+Can't call Animator.Update on inactive object
+Can't call Animator.Update on inactive object
+]]></output>
+        </test-case>
+        <test-case id="1006" name="Collect_InvalidRequestsAndCapacity_ClampsWithoutOverflow" fullname="AmmoInventoryTests.Collect_InvalidRequestsAndCapacity_ClampsWithoutOverflow" methodname="Collect_InvalidRequestsAndCapacity_ClampsWithoutOverflow" classname="AmmoInventoryTests" runstate="Runnable" seed="79513430" result="Passed" start-time="2026-11-17 10:46:24Z" end-time="2026-11-17 10:46:25Z" duration="0.422621" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+]]></output>
+        </test-case>
+        <test-case id="1008" name="DuplicateWeapon_Collect_EquipsExistingInstanceWithoutRefill" fullname="AmmoInventoryTests.DuplicateWeapon_Collect_EquipsExistingInstanceWithoutRefill" methodname="DuplicateWeapon_Collect_EquipsExistingInstanceWithoutRefill" classname="AmmoInventoryTests" runstate="Runnable" seed="993792544" result="Passed" start-time="2026-11-17 10:46:25Z" end-time="2026-11-17 10:46:25Z" duration="0.484229" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+PistolGun(Clone) firing at (0.00, 0.00, 1.00) with 11/12 rounds loaded and 7 rounds in reserve.
+Before PLay Sound
+Play Sound
+]]></output>
+        </test-case>
+        <test-case id="1005" name="Inventory_OwnershipAndCapacity_UsesHolsteredWeapon" fullname="AmmoInventoryTests.Inventory_OwnershipAndCapacity_UsesHolsteredWeapon" methodname="Inventory_OwnershipAndCapacity_UsesHolsteredWeapon" classname="AmmoInventoryTests" runstate="Runnable" seed="1000257761" result="Passed" start-time="2026-11-17 10:46:25Z" end-time="2026-11-17 10:46:26Z" duration="0.922938" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Can't call Animator.Update on inactive object
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

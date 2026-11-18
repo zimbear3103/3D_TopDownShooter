@@ -1,0 +1,15 @@
+Run started: 3 cases
+BaselineCombatTests.PlayerInput_KeyboardAndGamepad_InvokesMoveAndAim Failed   W did not reach OnMove
+  Expected: True
+  But was:  False
+
+at BaselineCombatTests+<PlayerInput_KeyboardAndGamepad_InvokesMoveAndAim>d__1.MoveNext () [0x00291] in F:\3D_TopDownShooter\Assets\Tests\PlayMode\BaselineCombatTests.cs:47
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+
+BaselineCombatTests Failed(Child) One or more child tests had errors
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Failed(Child) One or more child tests had errors
+
+3D_TopDownShooter Failed(Child) One or more child tests had errors
+
+Result: Failed(Child) passed: 0 failed: 1 skipped: 0

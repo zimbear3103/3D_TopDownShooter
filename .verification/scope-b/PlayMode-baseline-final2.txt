@@ -1,0 +1,24 @@
+Discovered tree: 8 cases
+BaselineCombatTests.BombPickup_OverlappingPlayer_IncreasesBombCount Passed 
+
+BaselineCombatTests.MissingPlayerPrefab_Start_ReturnsControlledError Passed 
+
+BaselineCombatTests.PlayerInput_KeyboardAndGamepad_InvokesMoveAndAim Passed 
+
+BaselineCombatTests.PlayerInput_UnpairedKeyboardActivity_AutoSwitchesFromGamepad Passed 
+
+BaselineCombatTests.ReloadSwapAndGrenade_ActiveRun_KeepWorking Passed 
+
+BaselineCombatTests.Settings_ContinueAndRestart_ResumeGameplay Passed 
+
+BaselineCombatTests.Start_ValidTestScene_CreatesPlayerAndWeapon Passed 
+
+BaselineCombatTests.WeaponPickup_OverlappingPlayer_CollectsRifle Passed 
+
+BaselineCombatTests Passed 
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Passed 
+
+3D_TopDownShooter Passed 
+
+Result: Passed passed: 8 failed: 0 skipped: 0

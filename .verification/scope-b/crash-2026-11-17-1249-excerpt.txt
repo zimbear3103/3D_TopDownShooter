@@ -1,0 +1,23 @@
+﻿
+=================================================================
+	Native Crash Reporting
+=================================================================
+Got a UNKNOWN while executing native code. This usually indicates
+a fatal error in the mono runtime or one of the native libraries 
+used by your application.
+=================================================================
+
+=================================================================
+	Managed Stacktrace:
+=================================================================
+	  at <unknown> <0xffffffff>
+	  at UnityEngine.ObjectDispatcher:DispatchTypeChangesAndClear <0x000f3>
+	  at UnityEngine.ObjectDispatcher:DispatchTypeChangesAndClear <0x0012a>
+	  at UnityEngine.ObjectDispatcher:GetTypeChangesAndClear <0x000d2>
+	  at UnityEngine.ObjectDispatcher:GetTypeChangesAndClear <0x000e2>
+	  at UnityEngine.Rendering.WorldProcessor:Update <0x00b92>
+	  at UnityEngine.Rendering.GPUResidentDrawer:PostPostLateUpdate <0x0011a>
+	  at UnityEngine.Rendering.GPUResidentDrawer:PostPostLateUpdateStatic <0x000aa>
+	  at System.Object:runtime_invoke_void__this__ <0x00187>
+=================================================================
+Crash!!!

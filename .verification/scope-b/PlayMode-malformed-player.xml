@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 09:54:40Z" end-time="2026-11-17 09:54:43Z" duration="2.3386351">
+  <test-suite type="TestSuite" id="1015" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-17 09:54:40Z" end-time="2026-11-17 09:54:43Z" duration="2.338635" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1029" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-17 09:54:40Z" end-time="2026-11-17 09:54:43Z" duration="2.319105" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1019" name="BaselineCombatTests" fullname="BaselineCombatTests" classname="BaselineCombatTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-11-17 09:54:40Z" end-time="2026-11-17 09:54:43Z" duration="2.310721" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1027" name="MissingWeaponSocket_NonNullPlayer_ReturnsControlledError" fullname="BaselineCombatTests.MissingWeaponSocket_NonNullPlayer_ReturnsControlledError" methodname="MissingWeaponSocket_NonNullPlayer_ReturnsControlledError" classname="BaselineCombatTests" runstate="Runnable" seed="2079771625" result="Passed" start-time="2026-11-17 09:54:41Z" end-time="2026-11-17 09:54:43Z" duration="2.284981" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Place WeaponSocket directly beneath the Animator object, outside the skeleton, so neither arm moves the weapon. Hand IK has been disabled.
+Equipping a weapon requires a socket, obstruction origin and a prefab with WeaponController on its root.
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
