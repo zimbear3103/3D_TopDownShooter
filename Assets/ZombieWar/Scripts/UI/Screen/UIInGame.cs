@@ -21,6 +21,7 @@ public class UIInGame : UIScreen
     [SerializeField] private Button m_bombButton;
     [SerializeField] private Button m_swapButton;
     [SerializeField] private Button m_reloadButton;
+    [SerializeField] private DamageNumberPresenter m_damageNumbers;
 
     private WeaponController m_displayedWeapon;
     private WeaponKind? m_displayedWeaponKind;
@@ -69,6 +70,19 @@ public class UIInGame : UIScreen
         if (m_reloadButton != null)
             m_reloadButton.onClick.RemoveListener(OnReloadButtonPressed);
         ClearAmmoPickup();
+        ClearDamageNumbers();
+    }
+
+    public void ShowDamageNumber(float amount, Vector3 worldPosition)
+    {
+        if (isActiveAndEnabled && m_damageNumbers != null)
+            m_damageNumbers.ShowDamage(amount, worldPosition);
+    }
+
+    internal void ClearDamageNumbers()
+    {
+        if (m_damageNumbers != null)
+            m_damageNumbers.Clear();
     }
 
     public void ShowAmmoPickup(WeaponKind kind, int acceptedRounds)

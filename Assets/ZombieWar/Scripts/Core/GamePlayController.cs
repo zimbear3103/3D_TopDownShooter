@@ -504,7 +504,7 @@ public class GamePlayController : Singleton<GamePlayController>
         m_isRunActive = false;
         m_lootDropController?.EndRun();
         SetGameplayEnabled(false);
-        OnGetUIIngame()?.ClearAmmoPickup();
+        ClearRunFeedback();
         m_zombieSpawner?.EndRun();
         RestoreTimeScale();
         RecordRunResult(isWin);
@@ -682,7 +682,7 @@ public class GamePlayController : Singleton<GamePlayController>
         CancelDelayedCallbacks();
         m_lootDropController?.EndRun();
         SetGameplayEnabled(false);
-        OnGetUIIngame()?.ClearAmmoPickup();
+        ClearRunFeedback();
 
         if (SoundManager.HasInstance)
             SoundManager.Instance.StopAllGameplaySounds();
@@ -707,6 +707,16 @@ public class GamePlayController : Singleton<GamePlayController>
         m_pauseReturnState = GameStateType.None;
         m_settingReturnState = GameStateType.None;
         SaveIsGamePlaying = false;
+    }
+
+    private void ClearRunFeedback()
+    {
+        UIInGame hud = OnGetUIIngame();
+        if (hud == null)
+            return;
+
+        hud.ClearAmmoPickup();
+        hud.ClearDamageNumbers();
     }
 
     public UIInGame OnGetUIIngame()

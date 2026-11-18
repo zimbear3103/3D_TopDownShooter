@@ -423,6 +423,55 @@ RectTransform:
   m_AnchoredPosition: {x: -549.86, y: -0.000030517578}
   m_SizeDelta: {x: 218.56, y: 75}
   m_Pivot: {x: 0, y: 1}
+--- !u!1 &3368926027110924440
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7930511802897997013}
+  - component: {fileID: 4183071090521980967}
+  m_Layer: 5
+  m_Name: DamageNumbers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7930511802897997013
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3368926027110924440}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7678217918094882317}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4183071090521980967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3368926027110924440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce4f0a2ea18194f43b9945f965780cf5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: ZombieWar.PlayerCore::DamageNumberPresenter
+  m_numberPrefab: {fileID: 4993490243132716856, guid: 8dc27e336ce02eb4dbc68ad408b91e12, type: 3}
 --- !u!1 &3763869319567245590
 GameObject:
   m_ObjectHideFlags: 0
@@ -461,6 +510,7 @@ RectTransform:
   - {fileID: 4003074439055800043}
   - {fileID: 5608652147252508266}
   - {fileID: 3447018682040075562}
+  - {fileID: 7930511802897997013}
   m_Father: {fileID: 2727650122742137567}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1040,9 +1090,11 @@ MonoBehaviour:
   m_gunText: {fileID: 7743524793338462197}
   m_statsText: {fileID: 6103779081804262635}
   m_playerHealthText: {fileID: 6645845502762606422}
+  m_ammoPickupText: {fileID: 0}
   m_bombButton: {fileID: 7368368609690391555}
   m_swapButton: {fileID: 7512080820637934297}
   m_reloadButton: {fileID: 8128464338815901355}
+  m_damageNumbers: {fileID: 4183071090521980967}
 --- !u!1 &5364271863483918992
 GameObject:
   m_ObjectHideFlags: 0

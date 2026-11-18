@@ -628,6 +628,10 @@ public class ZombieController : MonoBehaviour
         if (m_hitFlashEffect != null)
             m_hitFlashEffect.PlayOnDamageVFX();
         ApplyKnockback(damageInfo.hitDirection, damageInfo.knockbackForce);
+
+        var hud = GamePlayController.Instance?.OnGetUIIngame();
+        if (hud != null)
+            hud.ShowDamageNumber(damageInfo.amount, transform.position + Vector3.up * 1.65f);
     }
 
     public void ApplyKnockback(Vector3 direction, float force)
