@@ -38,6 +38,8 @@ public class GamePlayController : Singleton<GamePlayController>
     private PlayerStats m_subscribedPlayerStats;
     private ZombieSpawner m_subscribedSpawner;
     private Action<ZombieController> m_killedHandler;
+    private Action<int> m_waveHandler;
+    private Action<ZombieController> m_bossHandler;
     private Coroutine m_resultCoroutine;
     private string m_runName;
     private string m_runScoreKey;
@@ -63,6 +65,7 @@ public class GamePlayController : Singleton<GamePlayController>
     public GameStateType NextGameState => m_nextGameState;
     public float RemainingTime => m_remainingTime;
     public int KillCount => m_killCount;
+    public ZombieStats ActiveBossStats { get; private set; }
     public PlayerController Player => m_playerController;
     public bool IsRunActive => m_isRunActive;
     public string LastSetupError { get; private set; }
@@ -203,15 +206,27 @@ public class GamePlayController : Singleton<GamePlayController>
 
         if (m_subscribedSpawner != m_zombieSpawner)
         {
-            if (m_subscribedSpawner != null)
-                m_subscribedSpawner.ZombieKilled -= m_killedHandler;
+            UnsubscribeSpawner();
 
             m_subscribedSpawner = m_zombieSpawner;
             if (m_subscribedSpawner != null)
             {
                 int runVersion = m_runVersion;
                 m_killedHandler = zombie => OnZombieKilled(zombie, runVersion);
+                m_waveHandler = _ =>
+                {
+                    if (m_runVersion == runVersion && m_isRunActive)
+                        OnWaveChanged(m_subscribedSpawner.CurrentWaveNumber);
+                };
+                m_bossHandler = boss =>
+                {
+                    if (m_runVersion == runVersion && m_isRunActive && boss != null && boss.IsSpawnReady && boss.Stats.IsAlive)
+                        ActiveBossStats = boss.Stats;
+                };
                 m_subscribedSpawner.ZombieKilled += m_killedHandler;
+                m_subscribedSpawner.WaveChanged += m_waveHandler;
+                m_subscribedSpawner.BossSpawned += m_bossHandler;
+                OnWaveChanged(m_subscribedSpawner.CurrentWaveNumber);
             }
         }
     }
@@ -224,12 +239,26 @@ public class GamePlayController : Singleton<GamePlayController>
             m_subscribedPlayerStats = null;
         }
 
+        UnsubscribeSpawner();
+    }
+
+    private void UnsubscribeSpawner()
+    {
         if (m_subscribedSpawner != null)
         {
             m_subscribedSpawner.ZombieKilled -= m_killedHandler;
+            m_subscribedSpawner.WaveChanged -= m_waveHandler;
+            m_subscribedSpawner.BossSpawned -= m_bossHandler;
             m_subscribedSpawner = null;
         }
         m_killedHandler = null;
+        m_waveHandler = null;
+        m_bossHandler = null;
+    }
+
+    private void OnWaveChanged(int waveNumber)
+    {
+        OnGetUIIngame()?.SetWaveNumber(waveNumber);
     }
 
     private void OnPlayerDied()
@@ -243,7 +272,11 @@ public class GamePlayController : Singleton<GamePlayController>
     private void OnZombieKilled(ZombieController zombie, int runVersion)
     {
         if (m_runVersion == runVersion && m_isRunActive && !m_resultResolved)
+        {
             m_killCount++;
+            if (zombie.Stats == ActiveBossStats)
+                ActiveBossStats = null;
+        }
     }
 
     private void OnExitInGameState()
@@ -312,6 +345,8 @@ public class GamePlayController : Singleton<GamePlayController>
             case ControlStatusType.Enter:
                 SetGameControlStatus(ControlStatusType.Update);
                 SetGameplayEnabled(m_isRunActive && !m_resultResolved);
+                if (IsGamePlaying && m_remainingTime == m_runDuration)
+                    m_zombieSpawner.UpdateRunSchedule(0f);
                 break;
             case ControlStatusType.Update:
                 TickPlaying();
@@ -339,9 +374,15 @@ public class GamePlayController : Singleton<GamePlayController>
         }
 
         m_remainingTime = Mathf.Max(0f, m_remainingTime - Time.deltaTime);
-        m_lootDropController?.UpdateRunTime(m_runDuration - m_remainingTime);
         if (m_remainingTime > 0f)
+        {
+            float elapsed = m_runDuration - m_remainingTime;
+            int version = m_runVersion;
+            m_lootDropController?.UpdateRunTime(elapsed);
+            if (version == m_runVersion && m_isRunActive && IsGamePlaying)
+                m_zombieSpawner.UpdateRunSchedule(elapsed);
             return;
+        }
 
         if (m_playerController != null &&
             m_playerController.Stats != null &&
@@ -711,12 +752,14 @@ public class GamePlayController : Singleton<GamePlayController>
 
     private void ClearRunFeedback()
     {
+        ActiveBossStats = null;
         UIInGame hud = OnGetUIIngame();
         if (hud == null)
             return;
 
         hud.ClearAmmoPickup();
         hud.ClearDamageNumbers();
+        hud.SetWaveNumber(0);
     }
 
     public UIInGame OnGetUIIngame()

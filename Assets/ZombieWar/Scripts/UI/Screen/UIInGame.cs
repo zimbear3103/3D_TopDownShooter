@@ -17,6 +17,9 @@ public class UIInGame : UIScreen
     [SerializeField] private TextMeshProUGUI m_statsText;
     [SerializeField] private TextMeshProUGUI m_playerHealthText;
     [SerializeField] private TextMeshProUGUI m_ammoPickupText;
+    [Header("Run Counters")]
+    [SerializeField] private TextMeshProUGUI m_waveText;
+    [SerializeField] private TextMeshProUGUI m_killText;
     [Header("Gameplay Actions")]
     [SerializeField] private Button m_bombButton;
     [SerializeField] private Button m_swapButton;
@@ -29,6 +32,7 @@ public class UIInGame : UIScreen
     private int m_displayedReserveAmmo;
     private int m_displayedBombCount;
     private int m_displayedRemainingSeconds;
+    private int m_displayedKillCount = -1;
     private float m_displayedHealth;
     private float m_ammoPickupDisplayUntil;
 
@@ -101,6 +105,23 @@ public class UIInGame : UIScreen
             m_ammoPickupText.text = string.Empty;
     }
 
+    public void SetWaveNumber(int waveNumber)
+    {
+        if (m_waveText == null)
+            return;
+
+        if (waveNumber <= 0)
+        {
+            m_waveText.text = string.Empty;
+            return;
+        }
+
+        LevelManager levelManager = LevelManager.Instance;
+        LevelScriptableObject level = levelManager != null ? levelManager.CurrentLevel : null;
+        int waveCount = level != null ? level.Waves.Count : 0;
+        m_waveText.text = waveCount > 0 ? $"Wave {waveNumber}/{waveCount}" : $"Wave {waveNumber}";
+    }
+
     private void RefreshHud(bool force = false)
     {
         GamePlayController gameController = GamePlayController.Instance;
@@ -114,6 +135,13 @@ public class UIInGame : UIScreen
         PlayerStats playerStats = player != null ? player.Stats : null;
         float health = playerStats != null ? playerStats.CurrentHealth : 0f;
         int remainingSeconds = GetTimerDisplaySeconds(gameController != null ? gameController.RemainingTime : 0f);
+        int killCount = gameController != null && gameController.IsRunActive ? gameController.KillCount : -1;
+
+        if (m_killText != null && (force || killCount != m_displayedKillCount))
+        {
+            m_killText.text = killCount >= 0 ? $"Kills {killCount}" : string.Empty;
+            m_displayedKillCount = killCount;
+        }
 
         if (force || remainingSeconds != m_displayedRemainingSeconds)
         {

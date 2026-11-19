@@ -11,12 +11,14 @@ public class ZombieSpawner : MonoBehaviour
     {
         [FormerlySerializedAs("waveName")]
         [SerializeField] private string m_waveName = "Wave";
+        [SerializeField, Min(0f)] private float m_startSecond;
         [FormerlySerializedAs("zombieGroups")]
         [SerializeField] private List<ZombieGroup> m_zombieGroups = new();
         [FormerlySerializedAs("spawnRate")]
         [SerializeField, Min(0.05f)] private float m_spawnInterval = 2f;
 
         public string WaveName => m_waveName;
+        public float StartSecond => m_startSecond;
         public List<ZombieGroup> ZombieGroups => m_zombieGroups;
         public float SpawnInterval => m_spawnInterval;
     }
@@ -50,6 +52,14 @@ public class ZombieSpawner : MonoBehaviour
     [SerializeField] private int m_navMeshAreaMask = NavMesh.AllAreas;
 
     private readonly List<ZombieController> m_activeZombies = new();
+    private readonly HashSet<ZombieController> m_activeNamed = new();
+    private readonly Queue<NamedEncounter> m_pendingEncounters = new();
+    private readonly HashSet<string> m_spawnedEncounterIds = new(StringComparer.Ordinal);
+    private float m_lastElapsed;
+    private int m_lastNamedAttemptFrame = -1;
+    private int m_runVersion;
+    private bool m_firstWaveAnnounced;
+    private bool m_spawnInProgress;
     private ObjectPooling m_pool;
     private Transform m_target;
     private PlayerStats m_targetStats;
@@ -65,6 +75,7 @@ public class ZombieSpawner : MonoBehaviour
     private IReadOnlyList<Wave> RunWaves => m_level != null ? m_level.Waves : m_waves;
     private IReadOnlyList<Transform> RunSpawnPoints => m_map != null ? m_map.ZombieSpawnPoints : m_spawnPoints;
     private float PlayerSafetyRadius => m_level != null ? m_level.PlayerSafetyRadius : m_playerSafetyRadius;
+    private bool IsTimeline => m_level != null && m_level.WaveProgression == WaveProgressionMode.SurvivalTimeline;
 
     public int AliveCount
     {
@@ -83,13 +94,27 @@ public class ZombieSpawner : MonoBehaviour
         }
     }
     public bool IsRunning => m_isRunning;
+    public int CurrentWaveNumber => m_isRunning ? m_currentWaveIndex + 1 : 0;
     public event Action<ZombieController> ZombieKilled;
+    public event Action<int> WaveChanged;
+    public event Action<ZombieController> BossSpawned;
 
     private void Update()
     {
-        if (!m_isRunning)
+        if (!m_isRunning || IsTimeline || !CanTick())
             return;
 
+        m_spawnTimer += Time.deltaTime;
+        if (m_spawnTimer < GetCurrentSpawnInterval())
+            return;
+
+        m_spawnTimer = 0f;
+        if (AliveCount < GetAliveCap())
+            TrySpawnNextZombie();
+    }
+
+    private bool CanTick()
+    {
         if (m_target == null
             || !m_target.gameObject.activeInHierarchy
             || m_targetStats == null
@@ -98,21 +123,88 @@ public class ZombieSpawner : MonoBehaviour
             || !m_pool.isActiveAndEnabled)
         {
             EndRun();
-            return;
+            return false;
         }
 
-        if (!m_gameplayEnabled)
+        if (!m_gameplayEnabled || m_spawnInProgress)
+            return false;
+        if (m_firstWaveAnnounced)
+            return true;
+
+        m_firstWaveAnnounced = true;
+        int version = m_runVersion;
+        WaveChanged?.Invoke(CurrentWaveNumber);
+        return version == m_runVersion && m_gameplayEnabled;
+    }
+
+    public void UpdateRunSchedule(float elapsedSeconds)
+    {
+        if (!m_isRunning || !IsTimeline || !IsFinite(elapsedSeconds) || elapsedSeconds < 0f ||
+            elapsedSeconds >= m_level.SurvivalDuration || !CanTick() || elapsedSeconds < m_lastElapsed)
             return;
 
-        m_spawnTimer += Time.deltaTime;
+        int wave = m_currentWaveIndex;
+        while (wave + 1 < RunWaves.Count && RunWaves[wave + 1].StartSecond <= elapsedSeconds)
+            wave++;
+
+        float delta = elapsedSeconds - m_lastElapsed;
+        m_lastElapsed = elapsedSeconds;
+        int version = m_runVersion;
+        if (wave != m_currentWaveIndex)
+        {
+            m_currentWaveIndex = wave;
+            m_currentGroupIndex = 0;
+            m_spawnedInCurrentGroup = 0;
+            m_spawnTimer = 0f;
+            delta = 0f;
+            WaveChanged?.Invoke(CurrentWaveNumber);
+            if (version != m_runVersion || !m_gameplayEnabled)
+                return;
+        }
+
+        if (m_level.NamedEncounters != null)
+        {
+            for (int i = 0; i < m_level.NamedEncounters.Count; i++)
+            {
+                NamedEncounter encounter = m_level.NamedEncounters[i];
+                if (encounter.DueWaveNumber <= CurrentWaveNumber && !m_spawnedEncounterIds.Contains(encounter.Id) &&
+                    !m_pendingEncounters.Contains(encounter))
+                    m_pendingEncounters.Enqueue(encounter);
+            }
+        }
+
+        int cap = Mathf.Min(GetAliveCap(), 100);
+        if (m_pendingEncounters.Count > 0 && m_lastNamedAttemptFrame != Time.frameCount && AliveCount < cap)
+        {
+            m_lastNamedAttemptFrame = Time.frameCount;
+            NamedEncounter encounter = m_pendingEncounters.Peek();
+            ZombieController zombie = TrySpawn(encounter.Prefab.gameObject, true);
+            if (zombie != null)
+            {
+                m_pendingEncounters.Dequeue();
+                m_spawnedEncounterIds.Add(encounter.Id);
+                m_activeNamed.Add(zombie);
+                if (encounter.Id == "boss")
+                    BossSpawned?.Invoke(zombie);
+            }
+            if (version != m_runVersion || !m_gameplayEnabled)
+                return;
+        }
+
+        m_spawnTimer += delta;
         if (m_spawnTimer < GetCurrentSpawnInterval())
             return;
 
         m_spawnTimer = 0f;
-        if (AliveCount >= GetAliveCap())
-            return;
-      
-        TrySpawnNextZombie();
+        int living = AliveCount;
+        int namedLiving = 0;
+        foreach (ZombieController zombie in m_activeNamed)
+        {
+            if (zombie != null && zombie.isActiveAndEnabled && zombie.Stats.isActiveAndEnabled && zombie.Stats.IsAlive)
+                namedLiving++;
+        }
+        if (living < cap && living - namedLiving < cap - 3)
+            TrySpawnNextZombie();
     }
 
     private void OnDisable()
@@ -159,7 +251,7 @@ public class ZombieSpawner : MonoBehaviour
         m_spawnedInCurrentGroup = 0;
         m_spawnTimer = 0f;
         m_isRunning = true;
-        m_gameplayEnabled = true;
+        m_gameplayEnabled = !IsTimeline;
         return true;
     }
 
@@ -182,6 +274,7 @@ public class ZombieSpawner : MonoBehaviour
 
     public void EndRun()
     {
+        m_runVersion++;
         m_isRunning = false;
         m_gameplayEnabled = false;
 
@@ -189,6 +282,12 @@ public class ZombieSpawner : MonoBehaviour
             ReleaseZombie(m_activeZombies[i], false);
 
         m_activeZombies.Clear();
+        m_activeNamed.Clear();
+        m_spawnedEncounterIds.Clear();
+        m_pendingEncounters.Clear();
+        m_lastNamedAttemptFrame = -1;
+        m_lastElapsed = 0f;
+        m_firstWaveAnnounced = false;
         m_target = null;
         m_targetStats = null;
         m_currentWaveIndex = 0;
@@ -226,6 +325,9 @@ public class ZombieSpawner : MonoBehaviour
             error = "at least one wave is required.";
             return false;
         }
+
+        if (IsTimeline && !m_level.TryValidate(out error))
+            return false;
 
         for (int waveIndex = 0; waveIndex < RunWaves.Count; waveIndex++)
         {
@@ -313,24 +415,55 @@ public class ZombieSpawner : MonoBehaviour
         Wave wave = RunWaves[m_currentWaveIndex];
         ZombieGroup group = wave.ZombieGroups[m_currentGroupIndex];
 
-        if (!TryGetSpawnPosition(out Vector3 spawnPosition))
-            return;
+        if (TrySpawn(group.ZombiePrefab, false) != null)
+            AdvanceSpawnQuota(group);
+    }
+
+    private ZombieController TrySpawn(GameObject prefab, bool retryOnFailure)
+    {
+        if (m_spawnInProgress || !TryGetSpawnPosition(out Vector3 spawnPosition))
+            return null;
+
+        // Preparing a pooled instance raises synchronous reset and health events.
+        // Keep this reservation across restarts until the original call returns.
+        m_spawnInProgress = true;
+        try
+        {
+            return TryActivateZombie(prefab, spawnPosition, retryOnFailure, m_pool, m_runVersion);
+        }
+        finally
+        {
+            m_spawnInProgress = false;
+        }
+    }
+
+    private ZombieController TryActivateZombie(GameObject prefab, Vector3 spawnPosition, bool retryOnFailure,
+        ObjectPooling pool, int version)
+    {
         // Keep pooled zombies outside the disposable map hierarchy.
         Transform parent = m_level != null || m_spawnedZombieParent == null ? transform : m_spawnedZombieParent;
-        GameObject instance = m_pool.AcquireInactive(group.ZombiePrefab, parent);
+        GameObject instance = pool.AcquireInactive(prefab, parent);
         if (instance == null)
         {
-            AbortRun("the object pool failed to acquire a zombie instance.");
-            return;
+            if (!retryOnFailure && version == m_runVersion)
+                AbortRun("the object pool failed to acquire a zombie instance.");
+            return null;
         }
 
+        if (version != m_runVersion)
+            return null;
         instance.transform.SetPositionAndRotation(spawnPosition, GetSpawnRotation(spawnPosition));
         ZombieController zombie = instance.GetComponent<ZombieController>();
-        if (zombie == null || !zombie.PrepareForSpawn(m_target, m_targetStats, m_gameplayEnabled))
+        bool prepared = zombie != null && zombie.PrepareForSpawn(m_target, m_targetStats, m_gameplayEnabled);
+        if (!prepared || version != m_runVersion || !m_gameplayEnabled)
         {
-            m_pool.Despawn(instance);
-            AbortRun($"{group.ZombiePrefab.name} failed runtime zombie initialization.");
-            return;
+            if (zombie != null)
+                zombie.PrepareForPool();
+            if (pool != null)
+                pool.Despawn(instance);
+            if (!prepared && !retryOnFailure && version == m_runVersion)
+                AbortRun($"{prefab.name} failed runtime zombie initialization.");
+            return null;
         }
 
         zombie.Died += HandleZombieDied;
@@ -338,13 +471,22 @@ public class ZombieSpawner : MonoBehaviour
         zombie.Released += HandleZombieReleased;
         m_activeZombies.Add(zombie);
         instance.SetActive(true);
+        // EndRun already released enrolled instances, including this one.
+        if (version != m_runVersion)
+            return null;
+        if (!m_gameplayEnabled)
+        {
+            ReleaseZombie(zombie, false);
+            return null;
+        }
         if (!zombie.IsSpawnReady)
         {
             ReleaseZombie(zombie, false);
-            AbortRun($"{group.ZombiePrefab.name} could not activate on its NavMesh. Check its agent type and spawn surface.");
-            return;
+            if (!retryOnFailure && version == m_runVersion)
+                AbortRun($"{prefab.name} could not activate on its NavMesh. Check its agent type and spawn surface.");
+            return null;
         }
-        AdvanceSpawnQuota(group);
+        return zombie;
     }
 
     private bool TryGetSpawnPosition(out Vector3 position)
@@ -456,8 +598,11 @@ public class ZombieSpawner : MonoBehaviour
             return;
 
         m_currentGroupIndex = 0;
-        if (m_currentWaveIndex < RunWaves.Count - 1)
+        if (!IsTimeline && m_currentWaveIndex < RunWaves.Count - 1)
+        {
             m_currentWaveIndex++;
+            WaveChanged?.Invoke(CurrentWaveNumber);
+        }
     }
 
     private float GetCurrentSpawnInterval()
@@ -502,6 +647,7 @@ public class ZombieSpawner : MonoBehaviour
         if (!m_activeZombies.Remove(zombie))
             return;
 
+        m_activeNamed.Remove(zombie);
         zombie.Died -= HandleZombieDied;
         zombie.DeathCompleted -= HandleZombieDeathCompleted;
         zombie.Released -= HandleZombieReleased;

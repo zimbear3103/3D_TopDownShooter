@@ -2,6 +2,24 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
+public enum WaveProgressionMode
+{
+    SpawnQuota = 0,
+    SurvivalTimeline = 1
+}
+
+[System.Serializable]
+public class NamedEncounter
+{
+    [SerializeField] private string m_id;
+    [SerializeField, Min(1)] private int m_dueWaveNumber;
+    [SerializeField] private ZombieController m_prefab;
+
+    public string Id => m_id;
+    public int DueWaveNumber => m_dueWaveNumber;
+    public ZombieController Prefab => m_prefab;
+}
+
 [CreateAssetMenu(fileName = "LevelData", menuName = "Level/Level")]
 public class LevelScriptableObject : ScriptableObject
 {
@@ -13,8 +31,9 @@ public class LevelScriptableObject : ScriptableObject
     [SerializeField, Min(0.01f)] private float m_survivalDuration = 180f;
 
     [Header("Zombie Waves")]
-    [Tooltip("Waves run in order. The final wave repeats until the survival timer finishes.")]
+    [SerializeField] private WaveProgressionMode m_waveProgression;
     [SerializeField] private List<ZombieSpawner.Wave> m_waves = new();
+    [SerializeField] private List<NamedEncounter> m_namedEncounters = new();
     [SerializeField, Min(1)] private int m_aliveCap = 40;
     [Tooltip("Minimum horizontal distance in metres between the player and a zombie spawn.")]
     [SerializeField, Min(0f)] private float m_playerSafetyRadius = 5f;
@@ -24,6 +43,8 @@ public class LevelScriptableObject : ScriptableObject
     public LevelMap MapPrefab => m_mapPrefab;
     public float SurvivalDuration => m_survivalDuration;
     public IReadOnlyList<ZombieSpawner.Wave> Waves => m_waves;
+    public WaveProgressionMode WaveProgression => m_waveProgression;
+    public IReadOnlyList<NamedEncounter> NamedEncounters => m_namedEncounters;
     public int AliveCap => m_aliveCap;
     public float PlayerSafetyRadius => m_playerSafetyRadius;
 
@@ -62,12 +83,27 @@ public class LevelScriptableObject : ScriptableObject
             return false;
         }
 
+        if (m_waveProgression != WaveProgressionMode.SpawnQuota &&
+            m_waveProgression != WaveProgressionMode.SurvivalTimeline)
+        {
+            error = "Unknown Wave Progression mode.";
+            return false;
+        }
+
+        bool timed = m_waveProgression == WaveProgressionMode.SurvivalTimeline;
         for (int waveIndex = 0; waveIndex < m_waves.Count; waveIndex++)
         {
             ZombieSpawner.Wave wave = m_waves[waveIndex];
             if (wave == null || !IsFinite(wave.SpawnInterval) || wave.SpawnInterval <= 0f)
             {
                 error = $"Wave {waveIndex + 1} needs a finite Spawn Interval above zero.";
+                return false;
+            }
+
+            if (timed && (!IsFinite(wave.StartSecond) || wave.StartSecond >= m_survivalDuration ||
+                (waveIndex == 0 ? wave.StartSecond != 0f : wave.StartSecond <= m_waves[waveIndex - 1].StartSecond)))
+            {
+                error = $"Wave {waveIndex + 1} Start Second must begin at zero, increase strictly and precede the end of the run.";
                 return false;
             }
 
@@ -86,17 +122,51 @@ public class LevelScriptableObject : ScriptableObject
                     return false;
                 }
 
-                GameObject prefab = group.ZombiePrefab;
-                ZombieController controller = prefab.GetComponent<ZombieController>();
-                ZombieStats stats = prefab.GetComponent<ZombieStats>();
-                NavMeshAgent agent = prefab.GetComponent<NavMeshAgent>();
-                if (controller == null || !controller.enabled || stats == null || !stats.enabled ||
-                    agent == null || !agent.enabled)
-                {
-                    error = $"{prefab.name} needs enabled ZombieController, ZombieStats and NavMeshAgent components on its root.";
+                if (!TryValidateZombie(group.ZombiePrefab, out error))
                     return false;
+            }
+        }
+
+        if (timed)
+        {
+            if (m_aliveCap < 4)
+            {
+                error = "Survival Timeline needs an Alive Cap of at least 4.";
+                return false;
+            }
+
+            var ids = new HashSet<string>(System.StringComparer.Ordinal);
+            if (m_namedEncounters != null)
+            {
+                foreach (NamedEncounter encounter in m_namedEncounters)
+                {
+                    if (encounter == null || string.IsNullOrWhiteSpace(encounter.Id) || !ids.Add(encounter.Id) ||
+                        encounter.DueWaveNumber < 1 || encounter.DueWaveNumber > m_waves.Count || encounter.Prefab == null)
+                    {
+                        error = "Every named encounter needs a unique ID, a valid due wave and a zombie prefab.";
+                        return false;
+                    }
+
+                    if (!TryValidateZombie(encounter.Prefab.gameObject, out error))
+                        return false;
                 }
             }
+        }
+
+        error = null;
+        return true;
+    }
+
+    private bool TryValidateZombie(GameObject prefab, out string error)
+    {
+        var controller = prefab.GetComponent<ZombieController>();
+        var stats = prefab.GetComponent<ZombieStats>();
+        var agent = prefab.GetComponent<NavMeshAgent>();
+        if (prefab.transform.parent != null || controller == null || !controller.enabled || stats == null ||
+            !stats.enabled || agent == null || !agent.enabled || agent.agentTypeID != m_mapPrefab.NavMeshSurface.agentTypeID)
+        {
+            error = $"{prefab.name} needs enabled zombie components on its root and the map's NavMesh agent type.";
+            return false;
         }
 
         error = null;
