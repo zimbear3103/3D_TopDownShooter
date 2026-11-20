@@ -156,6 +156,7 @@ public class GamePlayController : Singleton<GamePlayController>
         m_lootDropController?.BeginRun(m_playerController, m_zombieSpawner, m_runVersion);
         // MainStateManager shows the HUD before the next gameplay tick opens input and spawning.
         SetGameState(GameStateType.Playing);
+        SoundManager.Instance?.OnPlayMusic(ESoundId.Bg_MainGame, isLoop: true);
         error = null;
         return true;
     }

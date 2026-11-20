@@ -55,7 +55,8 @@ public class SoundManager : Singleton<SoundManager>
     private void Awake()
     {
         EnsureGameplayVoices();
-        SetMuteSFX(PlayerPrefs.GetInt("UserOnSFX", 1) == 0);
+        ApplyAudioPreferences(PlayerPrefs.GetInt("UserOnMusic", 1) == 1,
+            PlayerPrefs.GetInt("UserOnSFX", 1) == 1);
     }
 
     private IEnumerator Start()
@@ -68,9 +69,14 @@ public class SoundManager : Singleton<SoundManager>
         if (profile == null)
             yield break;
 
-        SetMuteSFX(false);
-        SetMuteVoice(false);
-        SetMuteMusic(false);
+        ApplyAudioPreferences(profile.OnMusic, profile.OnSFX);
+    }
+
+    private void ApplyAudioPreferences(bool musicOn, bool sfxOn)
+    {
+        SetMuteMusic(!musicOn);
+        SetMuteSFX(!sfxOn);
+        SetMuteVoice(!sfxOn);
     }
 
     private void LateUpdate()

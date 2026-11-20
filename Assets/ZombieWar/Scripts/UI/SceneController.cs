@@ -9,12 +9,15 @@ public class SceneController : PersistenceSingleton<SceneController>
     public const string LoadingSceneName = "LoadScene";
     public const string GameplaySceneName = "GameplayZombie";
 
+    [SerializeField] private string m_gameplaySceneName = GameplaySceneName;
     private static SceneController m_activeController;
     private AsyncOperation m_asyncOp;
 
     public AsyncOperation AsyncOp => m_asyncOp;
     public bool IsLoading => m_asyncOp != null;
     public bool LastLoadSucceeded { get; private set; }
+    public static bool IsGameplaySceneActive => SceneManager.GetActiveScene().name ==
+        (m_activeController != null ? m_activeController.m_gameplaySceneName : GameplaySceneName);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetSession()
@@ -45,7 +48,7 @@ public class SceneController : PersistenceSingleton<SceneController>
     public IEnumerator LoadMainMenu(Action<float> updateCallback = null, Action callback = null)
     {
         // Home is a screen inside GameplayZombie, not a separate scene.
-        return LoadScene(GameplaySceneName, updateCallback, callback);
+        return LoadScene(m_gameplaySceneName, updateCallback, callback);
     }
 
     public IEnumerator LoadStartup(Action<float> updateCallback = null, Action callback = null)
@@ -55,7 +58,7 @@ public class SceneController : PersistenceSingleton<SceneController>
 
     public IEnumerator LoadGamePlay(Action<float> updateCallback = null, Action callback = null)
     {
-        return LoadScene(GameplaySceneName, updateCallback, callback);
+        return LoadScene(m_gameplaySceneName, updateCallback, callback);
     }
 
     private IEnumerator LoadScene(string sceneName, Action<float> updateCallback, Action callback)
@@ -64,7 +67,7 @@ public class SceneController : PersistenceSingleton<SceneController>
             yield break;
 
         LastLoadSucceeded = false;
-        if (!Application.CanStreamedLevelBeLoaded(sceneName))
+        if (string.IsNullOrWhiteSpace(sceneName) || !Application.CanStreamedLevelBeLoaded(sceneName))
         {
             Debug.LogError($"[SceneController] Cannot load '{sceneName}'. Enable it in the build scene list.", this);
             yield break;

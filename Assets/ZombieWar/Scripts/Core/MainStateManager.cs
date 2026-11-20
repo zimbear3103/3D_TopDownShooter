@@ -41,7 +41,7 @@ public class MainStateManager : PersistenceSingleton<MainStateManager>
         Time.timeScale = 1f;
 
         string startingScene = SceneManager.GetActiveScene().name;
-        if (startingScene == SceneController.GameplaySceneName)
+        if (SceneController.IsGameplaySceneActive)
         {
             // Direct Editor play uses the same Home -> Start flow as a build.
             SetMainState(MainStateType.MainMenu);
@@ -76,13 +76,13 @@ public class MainStateManager : PersistenceSingleton<MainStateManager>
                 if (loading == null || !loading.IsInitialized)
                     break;
                 SetStatus(MainStatusType.Update);
-                loading.ShowLoadingScreen(CallbackLoadingScreen);
+                loading.ShowWelcomeScreen(CallbackLoadingScreen);
                 break;
 
             case MainStateType.MainMenu:
                 if (m_mainStatus != MainStatusType.Enter)
                     break;
-                if (SceneManager.GetActiveScene().name != SceneController.GameplaySceneName)
+                if (!SceneController.IsGameplaySceneActive)
                 {
                     StartCoroutine(LoadHomeScene());
                     break;
@@ -126,7 +126,7 @@ public class MainStateManager : PersistenceSingleton<MainStateManager>
     public bool TryStartGameplay(Action<bool> completed = null)
     {
         if (m_mainState != MainStateType.MainMenu || m_mainStatus != MainStatusType.Update ||
-            m_isTransitioning || SceneManager.GetActiveScene().name != SceneController.GameplaySceneName)
+            m_isTransitioning || !SceneController.IsGameplaySceneActive)
             return false;
 
         m_isTransitioning = true;
@@ -179,8 +179,9 @@ public class MainStateManager : PersistenceSingleton<MainStateManager>
         m_isTransitioning = true;
         try
         {
-            yield return sceneController.LoadGamePlay();
-            if (sceneController.LastLoadSucceeded)
+            bool loaded = false;
+            yield return sceneController.LoadGamePlay(callback: () => loaded = true);
+            if (loaded)
                 CallbackLoadingScreen();
             else
                 SetStatus(MainStatusType.None);
