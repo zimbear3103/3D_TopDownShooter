@@ -221,7 +221,10 @@ public class GamePlayController : Singleton<GamePlayController>
                 m_bossHandler = boss =>
                 {
                     if (m_runVersion == runVersion && m_isRunActive && boss != null && boss.IsSpawnReady && boss.Stats.IsAlive)
+                    {
                         ActiveBossStats = boss.Stats;
+                        OnGetUIIngame()?.BindBoss(ActiveBossStats);
+                    }
                 };
                 m_subscribedSpawner.ZombieKilled += m_killedHandler;
                 m_subscribedSpawner.WaveChanged += m_waveHandler;
@@ -759,6 +762,7 @@ public class GamePlayController : Singleton<GamePlayController>
 
         hud.ClearAmmoPickup();
         hud.ClearDamageNumbers();
+        hud.ClearBoss();
         hud.SetWaveNumber(0);
     }
 

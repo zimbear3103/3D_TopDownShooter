@@ -6,6 +6,8 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent), typeof(ZombieStats))]
 public class ZombieController : MonoBehaviour
 {
+    private const float m_bossHoldingDistance = 2.5f;
+
     [SerializeField, Min(0.05f)] private float m_repathInterval = 0.25f;
     [SerializeField, Min(0f)] private float m_coverCheckHeight = 0.5f;
     [SerializeField] private LayerMask m_coverMask = Physics.DefaultRaycastLayers;
@@ -42,6 +44,7 @@ public class ZombieController : MonoBehaviour
     private PlayerStats m_targetStats;
     private NavMeshAgent m_agent;
     private ZombieStats m_stats;
+    private BossAoEController m_bossAttack;
     private float m_repathTimer;
     private float m_attackCooldownRemaining;
     private bool m_attackHitPending;
@@ -92,11 +95,23 @@ public class ZombieController : MonoBehaviour
 
     private void Update()
     {
-        if (m_isDying)
+        if (m_isDying || m_bossAttack != null)
             return;
 
         UpdateMovement();
         SynchronizeAnimation();
+    }
+
+    private void LateUpdate()
+    {
+        if (m_isDying || m_bossAttack == null)
+            return;
+
+        // The run countdown resolves in Update before a stomp can apply damage.
+        int spawnVersion = m_spawnVersion;
+        UpdateMovement();
+        if (m_isSpawned && m_spawnVersion == spawnVersion)
+            SynchronizeAnimation();
     }
 
     private void UpdateMovement()
@@ -110,17 +125,16 @@ public class ZombieController : MonoBehaviour
 
         float deltaTime = Time.deltaTime;
         m_repathTimer -= deltaTime;
-        m_attackCooldownRemaining = Mathf.Max(0f, m_attackCooldownRemaining - deltaTime);
-
-        if (m_knockbackVelocity.sqrMagnitude > 0.0001f)
+        if (m_bossAttack != null)
         {
-            m_attackHitPending = false;
-            SetAgentStopped(true);
-            m_agent.Move(m_knockbackVelocity * deltaTime);
-            m_knockbackVelocity = Vector3.MoveTowards(m_knockbackVelocity, Vector3.zero,
-                GetPositiveValue(m_knockbackDeceleration, 20f) * deltaTime);
+            UpdateBossMovement(deltaTime);
             return;
         }
+
+        m_attackCooldownRemaining = Mathf.Max(0f, m_attackCooldownRemaining - deltaTime);
+
+        if (MoveWithKnockback(deltaTime))
+            return;
 
         Vector3 direction = m_target.position - transform.position;
         direction.y = 0f;
@@ -137,11 +151,66 @@ public class ZombieController : MonoBehaviour
         if (CanUseAnimator())
             m_animator.ResetTrigger(m_attackHash);
 
-        if (m_repathTimer <= 0f)
+        RepathToTarget();
+    }
+
+    private void UpdateBossMovement(float deltaTime)
+    {
+        if (!m_bossAttack.isActiveAndEnabled)
         {
-            TrySetDestination(m_target.position);
-            m_repathTimer = GetPositiveValue(m_repathInterval, 0.25f);
+            SetAgentStopped(true);
+            return;
         }
+
+        int spawnVersion = m_spawnVersion;
+        bool wasWindingUp = m_bossAttack.IsWindingUp;
+        bool stopForStomp = m_bossAttack.TickAttack(deltaTime, m_knockbackVelocity.sqrMagnitude <= 0.0001f);
+        if (m_spawnVersion != spawnVersion || !CanPursueTarget())
+            return;
+
+        if (stopForStomp)
+        {
+            SetAgentStopped(true);
+            if (!wasWindingUp)
+            {
+                if (CanUseAnimator())
+                    m_animator.SetTrigger(m_attackHash);
+                AttackPerformed?.Invoke(this);
+            }
+            return;
+        }
+
+        if (MoveWithKnockback(deltaTime))
+            return;
+
+        Vector3 direction = m_target.position - transform.position;
+        direction.y = 0f;
+        bool inHoldingRange = direction.sqrMagnitude <= m_bossHoldingDistance * m_bossHoldingDistance;
+        SetAgentStopped(inHoldingRange);
+        if (!inHoldingRange)
+            RepathToTarget();
+    }
+
+    private bool MoveWithKnockback(float deltaTime)
+    {
+        if (m_knockbackVelocity.sqrMagnitude <= 0.0001f)
+            return false;
+
+        m_attackHitPending = false;
+        SetAgentStopped(true);
+        m_agent.Move(m_knockbackVelocity * deltaTime);
+        m_knockbackVelocity = Vector3.MoveTowards(m_knockbackVelocity, Vector3.zero,
+            GetPositiveValue(m_knockbackDeceleration, 20f) * deltaTime);
+        return true;
+    }
+
+    private void RepathToTarget()
+    {
+        if (m_repathTimer > 0f)
+            return;
+
+        TrySetDestination(m_target.position);
+        m_repathTimer = GetPositiveValue(m_repathInterval, 0.25f);
     }
 
     private void OnDisable()
@@ -165,13 +234,16 @@ public class ZombieController : MonoBehaviour
     public bool PrepareForSpawn(Transform target, PlayerStats targetStats, bool gameplayEnabled)
     {
         CacheComponents();
+        if (m_bossAttack != null)
+            m_bossAttack.CancelAttack();
         RuntimeStateReset?.Invoke(this);
         ResetDeathSequence();
 
         if (!gameObject.activeSelf && !enabled) enabled = true;
         if (!enabled || m_agent == null || !m_agent.enabled || m_stats == null || !m_stats.enabled ||
             target == null || !target.gameObject.activeInHierarchy || targetStats == null ||
-            !targetStats.isActiveAndEnabled || m_coverMask.value == 0)
+            !targetStats.isActiveAndEnabled ||
+            (m_bossAttack != null ? !m_bossAttack.IsConfigured : m_coverMask.value == 0))
             return false;
 
         m_target = target;
@@ -183,6 +255,8 @@ public class ZombieController : MonoBehaviour
         m_isSpawned = true;
         m_gameplayEnabled = gameplayEnabled;
 
+        if (m_bossAttack != null)
+            m_bossAttack.ResetForSpawn(targetStats);
         m_stats.RestoreFullHealth();
         m_stats.SetDamageEnabled(gameplayEnabled);
         ConfigureAgent();
@@ -280,7 +354,7 @@ public class ZombieController : MonoBehaviour
         if (m_stats != null)
             m_stats.SetDamageEnabled(m_gameplayEnabled);
 
-        SetAgentStopped(!m_gameplayEnabled);
+        SetAgentStopped(!m_gameplayEnabled || (m_bossAttack != null && m_bossAttack.IsWindingUp));
         SynchronizeAnimation();
     }
 
@@ -297,6 +371,7 @@ public class ZombieController : MonoBehaviour
 
         m_agent = GetComponent<NavMeshAgent>();
         m_stats = GetComponent<ZombieStats>();
+        m_bossAttack = GetComponent<BossAoEController>();
         if (m_animator == null)
             m_animator = GetComponentInChildren<Animator>(true);
         if (m_hitFlashEffect == null)
@@ -361,7 +436,7 @@ public class ZombieController : MonoBehaviour
     // Called by the attack clip at the contact frame on the Animator's GameObject.
     public void OnAttackHit()
     {
-        if (!m_attackHitPending)
+        if (m_bossAttack != null || !m_attackHitPending)
             return;
 
         // A miss also consumes this swing; repeated events must not retry the hit.
@@ -446,6 +521,8 @@ public class ZombieController : MonoBehaviour
 
         m_isDying = true;
         m_attackHitPending = false;
+        if (m_bossAttack != null)
+            m_bossAttack.CancelAttack();
         m_gameplayEnabled = false;
         m_knockbackVelocity = Vector3.zero;
         m_stats.SetDamageEnabled(false);
@@ -637,7 +714,8 @@ public class ZombieController : MonoBehaviour
     public void ApplyKnockback(Vector3 direction, float force)
     {
         if (!CanPursueTarget() || !IsFinite(force) || force <= 0f ||
-            !IsFinite(direction.x) || !IsFinite(direction.z))
+            !IsFinite(direction.x) || !IsFinite(direction.z) ||
+            (m_bossAttack != null && m_bossAttack.IsWindingUp))
             return;
 
         direction.y = 0f;
@@ -649,8 +727,11 @@ public class ZombieController : MonoBehaviour
 
     private void ClearRuntimeState()
     {
+        if (m_bossAttack != null)
+            m_bossAttack.CancelAttack();
         RuntimeStateReset?.Invoke(this);
         ResetDeathSequence();
+        m_attackHitPending = false;
         m_gameplayEnabled = false;
         m_target = null;
         m_targetStats = null;
@@ -663,7 +744,8 @@ public class ZombieController : MonoBehaviour
 
         SetAgentStopped(true);
         ResetAgentPath();
-        ResetAnimation();
+        // An OnDisable reset can run after Unity has deactivated the Animator internally.
+        // PrepareForSpawn and OnEnable evaluate the idle pose for the next use.
     }
 
     private static float GetPositiveValue(float value, float fallback)

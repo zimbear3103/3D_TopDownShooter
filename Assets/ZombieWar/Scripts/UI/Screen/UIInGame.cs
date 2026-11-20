@@ -20,6 +20,10 @@ public class UIInGame : UIScreen
     [Header("Run Counters")]
     [SerializeField] private TextMeshProUGUI m_waveText;
     [SerializeField] private TextMeshProUGUI m_killText;
+    [Header("Boss Health")]
+    [SerializeField] private GameObject m_bossHealthRoot;
+    [SerializeField] private Image m_bossHealthFill;
+    [SerializeField] private TMP_Text m_bossHealthText;
     [Header("Gameplay Actions")]
     [SerializeField] private Button m_bombButton;
     [SerializeField] private Button m_swapButton;
@@ -35,6 +39,7 @@ public class UIInGame : UIScreen
     private int m_displayedKillCount = -1;
     private float m_displayedHealth;
     private float m_ammoPickupDisplayUntil;
+    private ZombieStats m_boundBoss;
 
     private void OnEnable()
     {
@@ -56,6 +61,12 @@ public class UIInGame : UIScreen
         RefreshHud(true);
     }
 
+    public override void Hide()
+    {
+        ClearBoss();
+        base.Hide();
+    }
+
     private void LateUpdate()
     {
         RefreshHud();
@@ -75,6 +86,53 @@ public class UIInGame : UIScreen
             m_reloadButton.onClick.RemoveListener(OnReloadButtonPressed);
         ClearAmmoPickup();
         ClearDamageNumbers();
+        ClearBoss();
+    }
+
+    public void BindBoss(ZombieStats stats)
+    {
+        if (stats == null || !stats.IsAlive || !isActiveAndEnabled || m_panel == null || !m_panel.activeInHierarchy ||
+            m_bossHealthRoot == null || m_bossHealthFill == null || m_bossHealthText == null)
+        {
+            ClearBoss();
+            return;
+        }
+
+        if (m_boundBoss != stats)
+        {
+            ClearBoss();
+            m_boundBoss = stats;
+            m_boundBoss.HealthChanged += OnBossHealthChanged;
+        }
+
+        OnBossHealthChanged(stats.CurrentHealth, stats.MaxHealth);
+    }
+
+    public void ClearBoss()
+    {
+        if (m_boundBoss != null)
+            m_boundBoss.HealthChanged -= OnBossHealthChanged;
+
+        m_boundBoss = null;
+        if (m_bossHealthRoot != null)
+            m_bossHealthRoot.SetActive(false);
+    }
+
+    private void OnBossHealthChanged(float current, float maximum)
+    {
+        // Earlier health listeners can rebind the HUD during the same event.
+        if (m_boundBoss == null || current != m_boundBoss.CurrentHealth || maximum != m_boundBoss.MaxHealth)
+            return;
+
+        if (current <= 0f)
+        {
+            ClearBoss();
+            return;
+        }
+
+        m_bossHealthFill.fillAmount = current / maximum;
+        m_bossHealthText.SetText("BOSS  {0}/{1}", Mathf.Ceil(current), Mathf.Ceil(maximum));
+        m_bossHealthRoot.SetActive(true);
     }
 
     public void ShowDamageNumber(float amount, Vector3 worldPosition)
@@ -125,6 +183,9 @@ public class UIInGame : UIScreen
     private void RefreshHud(bool force = false)
     {
         GamePlayController gameController = GamePlayController.Instance;
+        if (force)
+            BindBoss(gameController != null && gameController.IsRunActive ? gameController.ActiveBossStats : null);
+
         PlayerController player = gameController != null ? gameController.Player : null;
         WeaponController weapon = player != null ? player.ActiveWeapon : null;
         WeaponScriptableObject weaponData = weapon != null ? weapon.Data : null;

@@ -149,6 +149,13 @@ public class LevelScriptableObject : ScriptableObject
 
                     if (!TryValidateZombie(encounter.Prefab.gameObject, out error))
                         return false;
+
+                    if (encounter.Id == "boss" &&
+                        (!encounter.Prefab.TryGetComponent(out BossAoEController stomp) || !stomp.IsConfigured))
+                    {
+                        error = "The boss encounter needs an enabled BossAoEController with valid stomp settings and a telegraph prefab.";
+                        return false;
+                    }
                 }
             }
         }
