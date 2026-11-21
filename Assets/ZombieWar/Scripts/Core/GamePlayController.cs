@@ -41,6 +41,8 @@ public class GamePlayController : Singleton<GamePlayController>
     private Action<int> m_waveHandler;
     private Action<ZombieController> m_bossHandler;
     private Coroutine m_resultCoroutine;
+    private string m_runId;
+    private string m_runLevelId;
     private string m_runName;
     private string m_runScoreKey;
     private float m_remainingTime;
@@ -78,6 +80,9 @@ public class GamePlayController : Singleton<GamePlayController>
         public int stars;
         public bool isWin;
         public bool isNewBest;
+        public string runId;
+        public string levelId;
+        public float survivedSeconds;
     }
 
     public RunResult LastRunResult { get; private set; }
@@ -145,8 +150,10 @@ public class GamePlayController : Singleton<GamePlayController>
         SubscribeRuntimeEvents();
         m_runDuration = level.SurvivalDuration;
         m_remainingTime = m_runDuration;
+        m_runId = Guid.NewGuid().ToString("N");
+        m_runLevelId = level.LevelId;
         m_runName = level.LevelName;
-        m_runScoreKey = $"level_{level.LevelId}";
+        m_runScoreKey = $"level_{m_runLevelId}";
         m_killCount = 0;
         m_resultResolved = false;
         m_resultShown = false;
@@ -547,37 +554,49 @@ public class GamePlayController : Singleton<GamePlayController>
 
         m_resultResolved = true;
         m_isRunActive = false;
-        m_lootDropController?.EndRun();
-        SetGameplayEnabled(false);
-        ClearRunFeedback();
-        m_zombieSpawner?.EndRun();
-        RestoreTimeScale();
+        int runVersion = m_runVersion;
+        // Freeze and persist the result before cleanup can invoke runtime callbacks.
         RecordRunResult(isWin);
+
+        m_lootDropController?.EndRun();
+        if (runVersion != m_runVersion)
+            return false;
+        SetGameplayEnabled(false);
+        if (runVersion != m_runVersion)
+            return false;
+        ClearRunFeedback();
+        if (runVersion != m_runVersion)
+            return false;
+        m_zombieSpawner?.EndRun();
+        if (runVersion != m_runVersion)
+            return false;
+        RestoreTimeScale();
         return true;
     }
 
     private void RecordRunResult(bool isWin)
     {
-        int bestScore = m_killCount;
-        bool isNewBest = false;
-        UserProfile userProfile = UserProfile.Instance;
+        var result = new RunResult
+        {
+            runId = m_runId,
+            levelId = m_runLevelId,
+            songName = m_runName,
+            score = m_killCount,
+            bestScore = m_killCount,
+            isWin = isWin,
+            survivedSeconds = Mathf.Clamp(m_runDuration - m_remainingTime, 0f, m_runDuration)
+        };
 
+        UserProfile userProfile = UserProfile.Instance;
         if (userProfile != null)
         {
             int previousBest = userProfile.GetBestScore(m_runScoreKey);
-            isNewBest = userProfile.SubmitSongScore(m_runScoreKey, m_killCount);
-            bestScore = Mathf.Max(previousBest, m_killCount);
+            result.isNewBest = userProfile.SubmitSongScore(m_runScoreKey, result.score);
+            result.bestScore = Mathf.Max(previousBest, result.score);
+            userProfile.SubmitLocalRun(result.levelId, result.runId, result.score, result.isWin, result.survivedSeconds);
         }
 
-        LastRunResult = new RunResult
-        {
-            songName = m_runName,
-            score = m_killCount,
-            bestScore = bestScore,
-            stars = 0,
-            isWin = isWin,
-            isNewBest = isNewBest
-        };
+        LastRunResult = result;
     }
 
     public void StartLevel()
@@ -724,6 +743,9 @@ public class GamePlayController : Singleton<GamePlayController>
 
     public void OnFreeData()
     {
+        m_isRunActive = false;
+        m_runId = null;
+        m_runLevelId = null;
         CancelDelayedCallbacks();
         m_lootDropController?.EndRun();
         SetGameplayEnabled(false);
@@ -746,7 +768,6 @@ public class GamePlayController : Singleton<GamePlayController>
         m_playerController = null;
         RestoreTimeScale();
         m_isPaused = false;
-        m_isRunActive = false;
         m_isSettingOpen = false;
         m_resultResolved = false;
         m_pauseReturnState = GameStateType.None;

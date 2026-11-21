@@ -11,12 +11,15 @@ using UnityEngine.TestTools;
 
 public abstract class ScopeBTestFixture
 {
+    private const string k_scopeBBoardKey = "ZombieWar.Top5.v1.scope_b_test";
     private Random.State m_randomState;
     private float m_timeScale;
     private bool m_stateCaptured;
     private bool m_testSceneLoaded;
     private GameObject m_system;
     private readonly Dictionary<string, int?> m_playerPrefs = new Dictionary<string, int?>();
+    private bool m_hadScopeBBoard;
+    private string m_scopeBBoard;
     private InputSettings m_originalInputSettings;
     private InputSettings m_testInputSettings;
 
@@ -25,6 +28,8 @@ public abstract class ScopeBTestFixture
     {
         m_randomState = Random.state;
         m_timeScale = Time.timeScale;
+        m_hadScopeBBoard = PlayerPrefs.HasKey(k_scopeBBoardKey);
+        m_scopeBBoard = m_hadScopeBBoard ? PlayerPrefs.GetString(k_scopeBBoardKey) : null;
         m_stateCaptured = true;
         foreach (string key in new[] { "UserDataSeeded", "UserCoin", "UserLevel", "UserStars", "UserOnMusic", "UserOnSFX", "UserOnVibration", "stars_Cartoon, Daniel Levi & Jeja - On & On (NCS Release)", "fav_Cartoon, Daniel Levi & Jeja - On & On (NCS Release)", "score_level_scope_b_test" })
             m_playerPrefs[key] = PlayerPrefs.HasKey(key) ? PlayerPrefs.GetInt(key) : (int?)null;
@@ -77,6 +82,11 @@ public abstract class ScopeBTestFixture
                     if (entry.Value.HasValue) PlayerPrefs.SetInt(entry.Key, entry.Value.Value);
                     else PlayerPrefs.DeleteKey(entry.Key);
                 }
+                if (m_stateCaptured)
+                {
+                    if (m_hadScopeBBoard) PlayerPrefs.SetString(k_scopeBBoardKey, m_scopeBBoard);
+                    else PlayerPrefs.DeleteKey(k_scopeBBoardKey);
+                }
                 PlayerPrefs.Save();
             }
             finally
@@ -101,6 +111,12 @@ public abstract class ScopeBTestFixture
         {
             Assert.That(PlayerPrefs.HasKey(entry.Key), Is.EqualTo(entry.Value.HasValue), entry.Key);
             if (entry.Value.HasValue) Assert.That(PlayerPrefs.GetInt(entry.Key), Is.EqualTo(entry.Value.Value), entry.Key);
+        }
+        if (m_stateCaptured)
+        {
+            Assert.That(PlayerPrefs.HasKey(k_scopeBBoardKey), Is.EqualTo(m_hadScopeBBoard), k_scopeBBoardKey);
+            if (m_hadScopeBBoard)
+                Assert.That(PlayerPrefs.GetString(k_scopeBBoardKey), Is.EqualTo(m_scopeBBoard), k_scopeBBoardKey);
         }
         m_playerPrefs.Clear();
     }

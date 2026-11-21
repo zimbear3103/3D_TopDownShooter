@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using Christina.UI;
 using NUnit.Framework;
 using TMPro;
@@ -21,7 +22,9 @@ public sealed class WelcomeVisualTests
     private const string k_loadPath = "Assets/ZombieWar/Scenes/LoadScene.unity";
     private readonly Dictionary<string, int?> m_prefs = new Dictionary<string, int?>();
     private string m_boardKey;
+    private bool m_hadBoard;
     private string m_savedBoard;
+    private LevelScriptableObject m_isolatedLevel;
     private string m_captureStem;
     private float m_timeScale;
     private int m_frameRate;
@@ -66,10 +69,7 @@ public sealed class WelcomeVisualTests
         Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(SceneController.GameplaySceneName));
         var home = UIManager.Instance.GetUIScreen(ScreenType.Home);
         Assert.That(home.Panel.activeInHierarchy, Is.True);
-        string levelId = LevelManager.Instance.SelectedLevel.LevelId;
-        PreserveInt("score_level_" + levelId);
-        m_boardKey = "ZombieWar.Top5.v1." + levelId;
-        m_savedBoard = PlayerPrefs.HasKey(m_boardKey) ? PlayerPrefs.GetString(m_boardKey) : null;
+        InstallIsolatedLevel();
         yield return Capture("home");
         var homeSettings = Reference<Button>(home, "m_settingButton");
         var nextLevel = Reference<Button>(home, "m_nextLevelButton");
@@ -171,6 +171,27 @@ public sealed class WelcomeVisualTests
         m_prefs.Add(key, PlayerPrefs.HasKey(key) ? PlayerPrefs.GetInt(key) : (int?)null);
     }
 
+    private void InstallIsolatedLevel()
+    {
+        const BindingFlags instanceFields = BindingFlags.Instance | BindingFlags.NonPublic;
+        var manager = LevelManager.Instance;
+        Assert.That(manager, Is.Not.Null);
+        Assert.That(manager.SelectedLevel, Is.Not.Null);
+        string levelId = $"scope_b_welcome_{Guid.NewGuid():N}";
+        m_isolatedLevel = Object.Instantiate(manager.SelectedLevel);
+        typeof(LevelScriptableObject).GetField("m_levelId", instanceFields).SetValue(m_isolatedLevel, levelId);
+
+        PreserveInt("score_level_" + levelId);
+        m_boardKey = "ZombieWar.Top5.v1." + levelId;
+        m_hadBoard = PlayerPrefs.HasKey(m_boardKey);
+        m_savedBoard = m_hadBoard ? PlayerPrefs.GetString(m_boardKey) : null;
+
+        FieldInfo levelField = typeof(LevelManager).GetField("m_levels", instanceFields);
+        var levels = new List<LevelScriptableObject>((List<LevelScriptableObject>)levelField.GetValue(manager));
+        levels[manager.SelectedLevelIndex] = m_isolatedLevel;
+        levelField.SetValue(manager, levels);
+    }
+
     [UnityTearDown]
     public IEnumerator RestoreSceneAndProfile()
     {
@@ -193,6 +214,9 @@ public sealed class WelcomeVisualTests
         }
         finally
         {
+            if (m_isolatedLevel != null)
+                Object.Destroy(m_isolatedLevel);
+            m_isolatedLevel = null;
             foreach (var entry in m_prefs)
             {
                 if (entry.Value.HasValue)
@@ -202,7 +226,7 @@ public sealed class WelcomeVisualTests
             }
             if (m_boardKey != null)
             {
-                if (m_savedBoard != null)
+                if (m_hadBoard)
                     PlayerPrefs.SetString(m_boardKey, m_savedBoard);
                 else
                     PlayerPrefs.DeleteKey(m_boardKey);
