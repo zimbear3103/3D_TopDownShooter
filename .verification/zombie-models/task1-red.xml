@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-23 18:50:06Z" end-time="2026-11-23 18:50:06Z" duration="0.0501383">
+  <test-suite type="TestSuite" id="1000" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="52" result="Failed" site="Child" start-time="2026-11-23 18:50:06Z" end-time="2026-11-23 18:50:06Z" duration="0.050138" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1075" name="ZombieWar.EditMode.Tests.dll" fullname="F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll" runstate="Runnable" testcasecount="52" result="Failed" site="Child" start-time="2026-11-23 18:50:06Z" end-time="2026-11-23 18:50:06Z" duration="0.037711" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="4448" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1073" name="ZombieModelAssetTests" fullname="ZombieModelAssetTests" classname="ZombieModelAssetTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-11-23 18:50:06Z" end-time="2026-11-23 18:50:06Z" duration="0.034860" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1074" name="Tank_Rebake_PreservesAssetAndBindPose" fullname="ZombieModelAssetTests.Tank_Rebake_PreservesAssetAndBindPose" methodname="Tank_Rebake_PreservesAssetAndBindPose" classname="ZombieModelAssetTests" runstate="Runnable" seed="957187526" result="Failed" start-time="2026-11-23 18:50:06Z" end-time="2026-11-23 18:50:06Z" duration="0.016437" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  The baked Tank mesh is missing.
+  Expected: not null
+  But was:  null
+]]></message>
+            <stack-trace><![CDATA[at ZombieModelAssetTests.Tank_Rebake_PreservesAssetAndBindPose () [0x0000c] in F:\3D_TopDownShooter\.zmodelqa\Assets\Tests\EditMode\ZombieModelAssetTests.cs:19
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,139 @@
+Discovered tree: 52 cases
+InputSchemeTests.KeyboardBindings_HaveKeyboardGroup Passed 
+
+InputSchemeTests Passed 
+
+LocalLeaderboardTests.GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit("{invalid") Passed 
+
+LocalLeaderboardTests.GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit("{}") Passed 
+
+LocalLeaderboardTests.GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit("{\"version\":99,\"nextCompletedOrder\":1,\"entries\":[]}") Passed 
+
+LocalLeaderboardTests.GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit("{\"version\":1,\"nextCompletedOrder\":0,\"entries\":[]}") Passed 
+
+LocalLeaderboardTests.GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit("{\"version\":1,\"nextCompletedOrder\":2,\"lastSubmittedRunId\":\"broken\",\"entries\":[{\"runId\":\"broken\",\"levelId\":\"wrong-level\",\"kills\":7,\"completedOrder\":1}]}") Passed 
+
+LocalLeaderboardTests.GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit Passed 
+
+LocalLeaderboardTests.GetLocalTop5_ExplicitZeroesAndFalse_ReturnsPersistedLoss Passed 
+
+LocalLeaderboardTests.GetLocalTop5_MissingBoard_ReturnsEmptyWithoutCreatingKey Passed 
+
+LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers("\"isWin\":false,\"survivedSeconds\":0") Passed 
+
+LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers("\"kills\":0,\"survivedSeconds\":0") Passed 
+
+LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers("\"kills\":0,\"isWin\":false") Passed 
+
+LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers("\"kills\":\"0\",\"isWin\":false,\"survivedSeconds\":0") Passed 
+
+LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers("\"kills\":0,\"isWin\":\"false\",\"survivedSeconds\":0") Passed 
+
+LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers("\"kills\":0,\"isWin\":false,\"survivedSeconds\":\"0\"") Passed 
+
+LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_DuplicateRetainedOrMostRecentTrimmedId_DoesNotChangeStorage Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(null,"run",1,12.0f) Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard("","run",1,12.0f) Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(" ","run",1,12.0f) Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard("fixture",null,1,12.0f) Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard("fixture","",1,12.0f) Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard("fixture"," ",1,12.0f) Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard("fixture","run",-1,12.0f) Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard("fixture","run",1,-1.0f) Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard("fixture","run",1,float.NaN) Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard("fixture","run",1,float.PositiveInfinity) Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard("fixture","run",1,float.NegativeInfinity) Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_MoreThanFiveRanks_KeepsHighestKillsAndEarliestTies Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_TwoRawLevelIds_UsesIndependentBoards Passed 
+
+LocalLeaderboardTests.SubmitLocalRun_ZeroKillLoss_PersistsAllFieldsAcrossProfileInstances Passed 
+
+LocalLeaderboardTests Passed 
+
+ScopeBTestRunnerCaptureTests.Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput Passed 
+
+ScopeBTestRunnerCaptureTests.Run_ExistingXml_PreservesSentinelAndState Passed 
+
+ScopeBTestRunnerCaptureTests.Run_InvalidMode_PreservesSessionOutputAndOptions Passed 
+
+ScopeBTestRunnerCaptureTests.Run_XmlTextPath_RejectsBeforeStateMutation Passed 
+
+ScopeBTestRunnerCaptureTests Passed 
+
+SettingsEventTests.ToggleEvents_Prefab_PreserveTargetsAndVoidArguments Passed 
+
+SettingsEventTests Passed 
+
+WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel("duplicate") Passed 
+
+WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel("due") Passed 
+
+WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel("missing") Passed 
+
+WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel("agent") Passed 
+
+WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel("component") Passed 
+
+WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel("cap") Passed 
+
+WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel Passed 
+
+WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel(0,1.0f) Passed 
+
+WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel(1,-1.0f) Passed 
+
+WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel(1,float.NaN) Passed 
+
+WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel(1,float.PositiveInfinity) Passed 
+
+WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel(2,15.0f) Passed 
+
+WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel(9,180.0f) Passed 
+
+WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel Passed 
+
+WaveConfigurationTests.WaveProgression_LegacyLevelUsesModeZeroAndKeepsQuota Failed   Expected string length 10 but was 16. Strings differ at index 1.
+  Expected: "SpawnQuota"
+  But was:  "SurvivalTimeline"
+  ------------^
+
+at WaveConfigurationTests.WaveProgression_LegacyLevelUsesModeZeroAndKeepsQuota () [0x00025] in F:\3D_TopDownShooter\.zmodelqa\Assets\Tests\EditMode\WaveConfigurationTests.cs:18
+
+WaveConfigurationTests.WaveProgression_ScopeBLevelHasTenPhasesAndThreeSeparateNamedEncounters Passed 
+
+WaveConfigurationTests.ZombieData_ArchetypeWiresItsOwnStats("Walker",100.0f,2.0f,10.0f) Passed 
+
+WaveConfigurationTests.ZombieData_ArchetypeWiresItsOwnStats("Runner",60.0f,3.0f,8.0f) Passed 
+
+WaveConfigurationTests.ZombieData_ArchetypeWiresItsOwnStats("Tank",300.0f,1.2f,20.0f) Passed 
+
+WaveConfigurationTests.ZombieData_ArchetypeWiresItsOwnStats Passed 
+
+WaveConfigurationTests Failed(Child) One or more child tests had errors
+
+ZombieModelAssetTests.Tank_Rebake_PreservesAssetAndBindPose Passed 
+
+ZombieModelAssetTests Passed 
+
+F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll Failed(Child) One or more child tests had errors
+
+3D_TopDownShooter Failed(Child) One or more child tests had errors
+
+Result: Failed(Child) passed: 51 failed: 1 skipped: 0
