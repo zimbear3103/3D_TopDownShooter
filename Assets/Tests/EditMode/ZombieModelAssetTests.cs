@@ -10,14 +10,13 @@ public class ZombieModelAssetTests
 {
     private const string m_modelPath = "Assets/ZombieWar/Model/Zombie/";
     private const string m_prototypePath = "Assets/ZombieWar/Prefabs/Tests/ZombieModels/";
-    private const string m_enemyPath = "Assets/ZombieWar/Prefabs/Ingame/Enemies/";
 
     [Test]
     public void Tank_Rebake_PreservesAssetAndBindPose()
     {
         var published = AssetDatabase.LoadAssetAtPath<Mesh>(m_modelPath + "Baked/Tank.asset");
         Assert.That(published, Is.Not.Null, "The baked Tank mesh is missing.");
-        var source = AssetDatabase.LoadAssetAtPath<GameObject>(m_enemyPath + "Tank.prefab")
+        var source = AssetDatabase.LoadAssetAtPath<GameObject>(m_modelPath + "Zombie.fbx")
             .GetComponentInChildren<SkinnedMeshRenderer>();
         var importer = AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(source.sharedMesh));
         string importSettings = EditorJsonUtility.ToJson(importer);
@@ -34,7 +33,7 @@ public class ZombieModelAssetTests
             var author = (GameObject)PrefabUtility.InstantiatePrefab(armor, instance.scene);
             author.transform.SetParent(target.transform, false);
             AssertBody(source.sharedMesh, published);
-            AssertArmor(target, author);
+            AssertAttachments(target, author, source.sharedMesh);
 
             // Exercise a rotated, non-uniform authoring frame as well as the scaled Tank rig.
             author.transform.localRotation = Quaternion.Euler(8f, 0f, -4f);
@@ -44,13 +43,17 @@ public class ZombieModelAssetTests
             bake.Invoke(null, new object[] { target, author, true, scratch });
             string guidBefore = AssetDatabase.AssetPathToGUID(scratch);
             Assert.That(guidBefore, Is.Not.Empty);
+            int attachmentStart = source.sharedMesh.vertexCount;
+            Vector3 before = target.sharedMesh.vertices[attachmentStart];
+            author.transform.localPosition += new Vector3(.08f, 0f, 0f);
             bake.Invoke(null, new object[] { target, author, true, scratch });
+            Assert.That(Vector3.Distance(before, target.sharedMesh.vertices[attachmentStart]), Is.GreaterThan(.001f));
             string guidAfter = AssetDatabase.AssetPathToGUID(scratch);
             Assert.That(guidAfter, Is.EqualTo(guidBefore));
             AssetDatabase.ImportAsset(scratch, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
             Assert.That(target.sharedMesh, Is.SameAs(AssetDatabase.LoadAssetAtPath<Mesh>(scratch)));
             AssertBody(source.sharedMesh, target.sharedMesh);
-            AssertArmor(target, author);
+            AssertAttachments(target, author, source.sharedMesh);
             Assert.That(EditorJsonUtility.ToJson(importer), Is.EqualTo(importSettings));
         }
         finally
@@ -58,6 +61,70 @@ public class ZombieModelAssetTests
             PrefabUtility.UnloadPrefabContents(instance);
             AssetDatabase.DeleteAsset(scratch);
         }
+    }
+
+    [Test]
+    public void RunnerAndRifleCarrier_RunOverride_PreservesOtherClips()
+    {
+        const string animationPath = "Assets/ZombieWar/Animation/Zombie/";
+        var original = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(animationPath + "ZombieAnimation.controller");
+        var run = AssetDatabase.LoadAssetAtPath<AnimationClip>(animationPath + "run.anim");
+        var runner = AssetDatabase.LoadAssetAtPath<GameObject>(m_prototypePath + "Runner.prefab");
+        var rifle = AssetDatabase.LoadAssetAtPath<GameObject>(m_prototypePath + "RifleCarrier.prefab");
+        var controller = runner.GetComponentInChildren<Animator>().runtimeAnimatorController as AnimatorOverrideController;
+        Assert.That(controller, Is.Not.Null, "Runner is missing its dedicated run pose.");
+        Assert.That(rifle.GetComponentInChildren<Animator>().runtimeAnimatorController, Is.SameAs(controller));
+        Assert.That(controller.runtimeAnimatorController, Is.SameAs(original));
+        var overrides = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+        controller.GetOverrides(overrides);
+        var active = overrides.Where(pair => pair.Value && pair.Value != pair.Key).ToArray();
+        Assert.That(active.Length, Is.EqualTo(1), "Only the run clip should differ.");
+        Assert.That(active[0].Key, Is.SameAs(run));
+        Assert.That(active[0].Value.length, Is.EqualTo(run.length).Within(.0001f));
+        Assert.That(active[0].Value.isLooping, Is.EqualTo(run.isLooping));
+        var body = AssetDatabase.LoadAssetAtPath<GameObject>(m_modelPath + "Zombie.fbx").GetComponentInChildren<SkinnedMeshRenderer>();
+        Assert.That(runner.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh, Is.SameAs(body.sharedMesh));
+    }
+
+    [TestCase("RifleCarrier", "RiflePack", false)]
+    [TestCase("ShotgunCarrier", "ShotgunPack", true)]
+    public void Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment(string carrier, string pack, bool hasArmor)
+    {
+        var published = AssetDatabase.LoadAssetAtPath<Mesh>(m_modelPath + "Baked/" + carrier + ".asset");
+        Assert.That(published, Is.Not.Null, "The baked " + carrier + " mesh is missing.");
+        var body = AssetDatabase.LoadAssetAtPath<GameObject>(m_modelPath + "Zombie.fbx")
+            .GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh;
+        Assert.That(published, Is.Not.SameAs(body));
+        var instance = PrefabUtility.LoadPrefabContents(m_prototypePath + carrier + ".prefab");
+        try
+        {
+            var skin = instance.GetComponentInChildren<SkinnedMeshRenderer>();
+            Assert.That(skin.sharedMesh, Is.SameAs(published));
+            AssertBody(body, published);
+            var attachments = new GameObject("Attachments");
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(attachments, instance.scene);
+            attachments.transform.SetParent(skin.transform, false);
+            if (hasArmor) AddAuthoringSource("TankArmor", attachments);
+            var model = AddAuthoringSource(pack, attachments);
+            var pieces = model.GetComponentsInChildren<MeshFilter>(true);
+            Assert.That(pieces, Is.Not.Empty);
+            foreach (var piece in pieces)
+                Assert.That(piece.transform.parent.name, Is.EqualTo("Zombie_Spine2"), piece.name);
+            AssertAttachments(skin, attachments, body);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(instance);
+        }
+    }
+
+    private static GameObject AddAuthoringSource(string name, GameObject parent)
+    {
+        var asset = AssetDatabase.LoadAssetAtPath<GameObject>(m_modelPath + "Authoring/" + name + ".prefab");
+        Assert.That(asset, Is.Not.Null, name);
+        var instance = (GameObject)PrefabUtility.InstantiatePrefab(asset, parent.scene);
+        instance.transform.SetParent(parent.transform, false);
+        return instance;
     }
 
     private static void AssertBody(Mesh body, Mesh combined)
@@ -83,7 +150,7 @@ public class ZombieModelAssetTests
         }
     }
 
-    private static void AssertArmor(SkinnedMeshRenderer target, GameObject author)
+    private static void AssertAttachments(SkinnedMeshRenderer target, GameObject author, Mesh body)
     {
         var mesh = target.sharedMesh;
         var materials = target.sharedMaterials;
@@ -95,9 +162,7 @@ public class ZombieModelAssetTests
         var weights = mesh.boneWeights;
         var bones = target.bones;
         var bindposes = mesh.bindposes;
-        var source = AssetDatabase.LoadAssetAtPath<GameObject>(m_enemyPath + "Tank.prefab")
-            .GetComponentInChildren<SkinnedMeshRenderer>();
-        int offset = source.sharedMesh.vertexCount;
+        int offset = body.vertexCount;
         var triangles = new Dictionary<Material, List<int>>();
         foreach (var part in parts)
         {
@@ -136,7 +201,7 @@ public class ZombieModelAssetTests
         {
             int slot = Array.IndexOf(materials, pair.Key);
             Assert.That(slot, Is.GreaterThanOrEqualTo(0));
-            Assert.That(mesh.GetTriangles(slot).Where(i => i >= source.sharedMesh.vertexCount), Is.EqualTo(pair.Value));
+            Assert.That(mesh.GetTriangles(slot).Where(i => i >= body.vertexCount), Is.EqualTo(pair.Value));
         }
     }
 }
