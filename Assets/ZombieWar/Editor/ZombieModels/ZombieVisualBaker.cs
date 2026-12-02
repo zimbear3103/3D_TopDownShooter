@@ -36,6 +36,13 @@ public static class ZombieVisualBaker
         Bounds coverage = original.localBounds;
         foreach (var part in authoringRoot.GetComponentsInChildren<MeshFilter>(true))
         {
+            var binding = part.GetComponent<ZombieSkinBinding>();
+            if (binding && part.TryGetComponent<UnityEngine.ProBuilder.ProBuilderMesh>(out var editable))
+            {
+                // Import may split vertices for UV2. Weights follow the editable vertex order.
+                editable.ToMesh();
+                editable.Refresh();
+            }
             var geometry = part.sharedMesh;
             if (!geometry) throw new ArgumentException("Missing editable mesh on " + part.name);
             var group = part.transform.parent;
@@ -45,6 +52,16 @@ public static class ZombieVisualBaker
                 index = Array.FindIndex(bones, bone => bone && bone.name == group.name);
                 group = group.parent;
             }
+            int[] chain = null;
+            if (binding)
+            {
+                if (binding.VertexCoordinates == null || binding.VertexCoordinates.Length != geometry.vertexCount ||
+                    binding.BoneNames == null || binding.BoneNames.Length == 0)
+                    throw new ArgumentException("Incomplete skin mapping on " + part.name);
+                chain = Array.ConvertAll(binding.BoneNames, name => Array.FindIndex(bones, bone => bone && bone.name == name));
+                if (Array.Exists(chain, element => element < 0)) throw new ArgumentException("Unknown skin bone on " + part.name);
+                index = chain[0];
+            }
             if (index < 0) throw new ArgumentException("No matching zombie bone group for " + part.name);
             Matrix4x4 toBone = bones[index].worldToLocalMatrix * part.transform.localToWorldMatrix;
             int start = data.positions.Count;
@@ -52,17 +69,43 @@ public static class ZombieVisualBaker
             var bindToRoot = target.rootBone.worldToLocalMatrix * bones[index].localToWorldMatrix * bindposes[index];
             for (int i = start; i < data.positions.Count; i++)
             {
-                data.weights.Add(new BoneWeight { boneIndex0 = index, weight0 = 1f });
+                var weight = new BoneWeight { boneIndex0 = index, weight0 = 1f };
+                if (binding)
+                {
+                    float coordinate = binding.VertexCoordinates[i - start];
+                    if (!(coordinate >= 0 && coordinate <= chain.Length - 1))
+                        throw new ArgumentException("Invalid skin coordinate on " + part.name);
+                    int lower = Mathf.FloorToInt(coordinate);
+                    float blend = coordinate - lower;
+                    weight.boneIndex0 = chain[lower];
+                    weight.weight0 = 1f - blend;
+                    if (blend > 0f)
+                    {
+                        weight.boneIndex1 = chain[lower + 1];
+                        weight.weight1 = blend;
+                    }
+                }
+                data.weights.Add(weight);
                 coverage.Encapsulate(bindToRoot.MultiplyPoint3x4(data.positions[i]));
             }
         }
 
-        var result = data.CreateMesh(bindposes, Path.GetFileNameWithoutExtension(meshAssetPath));
-        if (existing is Mesh output)
+        if (!includeOriginalBody && authoringRoot.GetComponentInChildren<ZombieSkinBinding>(true))
         {
-            EditorUtility.CopySerialized(result, output);
-            UnityEngine.Object.DestroyImmediate(result);
-            result = output;
+            // The long arm swings out of the narrow bind-pose depth during chase and stomp.
+            // Reserve its lateral reach on the forward and vertical axes of the root bone.
+            float reach = Mathf.Max(Mathf.Abs(coverage.min.x), Mathf.Abs(coverage.max.x));
+            var extents = coverage.extents;
+            extents.y = Mathf.Max(extents.y, reach);
+            extents.z = Mathf.Max(extents.z, reach);
+            coverage.extents = extents;
+        }
+
+        var result = existing as Mesh;
+        if (!result) result = new Mesh { name = Path.GetFileNameWithoutExtension(meshAssetPath) };
+        data.WriteMesh(result, bindposes);
+        if (existing)
+        {
             EditorUtility.SetDirty(result);
             AssetDatabase.SaveAssetIfDirty(result);
         }
@@ -135,10 +178,11 @@ public static class ZombieVisualBaker
             }
         }
 
-        internal Mesh CreateMesh(Matrix4x4[] bindposes, string name)
+        internal void WriteMesh(Mesh mesh, Matrix4x4[] bindposes)
         {
             if (positions.Count == 0) throw new InvalidOperationException("The authoring hierarchy has no geometry.");
-            var mesh = new Mesh { name = name, bindposes = bindposes };
+            mesh.Clear(false);
+            mesh.bindposes = bindposes;
             if (positions.Count > ushort.MaxValue) mesh.indexFormat = IndexFormat.UInt32;
             mesh.SetVertices(positions);
             mesh.SetNormals(m_normals);
@@ -148,7 +192,7 @@ public static class ZombieVisualBaker
             mesh.subMeshCount = materials.Count;
             for (int i = 0; i < materials.Count; i++) mesh.SetTriangles(m_triangles[i], i, false);
             mesh.RecalculateBounds();
-            return mesh;
+
         }
     }
 }
