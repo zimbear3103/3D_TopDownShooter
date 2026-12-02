@@ -32,3 +32,19 @@ Lần Play Mode đầu ghi nhận vertex vượt bounds 0,531 m trên camera-edg
 SHA-256 file authoring là 07C86E8A3FEF203B1C6EEB373B39453E59113D2C9988E0A09663F0F26931580C. Mesh cuối là 9BCCF0460B87A445DD2328627C340A5F49FF583CABE988977F248842FF20565B. Prefab test là 43724D281D2262FCBCDD1F203D958490292E938EF96446A3A4C2A965FA5F6644. Clone QA và main dùng cùng nội dung và meta cho các file bàn giao.
 
 Trong 35 mẫu lúc còn sống, tay trái thấp nhất ở 1,012 m trên root; boot thấp nhất 0,075 m dưới root. Phép đo dùng root actor làm mốc và chưa đo sai số so với mặt terrain tại từng ngón chân. Ảnh dying là một frame của clip, trước dissolve. Kiểm tra nhiều góc spawn, hit flash của boss, dissolve và tái dùng instance thuộc Task 4. Lỗi EditMode còn lại là WaveConfigurationTests.WaveProgression_LegacyLevelUsesModeZeroAndKeepsQuota do fixture chờ SpawnQuota trong khi LevelData dùng SurvivalTimeline.
+
+## Review round 1 · Tiếp xúc đế giày với terrain
+
+Trong clone QA, chạy PlayMode filter `BruteFootContactTests.Chase_PlantedSolesTouchTerrainAndAlternate` với fixture ScopeBTest. Bản capture độc lập và CSV đặt ở `.verification/zombie-models/BruteFootContactTests.cs` và `task3-foot-contact.csv`. Để chạy lại, đặt file .cs cùng assembly PlayMode trong clone rồi chạy filter. Test ghi CSV vào thư mục evidence của main từ clone.
+
+Lượt đầu không render camera từng frame. State Moving và normalizedTime vẫn tiến nhưng cả hai đế đều nằm ngang ở cùng khoảng hở 0,0951 m trong toàn bộ chu kỳ. Lượt sau render đúng Camera.main vào target 800 × 450, chỉ đo khi bounds của boss nằm trong frustum. Animation, rig, culling mode, NavMeshAgent và mesh dùng nguyên cấu hình. XML `task3-foot-initial.xml` ghi nhận phép đo pose đứng yên. XML `task3-foot-rendered.xml` ghi 1/1 pass trên đúng mesh 9BCCF046…0565B.
+
+Mỗi frame chiếu tám tia từ tám vertex độc lập ở vòng đế ngoài của từng chân, xuống TerrainCollider của ScopeBMap(Clone). Collider và Terrain render dùng cùng TerrainData. Ở chiều cao boss khoảng 2,5 m, dung sai chống chân là −3,5 đến +4 cm (tối đa 1,6% chiều cao). Kiểm tra toàn bộ chuỗi không xuyên sâu hơn −3,5 cm. Đối chứng yêu cầu chân kia nhấc ít nhất 10 cm trong mẫu chống chân, để hai chân treo cùng nhau không thể pass.
+
+| Trong 288 frame chase | Trái | Phải |
+| --- | --- | --- |
+| Mẫu chống chân đồng thời chân kia nhấc | 16 trên 3 lượt tiếp cận | 109 trên 4 lượt tiếp cận |
+| Khoảng cách đế với mặt terrain trong các mẫu chống | +0,52 đến +3,87 cm | −2,68 đến +3,97 cm |
+| Độ hở đế lớn nhất khi nhấc | 25,55 cm | 20,43 cm |
+
+Mỗi dòng CSV lưu phase, chân, vị trí world của điểm đế thấp nhất, cao độ địa hình ngay dưới điểm đó và khoảng hở của chân đối diện. Mặt terrain đoạn chase này phẳng. Kết quả đủ để giữ geometry hiện tại; độ trượt ngang và đường dốc nằm ngoài phép đo.
