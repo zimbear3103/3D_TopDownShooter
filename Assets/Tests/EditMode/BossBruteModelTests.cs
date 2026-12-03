@@ -77,10 +77,34 @@ public class BossBruteModelTests
             Assert.That(authoredVertices, Is.EqualTo(mesh.vertexCount));
             var bake = Type.GetType("ZombieVisualBaker, Assembly-CSharp-Editor", true).GetMethod("Bake");
             bake.Invoke(null, new object[] { skin, author, false, scratch });
-            CollectionAssert.AreEqual(mesh.vertices, skin.sharedMesh.vertices);
-            CollectionAssert.AreEqual(weights, skin.sharedMesh.boneWeights);
-            CollectionAssert.AreEqual(mesh.uv, skin.sharedMesh.uv);
-            CollectionAssert.AreEqual(mesh.normals, skin.sharedMesh.normals);
+            string scratchGuid = AssetDatabase.AssetPathToGUID(scratch);
+            Assert.That(scratchGuid, Is.Not.Empty);
+
+            // Seed an obsolete atlas coordinate and skin weight on the existing asset.
+            var previousBake = skin.sharedMesh;
+            var oldUv = previousBake.uv;
+            oldUv[0] += Vector2.one;
+            previousBake.uv = oldUv;
+            var oldWeights = previousBake.boneWeights;
+            oldWeights[0] = new BoneWeight { boneIndex0 = (weights[0].boneIndex0 + 1) % skin.bones.Length, weight0 = 1f };
+            previousBake.boneWeights = oldWeights;
+            EditorUtility.SetDirty(previousBake);
+            AssetDatabase.SaveAssetIfDirty(previousBake);
+            const ImportAssetOptions reimport = ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport;
+            AssetDatabase.ImportAsset(scratch, reimport);
+            var stale = AssetDatabase.LoadAssetAtPath<Mesh>(scratch);
+            Assert.That(stale.uv[0], Is.EqualTo(oldUv[0]));
+            Assert.That(stale.boneWeights[0].boneIndex0, Is.EqualTo(oldWeights[0].boneIndex0));
+
+            bake.Invoke(null, new object[] { skin, author, false, scratch });
+            AssetDatabase.ImportAsset(scratch, reimport);
+            var restored = AssetDatabase.LoadAssetAtPath<Mesh>(scratch);
+            Assert.That(AssetDatabase.AssetPathToGUID(scratch), Is.EqualTo(scratchGuid));
+            Assert.That(skin.sharedMesh, Is.SameAs(restored));
+            CollectionAssert.AreEqual(mesh.vertices, restored.vertices);
+            CollectionAssert.AreEqual(weights, restored.boneWeights);
+            CollectionAssert.AreEqual(mesh.uv, restored.uv);
+            CollectionAssert.AreEqual(mesh.normals, restored.normals);
         }
         finally
         {
