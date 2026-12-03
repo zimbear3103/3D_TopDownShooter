@@ -231,7 +231,7 @@ public class WaveScheduleTests : ScopeBTestFixture
         yield return null;
         game.SetGameState(GamePlayController.GameStateType.None);
         var level = Object.Instantiate(AssetDatabase.LoadAssetAtPath<LevelScriptableObject>(
-            "Assets/ZombieWar/ScriptableObjects/LevelData.asset"));
+            "Assets/ZombieWar/ScriptableObjects/Tests/LegacyQuotaLevel.asset"));
         try
         {
             var serialized = new SerializedObject(level);

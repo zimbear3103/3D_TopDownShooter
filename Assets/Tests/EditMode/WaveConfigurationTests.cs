@@ -8,7 +8,7 @@ using UnityEngine.AI;
 public class WaveConfigurationTests
 {
     private const string ScopeBLevelPath = "Assets/ZombieWar/ScriptableObjects/Tests/ScopeBLevel.asset";
-    private const string LegacyLevelPath = "Assets/ZombieWar/ScriptableObjects/LevelData.asset";
+    private const string LegacyLevelPath = "Assets/ZombieWar/ScriptableObjects/Tests/LegacyQuotaLevel.asset";
 
     [Test]
     public void WaveProgression_LegacyLevelUsesModeZeroAndKeepsQuota()
