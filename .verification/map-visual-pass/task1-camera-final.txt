@@ -1,0 +1,14 @@
+Discovered tree: 125 cases
+Editor options: originalEnabled=True originalFlags=3 runEnabled=True runFlags=2
+MilitaryBaseCameraQa.GameplayCamera_PrototypeMap_CapturesMatchedRoutePoses Passed 
+
+MilitaryBaseCameraQa.GameplayCamera_StockMap_CapturesMatchedRoutePoses Passed 
+
+MilitaryBaseCameraQa Passed 
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Passed 
+
+3D_TopDownShooter Passed 
+
+Result: Passed passed: 2 failed: 0 skipped: 0
+Restored Editor options: enabled=True flags=3
