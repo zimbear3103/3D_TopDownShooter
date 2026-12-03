@@ -48,34 +48,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5457960183633598705, guid: 4850146f411446e0a274a5dc06fe3edd, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 22100000, guid: f3124c7451afeb444b06f6723a6f7be3, type: 2}
-    - target: {fileID: 7027378098440801895, guid: 4850146f411446e0a274a5dc06fe3edd, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 4300000, guid: 85b195bcb44b0e8448cac3535001f4ea, type: 2}
-    - target: {fileID: 7027378098440801895, guid: 4850146f411446e0a274a5dc06fe3edd, type: 3}
-      propertyPath: m_AABB.m_Center.x
-      value: 0.00000011920929
-      objectReference: {fileID: 0}
-    - target: {fileID: 7027378098440801895, guid: 4850146f411446e0a274a5dc06fe3edd, type: 3}
-      propertyPath: m_AABB.m_Center.z
-      value: -0.041162744
-      objectReference: {fileID: 0}
-    - target: {fileID: 7027378098440801895, guid: 4850146f411446e0a274a5dc06fe3edd, type: 3}
-      propertyPath: m_AABB.m_Extent.z
-      value: 0.22883727
-      objectReference: {fileID: 0}
-    - target: {fileID: 7027378098440801895, guid: 4850146f411446e0a274a5dc06fe3edd, type: 3}
-      propertyPath: m_Materials.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7027378098440801895, guid: 4850146f411446e0a274a5dc06fe3edd, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: fc755e92d041af14dadee646a00c6e2b, type: 2}
     - target: {fileID: 8777715326002827088, guid: 4850146f411446e0a274a5dc06fe3edd, type: 3}
       propertyPath: m_Name
       value: RifleCarrier

@@ -48,10 +48,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5457960183633598705, guid: 6267c9f175e243a1a2d5b2aa951ad6b9, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 22100000, guid: f3124c7451afeb444b06f6723a6f7be3, type: 2}
     - target: {fileID: 8777715326002827088, guid: 6267c9f175e243a1a2d5b2aa951ad6b9, type: 3}
       propertyPath: m_Name
       value: Runner

@@ -65,9 +65,33 @@ PrefabInstance:
       value: 1.226271
       objectReference: {fileID: 0}
     - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: m_Mesh
       value:
-      objectReference: {fileID: 2100000, guid: d86f8e82a2e44852a5eec404467a7484, type: 2}
+      objectReference: {fileID: 4300000, guid: bba9210d112548c4f80f084f401dce9d, type: 2}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: -0.12500012
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: -0.030330598
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 1.0200003
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 1.1450005
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 1.1450005
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value:
+      objectReference: {fileID: 2100000, guid: fc755e92d041af14dadee646a00c6e2b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

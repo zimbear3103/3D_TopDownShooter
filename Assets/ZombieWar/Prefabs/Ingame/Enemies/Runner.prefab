@@ -68,6 +68,10 @@ PrefabInstance:
       propertyPath: m_Center.y
       value: 0.8453836
       objectReference: {fileID: 0}
+    - target: {fileID: 2186069110835341496, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_Controller
+      value:
+      objectReference: {fileID: 22100000, guid: f3124c7451afeb444b06f6723a6f7be3, type: 2}
     - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value:
