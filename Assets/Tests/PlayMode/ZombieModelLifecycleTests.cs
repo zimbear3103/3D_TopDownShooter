@@ -289,14 +289,16 @@ public class ZombieModelLifecycleTests : ScopeBTestFixture
         Place(boss, forward * 2f);
         boss.SetGameplayEnabled(true);
         var stomp = boss.GetComponent<BossAoEController>();
-        deadline = Time.realtimeSinceStartup + 8f;
-        while (!stomp.IsWindingUp && Time.realtimeSinceStartup < deadline)
+        float windupStartDeadline = Time.realtimeSinceStartup + 8f;
+        while (!stomp.IsWindingUp && Time.realtimeSinceStartup < windupStartDeadline)
             yield return null;
         Assert.That(stomp.IsWindingUp, Is.True);
         float health = m_player.Stats.CurrentHealth;
         yield return Capture("stomp-windup");
-        while (stomp.IsWindingUp && Time.realtimeSinceStartup < deadline)
+        float stompCompletionDeadline = Time.realtimeSinceStartup + 8f;
+        while (stomp.IsWindingUp && Time.realtimeSinceStartup < stompCompletionDeadline)
             yield return null;
+        Assert.That(stomp.IsWindingUp, Is.False, "Boss stomp did not finish its windup.");
         Assert.That(m_player.Stats.CurrentHealth, Is.LessThan(health));
         yield return Capture("stomp-impact");
     }
