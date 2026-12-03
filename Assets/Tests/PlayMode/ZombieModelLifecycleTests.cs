@@ -124,6 +124,8 @@ public class ZombieModelLifecycleTests : ScopeBTestFixture
             Assert.That(Reference<Renderer>(dissolve, "m_targetRenderer"), Is.SameAs(body), variant);
             Assert.That(particles.shape.skinnedMeshRenderer, Is.SameAs(body), variant);
             Assert.That(particles.shape.shapeType, Is.EqualTo(ParticleSystemShapeType.SkinnedMeshRenderer));
+            Assert.That(body.sharedMesh.subMeshCount == 1 || !particles.shape.useMeshMaterialIndex, Is.True,
+                variant + " dissolve particles must sample every material slot of a multi-material mesh.");
             originalMaterials.Add(variant, body.sharedMaterials);
             effects.Add(variant, dissolve);
             systems.Add(variant, particles);
