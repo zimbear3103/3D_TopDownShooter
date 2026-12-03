@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="56" result="Passed" total="56" passed="56" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 03:33:36Z" end-time="2026-12-03 03:33:38Z" duration="2.0292269">
+  <test-suite type="TestSuite" id="1140" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-12-03 03:33:36Z" end-time="2026-12-03 03:33:38Z" duration="2.029227" total="56" passed="56" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1221" name="ZombieWar.EditMode.Tests.dll" fullname="F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-12-03 03:33:36Z" end-time="2026-12-03 03:33:38Z" duration="1.929035" total="56" passed="56" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5064" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1151" name="BossBruteModelTests" fullname="BossBruteModelTests" classname="BossBruteModelTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 03:33:36Z" end-time="2026-12-03 03:33:36Z" duration="0.770125" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1152" name="BossBrute_NewBody_UsesOriginalRigAndValidWeights" fullname="BossBruteModelTests.BossBrute_NewBody_UsesOriginalRigAndValidWeights" methodname="BossBrute_NewBody_UsesOriginalRigAndValidWeights" classname="BossBruteModelTests" runstate="Runnable" seed="1815261751" result="Passed" start-time="2026-12-03 03:33:36Z" end-time="2026-12-03 03:33:36Z" duration="0.667542" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1153" name="InputSchemeTests" fullname="InputSchemeTests" classname="InputSchemeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 03:33:36Z" end-time="2026-12-03 03:33:36Z" duration="0.052620" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1154" name="KeyboardBindings_HaveKeyboardGroup" fullname="InputSchemeTests.KeyboardBindings_HaveKeyboardGroup" methodname="KeyboardBindings_HaveKeyboardGroup" classname="InputSchemeTests" runstate="Runnable" seed="1227721030" result="Passed" start-time="2026-12-03 03:33:36Z" end-time="2026-12-03 03:33:36Z" duration="0.002466" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1155" name="LocalLeaderboardTests" fullname="LocalLeaderboardTests" classname="LocalLeaderboardTests" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-03 03:33:36Z" end-time="2026-12-03 03:33:37Z" duration="0.199593" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="ParameterizedMethod" id="1178" name="GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit" fullname="LocalLeaderboardTests.GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit" classname="LocalLeaderboardTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 03:33:36Z" end-time="2026-12-03 03:33:37Z" duration="0.127251" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1173" name="GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit(&quot;{invalid&quot;)" fullname="LocalLeaderboardTests.GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit(&quot;{invalid&quot;)" methodname="GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit" classname="LocalLeaderboardTests" runstate="Runnable" seed="7861225" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.019268" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1174" name="GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit(&quot;{}&quot;)" fullname="LocalLeaderboardTests.GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit(&quot;{}&quot;)" methodname="GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit" classname="LocalLeaderboardTests" runstate="Runnable" seed="1627720633" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001487" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1175" name="GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit(&quot;{\&quot;version\&quot;:99,\&quot;nextCompletedOrder\&quot;:1,\&quot;entries\&quot;:[]}&quot;)" fullname="LocalLeaderboardTests.GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit(&quot;{\&quot;version\&quot;:99,\&quot;nextCompletedOrder\&quot;:1,\&quot;entries\&quot;:[]}&quot;)" methodname="GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit" classname="LocalLeaderboardTests" runstate="Runnable" seed="694065046" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001200" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1176" name="GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit(&quot;{\&quot;version\&quot;:1,\&quot;nextCompletedOrder\&quot;:0,\&quot;entries\&quot;:[]}&quot;)" fullname="LocalLeaderboardTests.GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit(&quot;{\&quot;version\&quot;:1,\&quot;nextCompletedOrder\&quot;:0,\&quot;entries\&quot;:[]}&quot;)" methodname="GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit" classname="LocalLeaderboardTests" runstate="Runnable" seed="1554834566" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001030" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1177" name="GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit(&quot;{\&quot;version\&quot;:1,\&quot;nextCompletedOrder\&quot;:2,\&quot;lastSubmittedRunId\&quot;:\&quot;broken\&quot;,\&quot;entries\&quot;:[{\&quot;runId\&quot;:\&quot;broken\&quot;,\&quot;levelId\&quot;:\&quot;wrong-level\&quot;,\&quot;kills\&quot;:7,\&quot;completedOrder\&quot;:1}]}&quot;)" fullname="LocalLeaderboardTests.GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit(&quot;{\&quot;version\&quot;:1,\&quot;nextCompletedOrder\&quot;:2,\&quot;lastSubmittedRunId\&quot;:\&quot;broken\&quot;,\&quot;entries\&quot;:[{\&quot;runId\&quot;:\&quot;broken\&quot;,\&quot;levelId\&quot;:\&quot;wrong-level\&quot;,\&quot;kills\&quot;:7,\&quot;completedOrder\&quot;:1}]}&quot;)" methodname="GetLocalTop5_CorruptBoard_LeavesBytesAndLegacyBestUntilValidSubmit" classname="LocalLeaderboardTests" runstate="Runnable" seed="1473743263" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001458" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1186" name="GetLocalTop5_ExplicitZeroesAndFalse_ReturnsPersistedLoss" fullname="LocalLeaderboardTests.GetLocalTop5_ExplicitZeroesAndFalse_ReturnsPersistedLoss" methodname="GetLocalTop5_ExplicitZeroesAndFalse_ReturnsPersistedLoss" classname="LocalLeaderboardTests" runstate="Runnable" seed="924048911" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.002182" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1156" name="GetLocalTop5_MissingBoard_ReturnsEmptyWithoutCreatingKey" fullname="LocalLeaderboardTests.GetLocalTop5_MissingBoard_ReturnsEmptyWithoutCreatingKey" methodname="GetLocalTop5_MissingBoard_ReturnsEmptyWithoutCreatingKey" classname="LocalLeaderboardTests" runstate="Runnable" seed="412934002" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000769" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1185" name="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers" fullname="LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers" classname="LocalLeaderboardTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.013887" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1179" name="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers(&quot;\&quot;isWin\&quot;:false,\&quot;survivedSeconds\&quot;:0&quot;)" fullname="LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers(&quot;\&quot;isWin\&quot;:false,\&quot;survivedSeconds\&quot;:0&quot;)" methodname="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers" classname="LocalLeaderboardTests" runstate="Runnable" seed="1729668171" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001564" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1180" name="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers(&quot;\&quot;kills\&quot;:0,\&quot;survivedSeconds\&quot;:0&quot;)" fullname="LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers(&quot;\&quot;kills\&quot;:0,\&quot;survivedSeconds\&quot;:0&quot;)" methodname="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers" classname="LocalLeaderboardTests" runstate="Runnable" seed="1055105642" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001297" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1181" name="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers(&quot;\&quot;kills\&quot;:0,\&quot;isWin\&quot;:false&quot;)" fullname="LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers(&quot;\&quot;kills\&quot;:0,\&quot;isWin\&quot;:false&quot;)" methodname="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers" classname="LocalLeaderboardTests" runstate="Runnable" seed="1940987972" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001219" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1182" name="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers(&quot;\&quot;kills\&quot;:\&quot;0\&quot;,\&quot;isWin\&quot;:false,\&quot;survivedSeconds\&quot;:0&quot;)" fullname="LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers(&quot;\&quot;kills\&quot;:\&quot;0\&quot;,\&quot;isWin\&quot;:false,\&quot;survivedSeconds\&quot;:0&quot;)" methodname="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers" classname="LocalLeaderboardTests" runstate="Runnable" seed="1099652957" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001252" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1183" name="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers(&quot;\&quot;kills\&quot;:0,\&quot;isWin\&quot;:\&quot;false\&quot;,\&quot;survivedSeconds\&quot;:0&quot;)" fullname="LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers(&quot;\&quot;kills\&quot;:0,\&quot;isWin\&quot;:\&quot;false\&quot;,\&quot;survivedSeconds\&quot;:0&quot;)" methodname="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers" classname="LocalLeaderboardTests" runstate="Runnable" seed="285149495" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001331" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1184" name="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers(&quot;\&quot;kills\&quot;:0,\&quot;isWin\&quot;:false,\&quot;survivedSeconds\&quot;:\&quot;0\&quot;&quot;)" fullname="LocalLeaderboardTests.GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers(&quot;\&quot;kills\&quot;:0,\&quot;isWin\&quot;:false,\&quot;survivedSeconds\&quot;:\&quot;0\&quot;&quot;)" methodname="GetLocalTop5_MissingOrMistypedResultField_LeavesBytesAndRecovers" classname="LocalLeaderboardTests" runstate="Runnable" seed="2063623260" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001094" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1159" name="SubmitLocalRun_DuplicateRetainedOrMostRecentTrimmedId_DoesNotChangeStorage" fullname="LocalLeaderboardTests.SubmitLocalRun_DuplicateRetainedOrMostRecentTrimmedId_DoesNotChangeStorage" methodname="SubmitLocalRun_DuplicateRetainedOrMostRecentTrimmedId_DoesNotChangeStorage" classname="LocalLeaderboardTests" runstate="Runnable" seed="1738151863" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.003933" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1172" name="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" fullname="LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" classname="LocalLeaderboardTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.025609" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1161" name="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(null,&quot;run&quot;,1,12.0f)" fullname="LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(null,&quot;run&quot;,1,12.0f)" methodname="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" classname="LocalLeaderboardTests" runstate="Runnable" seed="108061747" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001670" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1162" name="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;&quot;,&quot;run&quot;,1,12.0f)" fullname="LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;&quot;,&quot;run&quot;,1,12.0f)" methodname="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" classname="LocalLeaderboardTests" runstate="Runnable" seed="2019605874" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000819" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1163" name="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot; &quot;,&quot;run&quot;,1,12.0f)" fullname="LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot; &quot;,&quot;run&quot;,1,12.0f)" methodname="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" classname="LocalLeaderboardTests" runstate="Runnable" seed="1549687378" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000655" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1164" name="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,null,1,12.0f)" fullname="LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,null,1,12.0f)" methodname="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" classname="LocalLeaderboardTests" runstate="Runnable" seed="79898095" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000579" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1165" name="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot;&quot;,1,12.0f)" fullname="LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot;&quot;,1,12.0f)" methodname="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" classname="LocalLeaderboardTests" runstate="Runnable" seed="1821543180" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000567" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1166" name="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot; &quot;,1,12.0f)" fullname="LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot; &quot;,1,12.0f)" methodname="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" classname="LocalLeaderboardTests" runstate="Runnable" seed="1988228655" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000592" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1167" name="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot;run&quot;,-1,12.0f)" fullname="LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot;run&quot;,-1,12.0f)" methodname="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" classname="LocalLeaderboardTests" runstate="Runnable" seed="1298438882" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000683" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1168" name="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot;run&quot;,1,-1.0f)" fullname="LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot;run&quot;,1,-1.0f)" methodname="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" classname="LocalLeaderboardTests" runstate="Runnable" seed="1871971301" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000623" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1169" name="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot;run&quot;,1,float.NaN)" fullname="LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot;run&quot;,1,float.NaN)" methodname="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" classname="LocalLeaderboardTests" runstate="Runnable" seed="2053808640" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000609" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1170" name="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot;run&quot;,1,float.PositiveInfinity)" fullname="LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot;run&quot;,1,float.PositiveInfinity)" methodname="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" classname="LocalLeaderboardTests" runstate="Runnable" seed="1536624977" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000516" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1171" name="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot;run&quot;,1,float.NegativeInfinity)" fullname="LocalLeaderboardTests.SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard(&quot;fixture&quot;,&quot;run&quot;,1,float.NegativeInfinity)" methodname="SubmitLocalRun_InvalidInput_RejectsWithoutChangingBoard" classname="LocalLeaderboardTests" runstate="Runnable" seed="295596267" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000564" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1158" name="SubmitLocalRun_MoreThanFiveRanks_KeepsHighestKillsAndEarliestTies" fullname="LocalLeaderboardTests.SubmitLocalRun_MoreThanFiveRanks_KeepsHighestKillsAndEarliestTies" methodname="SubmitLocalRun_MoreThanFiveRanks_KeepsHighestKillsAndEarliestTies" classname="LocalLeaderboardTests" runstate="Runnable" seed="768281341" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.005410" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1160" name="SubmitLocalRun_TwoRawLevelIds_UsesIndependentBoards" fullname="LocalLeaderboardTests.SubmitLocalRun_TwoRawLevelIds_UsesIndependentBoards" methodname="SubmitLocalRun_TwoRawLevelIds_UsesIndependentBoards" classname="LocalLeaderboardTests" runstate="Runnable" seed="1036644080" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.002313" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1157" name="SubmitLocalRun_ZeroKillLoss_PersistsAllFieldsAcrossProfileInstances" fullname="LocalLeaderboardTests.SubmitLocalRun_ZeroKillLoss_PersistsAllFieldsAcrossProfileInstances" methodname="SubmitLocalRun_ZeroKillLoss_PersistsAllFieldsAcrossProfileInstances" classname="LocalLeaderboardTests" runstate="Runnable" seed="80153916" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001864" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1187" name="ScopeBTestRunnerCaptureTests" fullname="ScopeBTestRunnerCaptureTests" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.028345" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1191" name="Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput" fullname="ScopeBTestRunnerCaptureTests.Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput" methodname="Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" seed="29132676" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.007929" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1188" name="Run_ExistingXml_PreservesSentinelAndState" fullname="ScopeBTestRunnerCaptureTests.Run_ExistingXml_PreservesSentinelAndState" methodname="Run_ExistingXml_PreservesSentinelAndState" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" seed="1602376183" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.007416" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1190" name="Run_InvalidMode_PreservesSessionOutputAndOptions" fullname="ScopeBTestRunnerCaptureTests.Run_InvalidMode_PreservesSessionOutputAndOptions" methodname="Run_InvalidMode_PreservesSessionOutputAndOptions" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" seed="733252464" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000951" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1189" name="Run_XmlTextPath_RejectsBeforeStateMutation" fullname="ScopeBTestRunnerCaptureTests.Run_XmlTextPath_RejectsBeforeStateMutation" methodname="Run_XmlTextPath_RejectsBeforeStateMutation" classname="ScopeBTestRunnerCaptureTests" runstate="Runnable" seed="1976831440" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000832" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1192" name="SettingsEventTests" fullname="SettingsEventTests" classname="SettingsEventTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.015563" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1193" name="ToggleEvents_Prefab_PreserveTargetsAndVoidArguments" fullname="SettingsEventTests.ToggleEvents_Prefab_PreserveTargetsAndVoidArguments" methodname="ToggleEvents_Prefab_PreserveTargetsAndVoidArguments" classname="SettingsEventTests" runstate="Runnable" seed="1610319827" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.003040" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1194" name="WaveConfigurationTests" fullname="WaveConfigurationTests" classname="WaveConfigurationTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.157984" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="ParameterizedMethod" id="1210" name="TryValidate_InvalidEncounterOrCapRejectsLevel" fullname="WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.108257" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1204" name="TryValidate_InvalidEncounterOrCapRejectsLevel(&quot;duplicate&quot;)" fullname="WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel(&quot;duplicate&quot;)" methodname="TryValidate_InvalidEncounterOrCapRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" seed="1022468685" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.002309" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1205" name="TryValidate_InvalidEncounterOrCapRejectsLevel(&quot;due&quot;)" fullname="WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel(&quot;due&quot;)" methodname="TryValidate_InvalidEncounterOrCapRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" seed="177070311" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000717" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1206" name="TryValidate_InvalidEncounterOrCapRejectsLevel(&quot;missing&quot;)" fullname="WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel(&quot;missing&quot;)" methodname="TryValidate_InvalidEncounterOrCapRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" seed="1353300721" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000691" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1207" name="TryValidate_InvalidEncounterOrCapRejectsLevel(&quot;agent&quot;)" fullname="WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel(&quot;agent&quot;)" methodname="TryValidate_InvalidEncounterOrCapRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" seed="1738108978" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001097" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1208" name="TryValidate_InvalidEncounterOrCapRejectsLevel(&quot;component&quot;)" fullname="WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel(&quot;component&quot;)" methodname="TryValidate_InvalidEncounterOrCapRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" seed="326927703" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000720" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1209" name="TryValidate_InvalidEncounterOrCapRejectsLevel(&quot;cap&quot;)" fullname="WaveConfigurationTests.TryValidate_InvalidEncounterOrCapRejectsLevel(&quot;cap&quot;)" methodname="TryValidate_InvalidEncounterOrCapRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" seed="153253271" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000787" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-suite type="ParameterizedMethod" id="1203" name="TryValidate_InvalidTimelineStartRejectsLevel" fullname="WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.010255" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1197" name="TryValidate_InvalidTimelineStartRejectsLevel(0,1.0f)" fullname="WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel(0,1.0f)" methodname="TryValidate_InvalidTimelineStartRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" seed="1045659664" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001793" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1198" name="TryValidate_InvalidTimelineStartRejectsLevel(1,-1.0f)" fullname="WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel(1,-1.0f)" methodname="TryValidate_InvalidTimelineStartRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" seed="1059031091" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000526" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1199" name="TryValidate_InvalidTimelineStartRejectsLevel(1,float.NaN)" fullname="WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel(1,float.NaN)" methodname="TryValidate_InvalidTimelineStartRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" seed="309606168" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000524" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1200" name="TryValidate_InvalidTimelineStartRejectsLevel(1,float.PositiveInfinity)" fullname="WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel(1,float.PositiveInfinity)" methodname="TryValidate_InvalidTimelineStartRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" seed="122118672" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000491" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1201" name="TryValidate_InvalidTimelineStartRejectsLevel(2,15.0f)" fullname="WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel(2,15.0f)" methodname="TryValidate_InvalidTimelineStartRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" seed="959244912" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000483" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1202" name="TryValidate_InvalidTimelineStartRejectsLevel(9,180.0f)" fullname="WaveConfigurationTests.TryValidate_InvalidTimelineStartRejectsLevel(9,180.0f)" methodname="TryValidate_InvalidTimelineStartRejectsLevel" classname="WaveConfigurationTests" runstate="Runnable" seed="186946654" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000487" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1195" name="WaveProgression_LegacyLevelUsesModeZeroAndKeepsQuota" fullname="WaveConfigurationTests.WaveProgression_LegacyLevelUsesModeZeroAndKeepsQuota" methodname="WaveProgression_LegacyLevelUsesModeZeroAndKeepsQuota" classname="WaveConfigurationTests" runstate="Runnable" seed="497508674" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.007580" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1196" name="WaveProgression_ScopeBLevelHasTenPhasesAndThreeSeparateNamedEncounters" fullname="WaveConfigurationTests.WaveProgression_ScopeBLevelHasTenPhasesAndThreeSeparateNamedEncounters" methodname="WaveProgression_ScopeBLevelHasTenPhasesAndThreeSeparateNamedEncounters" classname="WaveConfigurationTests" runstate="Runnable" seed="211299238" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.005408" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1214" name="ZombieData_ArchetypeWiresItsOwnStats" fullname="WaveConfigurationTests.ZombieData_ArchetypeWiresItsOwnStats" classname="WaveConfigurationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.015832" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1211" name="ZombieData_ArchetypeWiresItsOwnStats(&quot;Walker&quot;,100.0f,2.0f,10.0f)" fullname="WaveConfigurationTests.ZombieData_ArchetypeWiresItsOwnStats(&quot;Walker&quot;,100.0f,2.0f,10.0f)" methodname="ZombieData_ArchetypeWiresItsOwnStats" classname="WaveConfigurationTests" runstate="Runnable" seed="152602698" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.001208" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1212" name="ZombieData_ArchetypeWiresItsOwnStats(&quot;Runner&quot;,60.0f,3.0f,8.0f)" fullname="WaveConfigurationTests.ZombieData_ArchetypeWiresItsOwnStats(&quot;Runner&quot;,60.0f,3.0f,8.0f)" methodname="ZombieData_ArchetypeWiresItsOwnStats" classname="WaveConfigurationTests" runstate="Runnable" seed="230763801" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000328" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1213" name="ZombieData_ArchetypeWiresItsOwnStats(&quot;Tank&quot;,300.0f,1.2f,20.0f)" fullname="WaveConfigurationTests.ZombieData_ArchetypeWiresItsOwnStats(&quot;Tank&quot;,300.0f,1.2f,20.0f)" methodname="ZombieData_ArchetypeWiresItsOwnStats" classname="WaveConfigurationTests" runstate="Runnable" seed="1490259263" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.000326" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestFixture" id="1215" name="ZombieModelAssetTests" fullname="ZombieModelAssetTests" classname="ZombieModelAssetTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:38Z" duration="0.700269" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="ParameterizedMethod" id="1220" name="Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment" fullname="ZombieModelAssetTests.Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment" classname="ZombieModelAssetTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.298122" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1218" name="Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment(&quot;RifleCarrier&quot;,&quot;RiflePack&quot;,False)" fullname="ZombieModelAssetTests.Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment(&quot;RifleCarrier&quot;,&quot;RiflePack&quot;,False)" methodname="Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment" classname="ZombieModelAssetTests" runstate="Runnable" seed="11739771" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.099544" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1219" name="Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment(&quot;ShotgunCarrier&quot;,&quot;ShotgunPack&quot;,True)" fullname="ZombieModelAssetTests.Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment(&quot;ShotgunCarrier&quot;,&quot;ShotgunPack&quot;,True)" methodname="Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment" classname="ZombieModelAssetTests" runstate="Runnable" seed="1052009679" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.097438" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1217" name="RunnerAndRifleCarrier_RunOverride_PreservesOtherClips" fullname="ZombieModelAssetTests.RunnerAndRifleCarrier_RunOverride_PreservesOtherClips" methodname="RunnerAndRifleCarrier_RunOverride_PreservesOtherClips" classname="ZombieModelAssetTests" runstate="Runnable" seed="529738269" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:37Z" duration="0.005820" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1216" name="Tank_Rebake_PreservesAssetAndBindPose" fullname="ZombieModelAssetTests.Tank_Rebake_PreservesAssetAndBindPose" methodname="Tank_Rebake_PreservesAssetAndBindPose" classname="ZombieModelAssetTests" runstate="Runnable" seed="1323967195" result="Passed" start-time="2026-12-03 03:33:37Z" end-time="2026-12-03 03:33:38Z" duration="0.393593" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

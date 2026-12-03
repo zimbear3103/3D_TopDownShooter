@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 03:32:04Z" end-time="2026-12-03 03:32:07Z" duration="2.9921181">
+  <test-suite type="TestSuite" id="1139" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="114" result="Failed" site="Child" start-time="2026-12-03 03:32:04Z" end-time="2026-12-03 03:32:07Z" duration="2.992118" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1138" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="114" result="Failed" site="Child" start-time="2026-12-03 03:32:04Z" end-time="2026-12-03 03:32:07Z" duration="2.974860" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5064" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1133" name="ZombieModelLifecycleTests" fullname="ZombieModelLifecycleTests" classname="ZombieModelLifecycleTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-03 03:32:04Z" end-time="2026-12-03 03:32:07Z" duration="2.965929" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1134" name="Variants_DamageDeathAndPoolReuse_RestoreVisual" fullname="ZombieModelLifecycleTests.Variants_DamageDeathAndPoolReuse_RestoreVisual" methodname="Variants_DamageDeathAndPoolReuse_RestoreVisual" classname="ZombieModelLifecycleTests" runstate="Runnable" seed="1043158275" result="Failed" start-time="2026-12-03 03:32:04Z" end-time="2026-12-03 03:32:07Z" duration="2.928006" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Tank dissolve particles must sample every material slot of a multi-material mesh.
+  Expected: True
+  But was:  False
+]]></message>
+            <stack-trace><![CDATA[at ZombieModelLifecycleTests+<Variants_DamageDeathAndPoolReuse_RestoreVisual>d__12.MoveNext () [0x00232] in F:\3D_TopDownShooter\.zmodelqa\Assets\Tests\PlayMode\ZombieModelLifecycleTests.cs:127
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Zombie took damage: 1 from ScopeBPlayer(Clone) at (296.01, 0.08, 221.97)
+Zombie took damage: 99 from ScopeBPlayer(Clone) at (296.01, 0.08, 221.97)
+Zombie took damage: 1 from ScopeBPlayer(Clone) at (214.74, 0.08, 272.99)
+Zombie took damage: 59 from ScopeBPlayer(Clone) at (214.74, 0.08, 272.99)
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
