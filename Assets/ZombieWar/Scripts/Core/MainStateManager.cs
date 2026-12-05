@@ -27,6 +27,8 @@ public class MainStateManager : PersistenceSingleton<MainStateManager>
     [SerializeField, ReadOnly] private MainStateType m_nextMainState;
     [SerializeField, ReadOnly] private MainStatusType m_mainStatus;
     private bool m_isTransitioning;
+    private bool m_useSceneLocalHome;
+    private string m_selectedLevelId;
 
     public MainStateType MainState => m_mainState;
     public MainStateType NextMainState => m_nextMainState;
@@ -40,19 +42,15 @@ public class MainStateManager : PersistenceSingleton<MainStateManager>
         yield return null;
         Time.timeScale = 1f;
 
-        string startingScene = SceneManager.GetActiveScene().name;
-        if (SceneController.IsGameplaySceneActive)
-        {
-            // Direct Editor play uses the same Home -> Start flow as a build.
-            SetMainState(MainStateType.MainMenu);
-        }
-        else if (startingScene == SceneController.LoadingSceneName)
+        if (SceneManager.GetActiveScene().name == SceneController.LoadingSceneName)
         {
             SetMainState(MainStateType.Loading);
         }
         else
         {
-            yield return LoadHomeScene();
+            // Direct gameplay and prototype Editor sessions use their authored Home screen.
+            m_useSceneLocalHome = !SceneController.IsMainMenuSceneActive && GamePlayController.Instance != null;
+            SetMainState(MainStateType.MainMenu);
         }
     }
 
@@ -76,13 +74,13 @@ public class MainStateManager : PersistenceSingleton<MainStateManager>
                 if (loading == null || !loading.IsInitialized)
                     break;
                 SetStatus(MainStatusType.Update);
-                loading.ShowWelcomeScreen(CallbackLoadingScreen);
+                loading.ShowLoadingScreen(CallbackLoadingScreen);
                 break;
 
             case MainStateType.MainMenu:
                 if (m_mainStatus != MainStatusType.Enter)
                     break;
-                if (!SceneController.IsGameplaySceneActive)
+                if (!SceneController.IsMainMenuSceneActive && !m_useSceneLocalHome)
                 {
                     StartCoroutine(LoadHomeScene());
                     break;
@@ -90,6 +88,7 @@ public class MainStateManager : PersistenceSingleton<MainStateManager>
                 if (UIManager.Instance == null)
                     break;
                 GamePlayController.Instance?.OnFreeData();
+                RestoreSelectedLevel();
                 UIManager.Instance.HideAllUIPopup();
                 UIManager.Instance.ShowScreen(ScreenType.Home);
                 SetStatus(MainStatusType.Update);
@@ -104,8 +103,8 @@ public class MainStateManager : PersistenceSingleton<MainStateManager>
                         ReturnHome("Select a level and press Start to begin.");
                         break;
                     }
-                    UIManager.Instance.HideAllUIPopup();
-                    UIManager.Instance.ShowScreen(ScreenType.Gameplay);
+                    UIManager.Instance?.HideAllUIPopup();
+                    UIManager.Instance?.ShowScreen(ScreenType.Gameplay);
                     SetStatus(MainStatusType.Update);
                 }
                 else if (m_mainStatus == MainStatusType.Update && gameController != null)
@@ -125,34 +124,42 @@ public class MainStateManager : PersistenceSingleton<MainStateManager>
 
     public bool TryStartGameplay(Action<bool> completed = null)
     {
-        if (m_mainState != MainStateType.MainMenu || m_mainStatus != MainStatusType.Update ||
-            m_isTransitioning || !SceneController.IsGameplaySceneActive)
+        return TryStartMission(LevelManager.Instance?.SelectedLevel?.LevelId, completed);
+    }
+
+    public bool TryStartMission(string levelId, Action<bool> completed = null)
+    {
+        GamePlayController game = GamePlayController.Instance;
+        bool fromHome = m_mainState == MainStateType.MainMenu;
+        bool fromResult = m_mainState == MainStateType.Gameplay && game != null &&
+                          !game.IsRunActive && !string.IsNullOrEmpty(game.LastRunResult.runId);
+        if (m_mainStatus != MainStatusType.Update || m_isTransitioning || (!fromHome && !fromResult))
             return false;
+
+        LevelManager levels = LevelManager.Instance;
+        int index = levels != null ? levels.FindLevelIndex(levelId) : -1;
+        if (index < 0)
+        {
+            LastStartError = "Select a valid mission and try again.";
+            completed?.Invoke(false);
+            return true;
+        }
+
+        m_selectedLevelId = levelId;
+        LastStartError = null;
+        if (SceneController.IsMainMenuSceneActive)
+        {
+            StartCoroutine(LoadMissionScene(completed));
+            return true;
+        }
 
         m_isTransitioning = true;
         bool succeeded = false;
         try
         {
-            GamePlayController controller = GamePlayController.Instance;
-            UIManager ui = UIManager.Instance;
-            UIScreen home = ui != null ? ui.GetUIScreen(ScreenType.Home) : null;
-            UIScreen hud = ui != null ? ui.GetUIScreen(ScreenType.Gameplay) : null;
-            if (controller == null)
-            {
-                LastStartError = "Gameplay scene needs a GamePlayController.";
-            }
-            else if (home == null || home.Panel == null || hud == null || hud.Panel == null)
-            {
-                LastStartError = "Assign Home and Gameplay screens with their panels on UIManager.";
-            }
-            else
-            {
-                succeeded = controller.TryStartLevel(out string error);
-                LastStartError = error;
-            }
-
-            if (succeeded)
-                SetMainState(MainStateType.Gameplay);
+            succeeded = PrepareMission();
+            if (!succeeded && fromResult)
+                ReturnHome(LastStartError);
         }
         finally
         {
@@ -161,6 +168,77 @@ public class MainStateManager : PersistenceSingleton<MainStateManager>
 
         completed?.Invoke(succeeded);
         return true;
+    }
+
+    private IEnumerator LoadMissionScene(Action<bool> completed)
+    {
+        m_isTransitioning = true;
+        bool loaded = false;
+        bool prepared = false;
+        try
+        {
+            SceneController scenes = SceneController.Instance;
+            if (scenes != null)
+                yield return scenes.LoadGamePlay(callback: () => loaded = true);
+
+            if (loaded)
+                prepared = PrepareMission();
+            else
+                LastStartError = "Could not open gameplay. Please try again.";
+        }
+        finally
+        {
+            m_isTransitioning = false;
+        }
+
+        if (loaded && !prepared)
+            ReturnHome(LastStartError);
+
+        completed?.Invoke(prepared);
+    }
+
+    private bool PrepareMission()
+    {
+        GamePlayController game = GamePlayController.Instance;
+        UIScreen hud = UIManager.Instance?.GetUIScreen(ScreenType.Gameplay);
+        LevelManager levels = LevelManager.Instance;
+        if (game == null || hud == null || hud.Panel == null || levels == null)
+        {
+            LastStartError = "Gameplay needs a GamePlayController, LevelManager and HUD.";
+            return false;
+        }
+
+        int index = levels.FindLevelIndex(m_selectedLevelId);
+        if (index < 0)
+        {
+            LastStartError = "This mission is unavailable. Select a different mission.";
+            return false;
+        }
+
+        // A completed run still owns its map until it is cleared for the next mission.
+        if (levels.CurrentMap != null && index != levels.SelectedLevelIndex)
+            game.OnFreeData();
+
+        if (levels.CurrentMap == null && !levels.TrySelectLevel(index))
+        {
+            LastStartError = "Could not select this mission. Please try again.";
+            return false;
+        }
+
+        bool succeeded = game.TryStartLevel(out string error);
+        LastStartError = error;
+        if (succeeded)
+            SetMainState(MainStateType.Gameplay);
+        return succeeded;
+    }
+
+    private void RestoreSelectedLevel()
+    {
+        LevelManager levels = LevelManager.Instance;
+        if (levels == null || string.IsNullOrEmpty(m_selectedLevelId))
+            return;
+
+        levels.TrySelectLevel(levels.FindLevelIndex(m_selectedLevelId));
     }
 
     public void ReturnHome(string error = null)
@@ -180,11 +258,14 @@ public class MainStateManager : PersistenceSingleton<MainStateManager>
         try
         {
             bool loaded = false;
-            yield return sceneController.LoadGamePlay(callback: () => loaded = true);
-            if (loaded)
-                CallbackLoadingScreen();
-            else
-                SetStatus(MainStatusType.None);
+            yield return sceneController.LoadMainMenu(callback: () => loaded = true);
+            if (!loaded)
+            {
+                LastStartError ??= "Could not open the main menu. Please try again.";
+                m_useSceneLocalHome = GamePlayController.Instance != null;
+                if (!m_useSceneLocalHome)
+                    SetStatus(MainStatusType.None);
+            }
         }
         finally
         {

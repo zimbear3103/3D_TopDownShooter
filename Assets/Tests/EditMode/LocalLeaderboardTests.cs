@@ -9,6 +9,10 @@ using Object = UnityEngine.Object;
 
 public class LocalLeaderboardTests
 {
+    private const string LocalNameKey = "ZombieWar.LocalPlayerName";
+    private static readonly DateTime Sunday = new(2026, 12, 6, 23, 59, 0);
+    private static readonly DateTime Monday = new(2026, 12, 7, 0, 1, 0);
+
     private readonly Dictionary<string, string> m_savedBoards = new();
     private GameObject m_profileObject;
     private UserProfile m_profile;
@@ -184,6 +188,159 @@ public class LocalLeaderboardTests
         Assert.That(PlayerPrefs.GetString(key), Is.EqualTo(raw));
     }
 
+    [Test]
+    public void GetLocalTop5_LegacyRows_RemainInAllTimeWithFallbackName()
+    {
+        string key = BoardKey(m_levelId);
+        string legacyJson = RawBoardWithResultFields("\"kills\":50,\"isWin\":true,\"survivedSeconds\":180");
+        PlayerPrefs.SetString(key, legacyJson);
+
+        Assert.That(PeriodRows(m_levelId, "AllTime", Monday).Single().runId, Is.EqualTo("fixture-run"));
+        Assert.That(DisplayName(PeriodRows(m_levelId, "AllTime", Monday).Single()), Is.EqualTo("Survivor"));
+        Assert.That(PeriodRows(m_levelId, "Today", Monday), Is.Empty);
+        Assert.That(PeriodRows(m_levelId, "ThisWeek", Monday), Is.Empty);
+        Assert.That(PlayerPrefs.GetString(key), Is.EqualTo(legacyJson));
+
+        Assert.That(SubmitOn(m_levelId, "new", 1, Monday), Is.True);
+        Assert.That(RunIds(m_levelId), Is.EqualTo(new[] { "fixture-run", "new" }));
+        Assert.That(PeriodRows(m_levelId, "Today", Monday).Select(entry => entry.runId), Is.EqualTo(new[] { "new" }));
+    }
+
+    [Test]
+    public void GetLocalTop5_DayAndMondayBoundaries_FilterCompletionDates()
+    {
+        DateTime tuesday = Monday.AddDays(1);
+        Assert.That(SubmitOn(m_levelId, "old-week", 50, Sunday), Is.True);
+        Assert.That(SubmitOn(m_levelId, "monday-first", 15, Monday), Is.True);
+        Assert.That(SubmitOn(m_levelId, "monday-second", 20, Monday), Is.True);
+        Assert.That(SubmitOn(m_levelId, "tuesday", 20, tuesday), Is.True);
+        Assert.That(SubmitOn(m_levelId, "same-monday", 10, Monday.AddHours(17)), Is.True);
+
+        Assert.That(PeriodRows(m_levelId, "Today", Sunday).Select(entry => entry.runId),
+            Is.EqualTo(new[] { "old-week" }));
+        Assert.That(PeriodRows(m_levelId, "Today", Monday).Select(entry => entry.runId),
+            Is.EqualTo(new[] { "monday-second", "monday-first", "same-monday" }));
+        Assert.That(PeriodRows(m_levelId, "Today", tuesday).Select(entry => entry.runId),
+            Is.EqualTo(new[] { "tuesday" }));
+        Assert.That(PeriodRows(m_levelId, "ThisWeek", tuesday).Select(entry => entry.runId),
+            Is.EqualTo(new[] { "monday-second", "tuesday", "monday-first", "same-monday" }));
+        Assert.That(PeriodRows(m_levelId, "Today", tuesday.AddDays(1)), Is.Empty);
+        Assert.That(PeriodRows(m_levelId, "ThisWeek", Monday.AddDays(7)), Is.Empty);
+    }
+
+    [Test]
+    public void SubmitLocalRun_PeriodOutsideAllTime_DoesNotLoseMapOrTieOrder()
+    {
+        string other = $"other_{m_levelId}";
+        PrepareBoard(other);
+        for (int index = 0; index < 7; index++)
+            Assert.That(SubmitOn(m_levelId, $"past-{index}", 50 + index, Sunday), Is.True);
+        for (int index = 0; index < 7; index++)
+            Assert.That(SubmitOn(m_levelId, $"today-{index}", 10, Monday), Is.True);
+        Assert.That(SubmitOn(other, "today-0", 100, Monday), Is.True);
+
+        Assert.That(RunIds(m_levelId), Is.EqualTo(new[] { "past-6", "past-5", "past-4", "past-3", "past-2" }));
+        string[] expectedToday = { "today-0", "today-1", "today-2", "today-3", "today-4" };
+        Assert.That(PeriodRows(m_levelId, "Today", Monday).Select(entry => entry.runId), Is.EqualTo(expectedToday));
+        Assert.That(PeriodRows(m_levelId, "ThisWeek", Monday).Select(entry => entry.runId), Is.EqualTo(expectedToday));
+        Assert.That(PeriodRows(other, "Today", Monday).Single().kills, Is.EqualTo(100));
+        Assert.That(SubmitOn(m_levelId, "today-0", 999, Monday), Is.False);
+    }
+
+    [Test]
+    public void SubmitLocalRun_ManyDates_EvictsOldDatedRowsButKeepsAllTime()
+    {
+        Assert.That(SubmitOn(m_levelId, "original", 100, Monday), Is.True);
+        for (int day = 1; day <= 21; day++)
+        {
+            for (int rank = 0; rank <= 5; rank++)
+                Assert.That(SubmitOn(m_levelId, $"day-{day}-run-{rank}", rank, Monday.AddDays(day)), Is.True);
+        }
+
+        Assert.That(PeriodRows(m_levelId, "Today", Monday), Is.Empty);
+        Assert.That(PeriodRows(m_levelId, "Today", Monday.AddDays(21)).Count, Is.EqualTo(5));
+        Assert.That(PeriodRows(m_levelId, "ThisWeek", Monday.AddDays(20)).Count, Is.EqualTo(5));
+        Assert.That(RunIds(m_levelId).First(), Is.EqualTo("original"));
+        Assert.That(PlayerPrefs.GetString(BoardKey(m_levelId)).Length, Is.LessThan(20_000));
+    }
+
+    [Test]
+    public void TrySetLocalRunName_ValidName_UpdatesSameRunAcrossPeriodsAndRemembersIt()
+    {
+        PreparePreference(LocalNameKey);
+        Assert.That(ProfileName(), Is.EqualTo("Survivor"));
+        Assert.That(SubmitOn(m_levelId, "to-name", 12, Monday), Is.True);
+        Assert.That(SubmitOn(m_levelId, "other-run", 11, Monday), Is.True);
+
+        Assert.That(TryName(m_levelId, "to-name", "  <b>Kiến</b>  "), Is.True);
+
+        Object.DestroyImmediate(m_profileObject);
+        CreateProfile();
+        Assert.That(ProfileName(), Is.EqualTo("<b>Kiến</b>"));
+        foreach (string period in new[] { "Today", "ThisWeek", "AllTime" })
+        {
+            var rows = PeriodRows(m_levelId, period, Monday);
+            Assert.That(rows.Select(DisplayName), Is.EqualTo(new[] { "<b>Kiến</b>", "Survivor" }));
+            Assert.That(rows.Select(entry => entry.completedOrder), Is.EqualTo(new long[] { 1, 2 }));
+        }
+
+        Assert.That(SubmitOn(m_levelId, "later", 13, Monday), Is.True);
+        Assert.That(DisplayName(PeriodRows(m_levelId, "Today", Monday).First()), Is.EqualTo("<b>Kiến</b>"));
+    }
+
+    [Test]
+    public void TrySetLocalRunName_InvalidNameOrMissingRun_LeavesPreferencesUnchanged()
+    {
+        PreparePreference(LocalNameKey);
+        Assert.That(SubmitOn(m_levelId, "present", 12, Monday), Is.True);
+        string before = PlayerPrefs.GetString(BoardKey(m_levelId));
+
+        Assert.That(TryName(m_levelId, "present", "   "), Is.False);
+        Assert.That(TryName(m_levelId, "present", new string('A', 21)), Is.False);
+        Assert.That(TryName(m_levelId, "present", "A" + new string('\u0301', 80)), Is.False);
+        Assert.That(TryName(m_levelId, "present", "A\nB"), Is.False);
+        Assert.That(TryName(m_levelId, "present", "A\u2028B"), Is.False);
+        Assert.That(TryName(m_levelId, "missing", "Rookie"), Is.False);
+        Assert.That(PlayerPrefs.GetString(BoardKey(m_levelId)), Is.EqualTo(before));
+        Assert.That(PlayerPrefs.HasKey(LocalNameKey), Is.False);
+    }
+
+    [Test]
+    public void GetLocalTop5_RepeatedPeriodReads_DoNotSubmitOrWrite()
+    {
+        Assert.That(SubmitOn(m_levelId, "run", 8, Monday), Is.True);
+        string before = PlayerPrefs.GetString(BoardKey(m_levelId));
+
+        Assert.That(PeriodRows(m_levelId, "Today", Monday).Single().runId, Is.EqualTo("run"));
+        Assert.That(PeriodRows(m_levelId, "ThisWeek", Monday).Single().runId, Is.EqualTo("run"));
+        Assert.That(PeriodRows(m_levelId, "Today", Monday).Single().runId, Is.EqualTo("run"));
+        Assert.That(PlayerPrefs.GetString(BoardKey(m_levelId)), Is.EqualTo(before));
+        Assert.That(SubmitOn(m_levelId, "next", 9, Monday), Is.True);
+        Assert.That(PeriodRows(m_levelId, "Today", Monday).First().completedOrder, Is.EqualTo(2));
+    }
+
+    private IReadOnlyList<LocalScoreEntry> PeriodRows(string levelId, string period, DateTime localNow)
+    {
+        return m_profile.GetLocalTop5(levelId, Enum.Parse<LocalLeaderboardPeriod>(period), localNow);
+    }
+
+    private bool SubmitOn(string levelId, string runId, int kills, DateTime localCompletion)
+    {
+        return m_profile.SubmitLocalRun(levelId, runId, kills, false, 10f, localCompletion);
+    }
+
+    private bool TryName(string levelId, string runId, string name)
+    {
+        return m_profile.TrySetLocalRunName(levelId, runId, name);
+    }
+
+    private string ProfileName()
+    {
+        return m_profile.LocalPlayerName;
+    }
+
+    private static string DisplayName(LocalScoreEntry entry) => entry.displayName;
+
     private string RawBoardWithResultFields(string resultFields)
     {
         return "{\"version\":1,\"nextCompletedOrder\":2,\"lastSubmittedRunId\":\"fixture-run\",\"entries\":[" +
@@ -227,7 +384,11 @@ public class LocalLeaderboardTests
 
     private void PrepareBoard(string levelId)
     {
-        string key = BoardKey(levelId);
+        PreparePreference(BoardKey(levelId));
+    }
+
+    private void PreparePreference(string key)
+    {
         if (m_savedBoards.ContainsKey(key))
             return;
 

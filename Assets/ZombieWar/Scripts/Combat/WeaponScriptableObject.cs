@@ -34,6 +34,12 @@ public class WeaponScriptableObject : ScriptableObject
     [Tooltip("Weapon rotation relative to the fixed front WeaponSocket, in degrees.")]
     [SerializeField] private Vector3 m_handLocalEulerAngles;
 
+    [Header("Visual Recoil")]
+    [SerializeField, Min(0f)] private float m_recoilDistance = 0.04f;
+    [SerializeField, Min(0f)] private float m_recoilPitch = 7f;
+    [Tooltip("Seconds for the weapon and hands to settle after a shot. Zero disables visual recoil.")]
+    [SerializeField, Min(0f)] private float m_recoilRecovery = 0.14f;
+
     [Header("Audio")]
     [SerializeField] private GameplaySound m_fireSound = new GameplaySound();
     [Tooltip("Use a clip matching Reload Time. Playback stops when reload completes or is cancelled.")]
@@ -53,6 +59,9 @@ public class WeaponScriptableObject : ScriptableObject
     public float KnockbackForce => m_knockbackForce;
     public Vector3 HandLocalPosition => m_handLocalPosition;
     public Vector3 HandLocalEulerAngles => m_handLocalEulerAngles;
+    public float RecoilDistance => m_recoilDistance;
+    public float RecoilPitch => m_recoilPitch;
+    public float RecoilRecovery => m_recoilRecovery;
     public GameplaySound FireSound => m_fireSound;
     public GameplaySound ReloadSound => m_reloadSound;
     public GameplaySound EquipSound => m_equipSound;
@@ -68,6 +77,9 @@ public class WeaponScriptableObject : ScriptableObject
         m_pelletCount = Mathf.Clamp(m_pelletCount, 1, 32);
         m_spreadAngle = ClampFinite(m_spreadAngle, 0f, 360f, 20f);
         m_knockbackForce = ClampFinite(m_knockbackForce, 0f, float.MaxValue, 0f);
+        m_recoilDistance = ClampFinite(m_recoilDistance, 0f, float.MaxValue, 0.04f);
+        m_recoilPitch = ClampFinite(m_recoilPitch, 0f, 90f, 7f);
+        m_recoilRecovery = ClampFinite(m_recoilRecovery, 0f, float.MaxValue, 0.14f);
     }
 
     private static float ClampFinite(float value, float minimum, float maximum, float fallback)

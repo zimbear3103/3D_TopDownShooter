@@ -1,9 +1,17 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+
+public enum LocalLeaderboardPeriod
+{
+    Today,
+    ThisWeek,
+    AllTime
+}
 
 [Serializable]
 public sealed class LocalScoreEntry
@@ -14,10 +22,19 @@ public sealed class LocalScoreEntry
     public bool isWin;
     public float survivedSeconds;
     public long completedOrder;
+    public string displayName;
+    public long completedLocalDayTicks;
 }
 
 public class UserProfile : PersistenceSingleton<UserProfile>
 {
+    [Serializable]
+    private sealed class LocalScoreDay
+    {
+        public long localDayTicks;
+        public List<LocalScoreEntry> entries;
+    }
+
     [Serializable]
     private sealed class LocalScoreBoard
     {
@@ -25,6 +42,7 @@ public class UserProfile : PersistenceSingleton<UserProfile>
         public long nextCompletedOrder;
         public string lastSubmittedRunId;
         public List<LocalScoreEntry> entries;
+        public List<LocalScoreDay> days;
     }
 
     public Action<int> OnLevelChanged;
@@ -39,6 +57,11 @@ public class UserProfile : PersistenceSingleton<UserProfile>
     private const string k_demoSongName = "Cartoon, Daniel Levi & Jeja - On & On (NCS Release)";
     private const int LocalScoreVersion = 1;
     private const int LocalScoreLimit = 5;
+    private const int LocalScoreDayLimit = 14;
+    private const int LocalNameLimit = 20;
+    private const int LocalNameCodeUnitLimit = 80;
+    private const string LocalNameKey = "ZombieWar.LocalPlayerName";
+    private const string DefaultLocalName = "Survivor";
 
     private int m_level;
     private int m_coin;
@@ -88,6 +111,7 @@ public class UserProfile : PersistenceSingleton<UserProfile>
     public bool OnVibration { set; get; } = true;
 
     public bool IsInitialized { set; get; } = false;
+    public string LocalPlayerName => ReadLocalName(PlayerPrefs.GetString(LocalNameKey, string.Empty));
 
     private void Start()
     {
@@ -163,6 +187,11 @@ public class UserProfile : PersistenceSingleton<UserProfile>
     // Returns true when a run is accepted, even if its score does not place in the Top 5.
     public bool SubmitLocalRun(string levelId, string runId, int kills, bool isWin, float survivedSeconds)
     {
+        return SubmitLocalRun(levelId, runId, kills, isWin, survivedSeconds, DateTime.Now);
+    }
+
+    internal bool SubmitLocalRun(string levelId, string runId, int kills, bool isWin, float survivedSeconds, DateTime localCompletion)
+    {
         if (string.IsNullOrWhiteSpace(levelId) || !IsValidLocalResult(runId, kills, survivedSeconds))
             return false;
 
@@ -171,26 +200,30 @@ public class UserProfile : PersistenceSingleton<UserProfile>
         {
             version = LocalScoreVersion,
             nextCompletedOrder = 1,
-            entries = new List<LocalScoreEntry>()
+            entries = new List<LocalScoreEntry>(),
+            days = new List<LocalScoreDay>()
         };
 
         if (board.lastSubmittedRunId == runId || board.nextCompletedOrder == long.MaxValue ||
-            board.entries.Exists(entry => entry.runId == runId))
+            board.entries.Exists(entry => entry.runId == runId) ||
+            board.days.Exists(day => day.entries.Exists(entry => entry.runId == runId)))
             return false;
 
-        board.entries.Add(new LocalScoreEntry
+        long localDayTicks = localCompletion.Date.Ticks;
+        var entry = new LocalScoreEntry
         {
             runId = runId,
             levelId = levelId,
             kills = kills,
             isWin = isWin,
             survivedSeconds = survivedSeconds,
-            completedOrder = board.nextCompletedOrder++
-        });
+            completedOrder = board.nextCompletedOrder++,
+            displayName = LocalPlayerName,
+            completedLocalDayTicks = localDayTicks
+        };
         board.lastSubmittedRunId = runId;
-        board.entries.Sort(CompareLocalScores);
-        if (board.entries.Count > LocalScoreLimit)
-            board.entries.RemoveAt(LocalScoreLimit);
+        AddLocalScore(board.entries, entry);
+        AddDatedLocalScore(board.days, entry);
 
         PlayerPrefs.SetString(key, JsonUtility.ToJson(board));
         PlayerPrefs.Save();
@@ -199,11 +232,123 @@ public class UserProfile : PersistenceSingleton<UserProfile>
 
     public IReadOnlyList<LocalScoreEntry> GetLocalTop5(string levelId)
     {
+        return GetLocalTop5(levelId, LocalLeaderboardPeriod.AllTime);
+    }
+
+    public IReadOnlyList<LocalScoreEntry> GetLocalTop5(string levelId, LocalLeaderboardPeriod period)
+    {
+        return GetLocalTop5(levelId, period, DateTime.Now);
+    }
+
+    internal IReadOnlyList<LocalScoreEntry> GetLocalTop5(string levelId, LocalLeaderboardPeriod period, DateTime localNow)
+    {
         if (string.IsNullOrWhiteSpace(levelId))
             return Array.Empty<LocalScoreEntry>();
 
         LocalScoreBoard board = ReadLocalScoreBoard(GetLocalScoreKey(levelId), levelId);
-        return board == null ? Array.Empty<LocalScoreEntry>() : board.entries.AsReadOnly();
+        if (board == null)
+            return Array.Empty<LocalScoreEntry>();
+        if (period == LocalLeaderboardPeriod.AllTime)
+            return board.entries.AsReadOnly();
+        if (period != LocalLeaderboardPeriod.Today && period != LocalLeaderboardPeriod.ThisWeek)
+            return Array.Empty<LocalScoreEntry>();
+
+        long today = localNow.Date.Ticks;
+        int daysSinceMonday = ((int)localNow.DayOfWeek + 6) % 7;
+        long start = period == LocalLeaderboardPeriod.Today
+            ? today
+            : Math.Max(0L, today - daysSinceMonday * TimeSpan.TicksPerDay);
+        var ranked = new List<LocalScoreEntry>();
+        foreach (LocalScoreDay day in board.days)
+        {
+            if (day.localDayTicks >= start && day.localDayTicks <= today)
+                ranked.AddRange(day.entries);
+        }
+
+        ranked.Sort(CompareLocalScores);
+        if (ranked.Count > LocalScoreLimit)
+            ranked.RemoveRange(LocalScoreLimit, ranked.Count - LocalScoreLimit);
+        return ranked.AsReadOnly();
+    }
+
+    public bool TrySetLocalRunName(string levelId, string runId, string displayName)
+    {
+        if (string.IsNullOrWhiteSpace(levelId) || string.IsNullOrWhiteSpace(runId) ||
+            !TryNormalizeLocalName(displayName, out string normalizedName))
+            return false;
+
+        string key = GetLocalScoreKey(levelId);
+        LocalScoreBoard board = ReadLocalScoreBoard(key, levelId);
+        if (board == null)
+            return false;
+
+        bool found = TryRenameLocalScore(board.entries, runId, normalizedName);
+        foreach (LocalScoreDay day in board.days)
+            found |= TryRenameLocalScore(day.entries, runId, normalizedName);
+        if (!found)
+            return false;
+
+        PlayerPrefs.SetString(key, JsonUtility.ToJson(board));
+        PlayerPrefs.SetString(LocalNameKey, normalizedName);
+        PlayerPrefs.Save();
+        return true;
+    }
+
+    private static bool TryRenameLocalScore(List<LocalScoreEntry> entries, string runId, string name)
+    {
+        LocalScoreEntry entry = entries.Find(score => score.runId == runId);
+        if (entry == null)
+            return false;
+
+        entry.displayName = name;
+        return true;
+    }
+
+    private static string ReadLocalName(string name)
+    {
+        return TryNormalizeLocalName(name, out string normalizedName) ? normalizedName : DefaultLocalName;
+    }
+
+    private static bool TryNormalizeLocalName(string name, out string normalizedName)
+    {
+        normalizedName = name?.Trim();
+        if (string.IsNullOrEmpty(normalizedName) || normalizedName.Length > LocalNameCodeUnitLimit)
+            return false;
+        foreach (char character in normalizedName)
+        {
+            if (char.IsControl(character) || character is '\u2028' or '\u2029')
+                return false;
+        }
+
+        return new StringInfo(normalizedName).LengthInTextElements <= LocalNameLimit;
+    }
+
+    private static void AddLocalScore(List<LocalScoreEntry> entries, LocalScoreEntry entry)
+    {
+        entries.Add(entry);
+        entries.Sort(CompareLocalScores);
+        if (entries.Count > LocalScoreLimit)
+            entries.RemoveAt(LocalScoreLimit);
+    }
+
+    private static void AddDatedLocalScore(List<LocalScoreDay> days, LocalScoreEntry entry)
+    {
+        LocalScoreDay day = days.Find(scoreDay => scoreDay.localDayTicks == entry.completedLocalDayTicks);
+        if (day == null)
+        {
+            day = new LocalScoreDay
+            {
+                localDayTicks = entry.completedLocalDayTicks,
+                entries = new List<LocalScoreEntry>()
+            };
+            days.Add(day);
+            days.Sort((left, right) => right.localDayTicks.CompareTo(left.localDayTicks));
+            if (days.Count > LocalScoreDayLimit)
+                days.RemoveAt(LocalScoreDayLimit);
+        }
+
+        // Every weekly Top 5 score must also be in its own day's Top 5.
+        AddLocalScore(day.entries, entry);
     }
 
     private static string GetLocalScoreKey(string levelId) => $"ZombieWar.Top5.v{LocalScoreVersion}.{levelId}";
@@ -237,7 +382,8 @@ public class UserProfile : PersistenceSingleton<UserProfile>
                 version = LocalScoreVersion,
                 nextCompletedOrder = nextCompletedOrder,
                 lastSubmittedRunId = (string)data["lastSubmittedRunId"],
-                entries = new List<LocalScoreEntry>(entries.Count)
+                entries = new List<LocalScoreEntry>(entries.Count),
+                days = new List<LocalScoreDay>()
             };
 
             foreach (JToken row in entries)
@@ -248,12 +394,62 @@ public class UserProfile : PersistenceSingleton<UserProfile>
                 board.entries.Add(score);
             }
 
-            return IsValidLocalScoreBoard(board, levelId) ? board : null;
+            if (!IsValidLocalScoreBoard(board, levelId))
+                return null;
+
+            if (data["days"] is JArray days)
+                ReadLocalScoreDays(days, board, levelId);
+
+            return board;
         }
         catch (JsonException)
         {
             return null;
         }
+    }
+
+    private static void ReadLocalScoreDays(JArray data, LocalScoreBoard board, string levelId)
+    {
+        if (data.Count > LocalScoreDayLimit)
+            return;
+
+        long previousDay = long.MaxValue;
+        var runIds = new HashSet<string>();
+        var completionOrders = new HashSet<long>();
+        var days = new List<LocalScoreDay>(data.Count);
+        foreach (JToken node in data)
+        {
+            if (node is not JObject day || day["localDayTicks"] is not JValue { Value: long date } ||
+                !IsLocalDay(date) || date >= previousDay || day["entries"] is not JArray entries ||
+                entries.Count < 1 || entries.Count > LocalScoreLimit)
+                return;
+
+            var localScores = new List<LocalScoreEntry>(entries.Count);
+            LocalScoreEntry previousEntry = null;
+            foreach (JToken row in entries)
+            {
+                if (row is not JObject entry || !TryReadLocalScore(entry, out LocalScoreEntry score) ||
+                    score.levelId != levelId || score.completedLocalDayTicks != date ||
+                    string.IsNullOrWhiteSpace(score.runId) ||
+                    score.completedOrder < 1 || score.completedOrder >= board.nextCompletedOrder ||
+                    !runIds.Add(score.runId) || !completionOrders.Add(score.completedOrder) ||
+                    (previousEntry != null && CompareLocalScores(previousEntry, score) > 0))
+                    return;
+
+                localScores.Add(score);
+                previousEntry = score;
+            }
+
+            previousDay = date;
+            days.Add(new LocalScoreDay { localDayTicks = date, entries = localScores });
+        }
+
+        board.days = days;
+    }
+
+    private static bool IsLocalDay(long ticks)
+    {
+        return ticks >= 0 && ticks <= DateTime.MaxValue.Date.Ticks && ticks % TimeSpan.TicksPerDay == 0;
     }
 
     private static bool TryReadLocalScore(JObject data, out LocalScoreEntry score)
@@ -279,7 +475,9 @@ public class UserProfile : PersistenceSingleton<UserProfile>
             kills = (int)kills,
             isWin = (bool)data["isWin"],
             survivedSeconds = survivedSeconds,
-            completedOrder = completedOrder
+            completedOrder = completedOrder,
+            displayName = ReadLocalName(data["displayName"]?.Type == JTokenType.String ? (string)data["displayName"] : null),
+            completedLocalDayTicks = data["completedLocalDayTicks"] is JValue { Value: long ticks } && IsLocalDay(ticks) ? ticks : 0
         };
         return true;
     }

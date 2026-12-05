@@ -76,7 +76,7 @@ public class UIManager : Singleton<UIManager>
         }
     }
 
-    private T GetUIPopup<T>() where T : UIPopup
+    public T GetUIPopup<T>() where T : UIPopup
     {
         foreach (var screen in m_uiPopups)
         {

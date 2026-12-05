@@ -18,7 +18,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &5506206961817914630
 Transform:
@@ -104,7 +104,7 @@ NavMeshObstacle:
   m_Shape: 1
   m_Extents: {x: 2.476, y: 0.55200005, z: 1.097}
   m_MoveThreshold: 0.1
-  m_Carve: 0
+  m_Carve: 1
   m_CarveOnlyStationary: 1
   m_Center: {x: 0.101, y: 0.55, z: -0.245}
   m_TimeToStationary: 0.5

@@ -23,8 +23,6 @@ public class PlayerHandIKController : MonoBehaviour
         public Transform grip;
         public Vector3 startPosition;
         public Quaternion startRotation;
-        public Vector3 gripPosition;
-        public Quaternion gripRotation;
         public float poseProgress;
         public float weightProgress;
         public float startWeight;
@@ -36,6 +34,7 @@ public class PlayerHandIKController : MonoBehaviour
     private Transform m_socket;
     private HandBlend m_leftHand;
     private HandBlend m_rightHand;
+    private float m_recoilStartTime = -1f;
 
     private void Awake()
     {
@@ -83,12 +82,15 @@ public class PlayerHandIKController : MonoBehaviour
         }
         if (!m_playerController.isActiveAndEnabled || !m_animator.isActiveAndEnabled)
         {
+            ResetRecoil();
             ResetWeights();
             return;
         }
         if (!m_playerController.CanAct || Time.deltaTime <= 0f) return;
 
         bool hasWeapon = m_weapon != null && m_weapon.isActiveAndEnabled;
+        if (hasWeapon) UpdateRecoil();
+        else ResetRecoil();
         UpdateHand(ref m_rightHand, m_rightTwoBoneIKConstraint, hasWeapon, m_rightHandWeight);
         UpdateHand(ref m_leftHand, m_leftTwoBoneIKConstraint, hasWeapon, m_leftHandWeight);
     }
@@ -100,9 +102,11 @@ public class PlayerHandIKController : MonoBehaviour
         {
             hand.poseProgress = AdvanceBlend(hand.poseProgress);
             float blend = Mathf.SmoothStep(0f, 1f, hand.poseProgress);
-            // The socket stays independent of the arm bones. Targets remain bound across weapon switches.
-            hand.target.SetLocalPositionAndRotation(Vector3.Lerp(hand.startPosition, hand.gripPosition, blend),
-                Quaternion.Slerp(hand.startRotation, hand.gripRotation, blend));
+            // Sample the recoil pose before the rig solves both arms.
+            Vector3 gripPosition = m_socket.InverseTransformPoint(hand.grip.position);
+            Quaternion gripRotation = Quaternion.Inverse(m_socket.rotation) * hand.grip.rotation;
+            hand.target.SetLocalPositionAndRotation(Vector3.Lerp(hand.startPosition, gripPosition, blend),
+                Quaternion.Slerp(hand.startRotation, gripRotation, blend));
         }
 
         // This two-clip setup keeps the holding pose during gameplay reloads.
@@ -120,9 +124,8 @@ public class PlayerHandIKController : MonoBehaviour
 
     private void OnWeaponChanged(WeaponController weapon)
     {
+        ReleaseWeapon();
         m_weapon = weapon;
-        m_leftHand.grip = null;
-        m_rightHand.grip = null;
         if (weapon == null || m_socket == null || m_leftHand.target == null || m_rightHand.target == null) return;
         if (weapon.transform.parent != m_socket || weapon.RightHandGrip == null ||
             !weapon.RightHandGrip.IsChildOf(weapon.transform))
@@ -132,6 +135,7 @@ public class PlayerHandIKController : MonoBehaviour
         }
 
         CacheGrip(ref m_rightHand, m_rightTwoBoneIKConstraint, weapon.RightHandGrip);
+        m_weapon.Fired += OnWeaponFired;
         if (weapon.LeftHandGrip == null) return;
         if (!weapon.LeftHandGrip.IsChildOf(weapon.transform))
         {
@@ -147,9 +151,6 @@ public class PlayerHandIKController : MonoBehaviour
         hand.poseProgress = 0f;
         hand.startPosition = hand.target.localPosition;
         hand.startRotation = hand.target.localRotation;
-        // Grip markers are fixed weapon-local poses, sampled only when equipping.
-        hand.gripPosition = m_socket.InverseTransformPoint(grip.position);
-        hand.gripRotation = Quaternion.Inverse(m_socket.rotation) * grip.rotation;
         if (constraint.weight <= 0f)
         {
             Transform tip = constraint.data.tip;
@@ -166,10 +167,46 @@ public class PlayerHandIKController : MonoBehaviour
 
     private void ReleaseImmediately()
     {
+        ReleaseWeapon();
+        ResetWeights();
+    }
+
+    private void ReleaseWeapon()
+    {
+        ResetRecoil();
+        if (m_weapon != null) m_weapon.Fired -= OnWeaponFired;
         m_weapon = null;
         m_leftHand.grip = null;
         m_rightHand.grip = null;
-        ResetWeights();
+    }
+
+    private void OnWeaponFired()
+    {
+        if (m_playerController.CanAct && m_weapon.Data.RecoilRecovery > 0f) m_recoilStartTime = Time.time;
+    }
+
+    private void UpdateRecoil()
+    {
+        if (m_recoilStartTime < 0f) return;
+
+        var data = m_weapon.Data;
+        float elapsed = Time.time - m_recoilStartTime;
+        if (elapsed >= data.RecoilRecovery)
+        {
+            ResetRecoil();
+            return;
+        }
+
+        float remaining = 1f - elapsed / data.RecoilRecovery;
+        float weight = remaining * remaining;
+        m_weapon.SetVisualRecoil(data.RecoilDistance * weight, data.RecoilPitch * weight);
+    }
+
+    private void ResetRecoil()
+    {
+        if (m_recoilStartTime < 0f) return;
+        if (m_weapon != null) m_weapon.SetVisualRecoil(0f, 0f);
+        m_recoilStartTime = -1f;
     }
 
     private void ResetWeights()

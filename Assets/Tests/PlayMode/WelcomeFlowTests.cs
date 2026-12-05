@@ -1,15 +1,11 @@
 #if UNITY_EDITOR
 using System.Collections;
-using System.Collections.Generic;
 using NUnit.Framework;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.LowLevel;
-using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
@@ -17,6 +13,7 @@ using UnityEngine.UI;
 public sealed class WelcomeFlowTests
 {
     private const string k_loadPath = "Assets/ZombieWar/Scenes/LoadScene.unity";
+    private const string k_menuPath = "Assets/ZombieWar/Scenes/MainMenu.unity";
     private const string k_gameplayPath = "Assets/ZombieWar/Scenes/GameplayZombie.unity";
     private const string k_seedKey = "UserDataSeeded";
     private const float k_timeout = 10f;
@@ -28,7 +25,9 @@ public sealed class WelcomeFlowTests
     private float m_timeScale;
     private Random.State m_randomState;
     private bool m_disableMainState;
+    private bool m_loadingVisibleAtBoot;
     private SceneController m_system;
+    private int m_menuLoads;
     private int m_gameplayLoads;
 
     [UnitySetUp]
@@ -36,6 +35,8 @@ public sealed class WelcomeFlowTests
     {
         m_system = null;
         m_disableMainState = false;
+        m_loadingVisibleAtBoot = false;
+        m_menuLoads = 0;
         m_gameplayLoads = 0;
         m_seedWasPresent = PlayerPrefs.HasKey(k_seedKey);
         m_seedValue = PlayerPrefs.GetInt(k_seedKey);
@@ -63,7 +64,7 @@ public sealed class WelcomeFlowTests
                 m_system.GetComponent<MainStateManager>().enabled = false;
 
             var loaded = SceneManager.GetActiveScene();
-            if (loaded.path == k_loadPath || loaded.path == k_gameplayPath)
+            if (loaded.path == k_loadPath || loaded.path == k_menuPath || loaded.path == k_gameplayPath)
             {
                 var cleanup = SceneManager.CreateScene("WelcomeFlowCleanup");
                 SceneManager.SetActiveScene(cleanup);
@@ -95,99 +96,132 @@ public sealed class WelcomeFlowTests
     }
 
     [UnityTest]
-    public IEnumerator LoadScene_WaitsForContinueAndIgnoresSecondClick_LoadsGameplayOnce()
+    public IEnumerator LoadScene_WithoutUserInput_LoadsMainMenuWithoutGameplay()
     {
         yield return LoadAuthoredBootScene();
-        for (int i = 0; i < 5; i++)
-            yield return null;
-
-        Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(k_loadPath));
-        Assert.That(m_gameplayLoads, Is.Zero);
-        Assert.That(m_system.IsLoading, Is.False);
-        var loading = LoadingController.Instance;
-        var splash = GetReference<GameObject>(loading, "m_splashScreen");
-        var progress = GetReference<GameObject>(loading, "m_loadingScreen");
-        var continueButton = GetReference<Button>(loading, "m_continueButton");
-        Assert.That(splash.activeInHierarchy, Is.True);
-        Assert.That(progress.activeInHierarchy, Is.False);
-        Assert.That(continueButton.isActiveAndEnabled && continueButton.interactable, Is.True);
         SceneController originalSystem = m_system;
 
-        continueButton.onClick.Invoke();
-        continueButton.onClick.Invoke();
         yield return WaitForHome();
 
+        Assert.That(m_loadingVisibleAtBoot, Is.True, "The boot scene should show loading when it opens.");
+        Assert.That(UIManager.Instance.GetUIScreen(ScreenType.Home).Panel.activeInHierarchy, Is.True);
+        Assert.That(GamePlayController.Instance, Is.Null);
+        Assert.That(LevelManager.Instance.LevelCount, Is.EqualTo(2));
+        Assert.That(LevelManager.Instance.CurrentMap, Is.Null);
+        Assert.That(Object.FindObjectsByType<PlayerController>(), Is.Empty);
+        Assert.That(Object.FindObjectsByType<EventSystem>(), Has.Length.EqualTo(1));
         for (int i = 0; i < 5; i++)
             yield return null;
-        Assert.That(m_gameplayLoads, Is.EqualTo(1));
+        Assert.That(m_menuLoads, Is.EqualTo(1));
+        Assert.That(m_gameplayLoads, Is.Zero);
         AssertSingleSystem(originalSystem);
     }
 
     [UnityTest]
-    public IEnumerator Welcome_ContinueReceivesMouseClickThroughEventSystem_OpensHome()
+    public IEnumerator GameplayZombie_OpenedDirectly_KeepsEditorHomeAvailable()
     {
-        yield return LoadAuthoredBootScene();
-        var module = EventSystem.current.GetComponent<InputSystemUIInputModule>();
-        Assert.That(module, Is.Not.Null,
-            "LoadScene needs an input module to deliver pointer clicks.");
-        yield return null;
-        yield return null;
+        Assert.That(Object.FindAnyObjectByType<SceneController>(), Is.Null);
+        yield return EditorSceneManager.LoadSceneAsyncInPlayMode(k_gameplayPath, new LoadSceneParameters(LoadSceneMode.Single));
+        m_system = Object.FindAnyObjectByType<SceneController>();
+        Assert.That(m_system, Is.Not.Null);
 
-        var button = GetReference<Button>(LoadingController.Instance, "m_continueButton");
-        var canvas = button.GetComponentInParent<Canvas>();
-        var rect = (RectTransform)button.transform;
-        Canvas.ForceUpdateCanvases();
-        Vector2 point = RectTransformUtility.WorldToScreenPoint(canvas.worldCamera, rect.TransformPoint(rect.rect.center));
-        var originalSettings = InputSystem.settings.hideFlags == HideFlags.HideAndDontSave
-            ? Object.Instantiate(InputSystem.settings)
-            : InputSystem.settings;
-        var settings = Object.Instantiate(originalSettings);
-        Mouse mouse = null;
-        try
-        {
-            settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
-            settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
-            InputSystem.settings = settings;
-            mouse = InputSystem.AddDevice<Mouse>();
-            Assert.That(mouse.enabled, Is.True, "The simulated pointer must receive player input.");
-            var results = new List<RaycastResult>();
-            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, results);
-            Assert.That(results.Count, Is.GreaterThan(0), "Expected a graphic at " + point);
-            Assert.That(results[0].gameObject.GetComponentInParent<Button>(), Is.SameAs(button), results[0].gameObject.name);
-            Assert.That(button.IsInteractable(), Is.True);
-            InputSystem.QueueStateEvent(mouse, new MouseState { position = point });
-            InputSystem.Update();
-            Assert.That(mouse.position.ReadValue(), Is.EqualTo(point), "Queued pointer position");
-            yield return null;
-            InputSystem.QueueStateEvent(mouse, new MouseState { position = point, buttons = 1 });
-            InputSystem.Update();
-            Assert.That(mouse.leftButton.isPressed, Is.True, "Queued pointer press");
-            yield return null;
-            InputSystem.QueueStateEvent(mouse, new MouseState { position = point });
-            InputSystem.Update();
-            yield return null;
-            yield return WaitForHome();
-            Assert.That(m_gameplayLoads, Is.EqualTo(1));
-        }
-        finally
-        {
-            if (mouse != null)
-                InputSystem.RemoveDevice(mouse);
-            InputSystem.settings = originalSettings;
-            Object.Destroy(settings);
-        }
+        yield return WaitForHome(k_gameplayPath);
+
+        var home = UIManager.Instance.GetUIScreen(ScreenType.Home);
+        Assert.That(home.Panel.activeInHierarchy, Is.True);
+        Assert.That(GamePlayController.Instance.IsRunActive, Is.False);
+        Assert.That(m_menuLoads, Is.Zero);
+        AssertSingleSystem(m_system);
     }
 
     [UnityTest]
-    public IEnumerator RetryLoading_MissingGameplaySceneRecovers_RetainsOriginalCallbackAndSystem()
+    public IEnumerator Start_PressedTwice_PreparesSelectedMissionOnceAndReturnsToMenu()
+    {
+        yield return LoadAuthoredBootScene();
+        yield return WaitForHome();
+
+        var state = m_system.GetComponent<MainStateManager>();
+        Assert.That(LevelManager.Instance.TrySelectLevel(1), Is.True);
+        Assert.That(LevelManager.Instance.SelectedLevel.LevelId, Is.EqualTo("level_02"));
+
+        int completions = 0;
+        bool succeeded = false;
+        Assert.That(state.TryStartGameplay(result =>
+        {
+            completions++;
+            succeeded = result;
+        }), Is.True);
+        Assert.That(state.TryStartGameplay(_ => completions++), Is.False);
+        float deadline = Time.realtimeSinceStartup + k_timeout;
+        while (completions == 0 && Time.realtimeSinceStartup < deadline)
+            yield return null;
+
+        Assert.That(completions, Is.EqualTo(1));
+        Assert.That(succeeded, Is.True, state.LastStartError);
+        Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(k_gameplayPath));
+        Assert.That(m_gameplayLoads, Is.EqualTo(1));
+        Assert.That(GamePlayController.Instance.IsRunActive, Is.True);
+        Assert.That(LevelManager.Instance.CurrentLevel.LevelId, Is.EqualTo("level_02"));
+        Assert.That(Object.FindObjectsByType<EventSystem>(), Has.Length.EqualTo(1));
+        AssertSingleSystem(m_system);
+
+        var game = GamePlayController.Instance;
+        deadline = Time.realtimeSinceStartup + k_timeout;
+        while (!game.IsGamePlaying && Time.realtimeSinceStartup < deadline)
+            yield return null;
+        Assert.That(game.IsGamePlaying, Is.True);
+        game.OnPause();
+        Assert.That(Time.timeScale, Is.Zero);
+        game.QuitLevel();
+        yield return WaitForHome();
+        Assert.That(LevelManager.Instance.SelectedLevel.LevelId, Is.EqualTo("level_02"));
+        Assert.That(GamePlayController.Instance, Is.Null);
+        Assert.That(m_menuLoads, Is.EqualTo(2));
+        Assert.That(m_gameplayLoads, Is.EqualTo(1));
+        Assert.That(Time.timeScale, Is.EqualTo(1f));
+        Assert.That(Object.FindObjectsByType<EventSystem>(), Has.Length.EqualTo(1));
+        AssertSingleSystem(m_system);
+    }
+
+    [UnityTest]
+    public IEnumerator Start_GameplaySceneCannotLoad_LeavesSelectedMissionReadyToRetry()
+    {
+        yield return LoadAuthoredBootScene();
+        yield return WaitForHome();
+
+        var state = m_system.GetComponent<MainStateManager>();
+        Assert.That(LevelManager.Instance.TrySelectLevel(1), Is.True);
+        var serialized = new SerializedObject(m_system);
+        var destination = serialized.FindProperty("m_gameplaySceneName");
+        const string unavailableScene = "MissingWelcomeGameplayDestination";
+        destination.stringValue = unavailableScene;
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+        LogAssert.Expect(LogType.Error, "[SceneController] Cannot load '" + unavailableScene + "'. Enable it in the build scene list.");
+
+        bool? result = null;
+        Assert.That(state.TryStartGameplay(success => result = success), Is.True);
+        float deadline = Time.realtimeSinceStartup + k_timeout;
+        while (!result.HasValue && Time.realtimeSinceStartup < deadline)
+            yield return null;
+
+        Assert.That(result, Is.False);
+        Assert.That(state.IsTransitioning, Is.False);
+        Assert.That(state.LastStartError, Is.Not.Empty);
+        Assert.That(LevelManager.Instance.SelectedLevel.LevelId, Is.EqualTo("level_02"));
+        Assert.That(m_gameplayLoads, Is.Zero);
+        yield return WaitForHome();
+    }
+
+    [UnityTest]
+    public IEnumerator RetryLoading_MissingMainMenuRecovers_RetainsOriginalCallbackAndSystem()
     {
         yield return VerifyDestinationFailureAndRetry("MissingWelcomeFlowDestination");
     }
 
     [UnityTest]
-    public IEnumerator RetryLoading_AuthoredSceneExcludedFromBuild_RecoversUsingSameSystem()
+    public IEnumerator RetryLoading_AuthoredTestSceneExcludedFromBuild_RecoversUsingSameSystem()
     {
-        const string excludedPath = "Assets/ZombieWar/Scenes/MainMenu.unity";
+        const string excludedPath = "Assets/ZombieWar/Scenes/Tests/ScopeBTest.unity";
         Assert.That(AssetDatabase.LoadAssetAtPath<SceneAsset>(excludedPath), Is.Not.Null);
         foreach (EditorBuildSettingsScene scene in EditorBuildSettings.scenes)
         {
@@ -195,7 +229,7 @@ public sealed class WelcomeFlowTests
                 Assert.That(scene.enabled, Is.False);
         }
 
-        yield return VerifyDestinationFailureAndRetry("MainMenu");
+        yield return VerifyDestinationFailureAndRetry("ScopeBTest");
     }
 
     private IEnumerator VerifyDestinationFailureAndRetry(string unavailableScene)
@@ -210,8 +244,9 @@ public sealed class WelcomeFlowTests
         int successCount = 0;
 
         var serialized = new SerializedObject(m_system);
-        var destination = serialized.FindProperty("m_gameplaySceneName");
-        Assert.That(destination.stringValue, Is.EqualTo(SceneController.GameplaySceneName));
+        var destination = serialized.FindProperty("m_mainMenuSceneName");
+        Assert.That(destination, Is.Not.Null);
+        Assert.That(destination.stringValue, Is.EqualTo("MainMenu"));
         destination.stringValue = unavailableScene;
         serialized.ApplyModifiedPropertiesWithoutUndo();
         Assert.That(Application.CanStreamedLevelBeLoaded(unavailableScene), Is.False);
@@ -227,20 +262,21 @@ public sealed class WelcomeFlowTests
         Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(k_loadPath));
         var status = GetReference<TextMeshProUGUI>(loading, "m_statusText");
         var retry = GetReference<Button>(loading, "m_retryButton");
-        var continueButton = GetReference<Button>(loading, "m_continueButton");
         Assert.That(status.isActiveAndEnabled && !string.IsNullOrWhiteSpace(status.text), Is.True);
         Assert.That(retry.isActiveAndEnabled && retry.interactable, Is.True);
-        Assert.That(continueButton.isActiveAndEnabled && continueButton.interactable, Is.True);
+        Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(retry.gameObject));
         AssertSingleSystem(originalSystem);
 
-        destination.stringValue = SceneController.GameplaySceneName;
+        destination.stringValue = "MainMenu";
         serialized.ApplyModifiedPropertiesWithoutUndo();
         retry.onClick.Invoke();
         float deadline = Time.realtimeSinceStartup + k_timeout;
         while (successCount == 0 && Time.realtimeSinceStartup < deadline)
             yield return null;
         Assert.That(successCount, Is.EqualTo(1));
-        Assert.That(m_gameplayLoads, Is.EqualTo(1));
+        Assert.That(m_menuLoads, Is.EqualTo(1));
+        Assert.That(m_gameplayLoads, Is.Zero);
+        Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(k_menuPath));
         AssertSingleSystem(originalSystem);
     }
 
@@ -252,18 +288,9 @@ public sealed class WelcomeFlowTests
         Assert.That(load, Is.Not.Null);
         yield return load;
         Assert.That(m_system, Is.Not.Null);
-        float deadline = Time.realtimeSinceStartup + k_timeout;
-        while (Time.realtimeSinceStartup < deadline)
-        {
-            var loading = LoadingController.Instance;
-            if (loading != null && loading.IsInitialized)
-                yield break;
-            yield return null;
-        }
-        Assert.Fail("LoadingController did not initialize.");
     }
 
-    private IEnumerator WaitForHome()
+    private IEnumerator WaitForHome(string expectedScene = k_menuPath)
     {
         var stateManager = m_system.GetComponent<MainStateManager>();
         float deadline = Time.realtimeSinceStartup + k_timeout;
@@ -273,17 +300,22 @@ public sealed class WelcomeFlowTests
             yield return null;
         Assert.That(stateManager.MainState, Is.EqualTo(MainStateManager.MainStateType.MainMenu));
         Assert.That(stateManager.MainStatus, Is.EqualTo(MainStateManager.MainStatusType.Update));
-        Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(k_gameplayPath));
+        Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(expectedScene));
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.path == k_gameplayPath)
             m_gameplayLoads++;
+        if (scene.path == k_menuPath)
+            m_menuLoads++;
         if (scene.path != k_loadPath)
             return;
 
         m_system = Object.FindAnyObjectByType<SceneController>();
+        var loading = LoadingController.Instance;
+        m_loadingVisibleAtBoot = GetReference<GameObject>(loading, "m_loadingScreen").activeInHierarchy &&
+            !GetReference<GameObject>(loading, "m_splashScreen").activeInHierarchy;
         if (m_system != null && m_disableMainState)
             m_system.GetComponent<MainStateManager>().enabled = false;
     }
@@ -293,6 +325,7 @@ public sealed class WelcomeFlowTests
         var systems = Object.FindObjectsByType<SceneController>(FindObjectsInactive.Include);
         Assert.That(systems, Has.Length.EqualTo(1));
         Assert.That(systems[0], Is.SameAs(originalSystem));
+        Assert.That(Object.FindObjectsByType<EventSystem>(FindObjectsInactive.Include), Has.Length.EqualTo(1));
     }
 
     private static T GetReference<T>(Object owner, string propertyName) where T : Object

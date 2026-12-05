@@ -1,64 +1,61 @@
-﻿using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
+using UnityEngine.Serialization;
 
 public class MuzzleEffect : MonoBehaviour
 {
     [SerializeField] private ParticleSystem[] m_muzzleParticleSystems;
-
     [SerializeField] private Light m_light;
+    [FormerlySerializedAs("time")]
+    [SerializeField, Min(0f)] private float m_duration = 0.05f;
 
-    [SerializeField] private float time = 0.05f;
+    private float m_stopTime;
 
-    private Coroutine m_activeRoutine;
-
-    private void Start()
+    private void Awake()
     {
-        StopMuzzle();
+        ClearEffects();
+        enabled = false;
+    }
+
+    private void Update()
+    {
+        if (Time.time >= m_stopTime)
+            enabled = false;
+    }
+
+    private void OnDisable()
+    {
+        ClearEffects();
     }
 
     public void PlayMuzzle()
     {
-        // Bắn liên thanh: nếu phát trước chưa kịp auto-stop mà đã Fire tiếp,
-        // hủy coroutine cũ trước khi start cái mới, tránh 2 coroutine tranh nhau tắt light
-        if (m_activeRoutine != null)
-            StopCoroutine(m_activeRoutine);
-
         if (m_muzzleParticleSystems != null)
         {
-            foreach (var ps in m_muzzleParticleSystems)
-                ps.Play();
+            foreach (var particles in m_muzzleParticleSystems)
+                particles.Play();
         }
 
         if (m_light != null)
             m_light.enabled = true;
 
-        m_activeRoutine = StartCoroutine(AutoStopAfterDelay());
+        m_stopTime = Time.time + m_duration;
+        enabled = true;
     }
 
     public void StopMuzzle()
     {
-        if (m_activeRoutine != null)
-        {
-            StopCoroutine(m_activeRoutine);
-            m_activeRoutine = null;
-        }
+        if (!isActiveAndEnabled)
+            ClearEffects();
 
-        HardStop();
+        enabled = false;
     }
 
-    private IEnumerator AutoStopAfterDelay()
-    {
-        yield return new WaitForSeconds(time);
-        m_activeRoutine = null;
-        HardStop();
-    }
-
-    private void HardStop()
+    private void ClearEffects()
     {
         if (m_muzzleParticleSystems != null)
         {
-            foreach (var ps in m_muzzleParticleSystems)
-                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            foreach (var particles in m_muzzleParticleSystems)
+                particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
         if (m_light != null)

@@ -2,17 +2,28 @@
 
 ## Trạng thái bản chơi và prototype
 
-**Mốc sau Task 4.** Bản chơi chính dùng căn cứ quân sự và gameplay sinh tồn bắn zombie. Bảng dưới đối chiếu năm hạng mục của đề với những gì đã chạy được và phần còn lại của phương án B. Các mục 1–12 bên dưới lưu bản rà soát ban đầu ngày 16/11/2026.
+Bản chơi chính dùng căn cứ quân sự và gameplay sinh tồn bắn zombie. Bảng dưới ghi trạng thái sau khi tích hợp Scope B vào `GameplayZombie`. Các mục 1–12 lưu bản rà soát ban đầu ngày 16/11/2026.
 
-| Hạng mục đề bài | Đã có hoặc đã kiểm chứng | Phần tiếp theo của phương án B |
-|---|---|---|
-| Tài nguyên, bản đồ | Map test dùng camera 40°. Zombie đã đi hết cả 14 tuyến từ điểm spawn. Player đi được qua lối phía tây tới lều tiếp tế. | Kiểm tra vật che khuất khi có đàn đông, rồi đưa map vào scene chính. |
-| Điều khiển, combat | Di chuyển tám hướng, aim để tự bắn, đổi súng, reload và ném lựu đạn. Ba súng có magazine và reserve riêng. | Hiện sát thương của từng hit trúng, kiểm tra độ rõ của hit và vụ nổ. |
-| AI, waves, boss | Bản gốc có một loại zombie và hai cấu hình wave, wave cuối lặp lại. | Thêm Walker, Runner, Tank, hai gun carrier và boss có thanh máu cùng vòng báo đòn. |
-| Loot, tiến trình | Map test chỉ rơi và nhận đạn cho súng đã sở hữu, kể cả súng đang cất. Chạm thùng tiếp tế nạp đầy reserve. Đã test riêng cơ chế carrier rơi súng. | Gắn Rifle carrier vào wave 3 và Shotgun carrier vào wave 6, kiểm tra lượng đạn trong một lượt 180 giây. |
-| UI, điểm, âm thanh | Đã có Home, HUD, Settings, Result, best score và audio. HUD test hiển thị số viên trong băng và số viên dự trữ. | Hoàn thiện Welcome, nối BGM với trạng thái chơi và lưu Top 5 theo level qua lần mở game kế tiếp. |
+| Hạng mục đề bài | Hành vi trong game |
+|---|---|
+| Tài nguyên, bản đồ | Camera 40°. Home giữ căn cứ gốc. Khi Start, chỉ map tích hợp có terrain và NavMesh active. Cả 14 điểm spawn có đường đến player. |
+| Điều khiển, combat | Di chuyển tám hướng, aim để tự bắn, đổi súng, reload và ném lựu đạn. HUD hiện damage được chấp nhận, kể cả pellet và vụ nổ nhiều mục tiêu. |
+| AI, waves, boss | 10 wave trong 180 giây. BossBrute vào giây 135 với 1.200 HP. Sau cảnh báo 1,2 giây, cú giậm gây 25 damage trong bán kính 3 m. Một phần viền báo có thể khuất ở góc phải. |
+| Loot, tiến trình | Mỗi kill roll đạn một lần ở mức 25% cho súng đã sở hữu và còn chỗ trong reserve. Rifle và Shotgun rơi riêng từ carrier ở wave 3 và 6. Hai lượt combat đều nhặt, bắn cả ba súng và dùng crate. |
+| UI, điểm, âm thanh | Welcome chờ Continue. Settings giữ vị trí BGM, pause gameplay voice và vẫn phát UI click. Kết quả được lưu vào Top 5 theo level. Windows Player đã đọc lại bảng sau khi đóng, mở process mới. |
 
-[Tiến độ và kết quả test](.verification/scope-b/progress.md) · [Đối chiếu với rubric gốc](docs/superpowers/specs/2026-11-17-zombie-shooter-scope-b-design.md) · [Kế hoạch triển khai](docs/superpowers/plans/2026-11-17-zombie-shooter-scope-b.md)
+Hai lượt combat dùng gamepad mô phỏng, di chuyển và bắn qua Input System. Production kết thúc với 84 kill, 9.919/9.999 HP, bốn lần tiếp tế và 650 damage lên boss. Prototype 100 HP kết thúc với 81 kill, hai lần tiếp tế và 575 damage lên boss. Trong lượt prototype, cả ba loại đạn từng hết rồi được bổ sung.
+
+Trong bài test riêng cho 45 giây cuối, hai carrier được hạ bằng damage API để tạo loot trên sân. Player di chuyển bằng gamepad mô phỏng, né ra cách tâm vòng 8,97 m và giữ 100 HP qua cú giậm. Trận kết thúc khi timer về 0.
+
+Các bài test dùng để kiểm tra gameplay và UI nằm trong [Assets/Tests](Assets/Tests).
+
+### Các module mới trong prototype
+
+- `Core/GamePlayController.cs` giữ timer của trận. Khi Playing, controller chuyển số giây đã chơi cho `Enemies/ZombieSpawner.cs` để mở wave và cho `Loot/LootDropController.cs` để tính thời hạn của đạn. Pause dừng cùng một đồng hồ.
+- `Loot/LootDropController.cs` xử lý một lần tại thời điểm zombie chết. Nó chốt loại đạn hợp lệ trước khi tạo súng thưởng của carrier. `Loot/AmmoPickup.cs` kiểm tra lại quyền sở hữu và chỗ trống khi player chạm packet.
+- `Enemies/BossAoEController.cs` giữ tâm và thời gian cú giậm. `ZombieController` điều khiển NavMeshAgent và animation. `UI/Screen/UIInGame.cs` nhận HP từ boss đang sống, nên khi đổi run HUD có thể bỏ listener cũ.
+- `UI/DamageNumberPresenter.cs` quản lý pool 64 số sát thương. Prefab HUD dùng component này để chiếu vị trí hit trong world lên Canvas. Map, camera và lịch wave đang được thử trong `Assets/ZombieWar/Scenes/Tests/ScopeBTest.unity`.
 
 ## 1. Tổng quan và phạm vi đọc
 

@@ -23,8 +23,11 @@ MonoBehaviour:
   m_pelletCount: 6
   m_spreadAngle: 16
   m_knockbackForce: 0
-  m_handLocalPosition: {x: 0.14, y: 0, z: 0}
+  m_handLocalPosition: {x: 0.11, y: 0, z: -0.025}
   m_handLocalEulerAngles: {x: 0, y: 0, z: 0}
+  m_recoilDistance: 0.065
+  m_recoilPitch: 10
+  m_recoilRecovery: 0.18
   m_fireSound:
     m_clips:
     - {fileID: 8300000, guid: 517cb4111b60bc444813bbc62a479e05, type: 3}

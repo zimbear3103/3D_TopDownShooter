@@ -16,7 +16,10 @@ public class UIInGame : UIScreen
     [SerializeField] private TextMeshProUGUI m_gunText;
     [SerializeField] private TextMeshProUGUI m_statsText;
     [SerializeField] private TextMeshProUGUI m_playerHealthText;
+    [SerializeField] private Image m_playerHealthFill;
+    [SerializeField] private GameObject m_criticalHealthLabel;
     [SerializeField] private TextMeshProUGUI m_ammoPickupText;
+    [SerializeField] private CanvasGroup m_ammoPickupToast;
     [Header("Run Counters")]
     [SerializeField] private TextMeshProUGUI m_waveText;
     [SerializeField] private TextMeshProUGUI m_killText;
@@ -29,6 +32,10 @@ public class UIInGame : UIScreen
     [SerializeField] private Button m_swapButton;
     [SerializeField] private Button m_reloadButton;
     [SerializeField] private DamageNumberPresenter m_damageNumbers;
+    [Header("Layout")]
+    [SerializeField] private RectTransform m_safeArea;
+    [SerializeField] private RectTransform[] m_topPanels;
+    [SerializeField] private RectTransform[] m_touchControls;
 
     private WeaponController m_displayedWeapon;
     private WeaponKind? m_displayedWeaponKind;
@@ -38,8 +45,11 @@ public class UIInGame : UIScreen
     private int m_displayedRemainingSeconds;
     private int m_displayedKillCount = -1;
     private float m_displayedHealth;
+    private float m_displayedMaxHealth;
+    private float m_layoutWidth;
     private float m_ammoPickupDisplayUntil;
     private ZombieStats m_boundBoss;
+    private CanvasGroup m_modalGate;
 
     private void OnEnable()
     {
@@ -58,7 +68,22 @@ public class UIInGame : UIScreen
     public override void Show()
     {
         base.Show();
+        SetControlsAvailable(true);
         RefreshHud(true);
+    }
+
+    public void SetControlsAvailable(bool available)
+    {
+        if (m_panel == null)
+            return;
+
+        if (m_modalGate == null)
+            m_modalGate = m_panel.GetComponent<CanvasGroup>();
+        if (m_modalGate == null)
+            m_modalGate = m_panel.AddComponent<CanvasGroup>();
+
+        m_modalGate.interactable = available;
+        m_modalGate.blocksRaycasts = available;
     }
 
     public override void Hide()
@@ -69,6 +94,7 @@ public class UIInGame : UIScreen
 
     private void LateUpdate()
     {
+        RefreshLayout();
         RefreshHud();
         if (m_ammoPickupDisplayUntil > 0f && Time.time >= m_ammoPickupDisplayUntil)
             ClearAmmoPickup();
@@ -153,6 +179,8 @@ public class UIInGame : UIScreen
             return;
 
         m_ammoPickupText.text = $"Picked up {acceptedRounds} {kind} ammo";
+        if (m_ammoPickupToast != null)
+            m_ammoPickupToast.alpha = 1f;
         m_ammoPickupDisplayUntil = Time.time + m_ammoPickupDisplayDuration;
     }
 
@@ -161,6 +189,8 @@ public class UIInGame : UIScreen
         m_ammoPickupDisplayUntil = 0f;
         if (m_ammoPickupText != null)
             m_ammoPickupText.text = string.Empty;
+        if (m_ammoPickupToast != null)
+            m_ammoPickupToast.alpha = 0f;
     }
 
     public void SetWaveNumber(int waveNumber)
@@ -195,6 +225,7 @@ public class UIInGame : UIScreen
         int bombCount = player != null ? player.BombCount : 0;
         PlayerStats playerStats = player != null ? player.Stats : null;
         float health = playerStats != null ? playerStats.CurrentHealth : 0f;
+        float maxHealth = playerStats != null ? playerStats.MaxHealth : 0f;
         int remainingSeconds = GetTimerDisplaySeconds(gameController != null ? gameController.RemainingTime : 0f);
         int killCount = gameController != null && gameController.IsRunActive ? gameController.KillCount : -1;
 
@@ -223,11 +254,32 @@ public class UIInGame : UIScreen
                 m_statsText.text = $"{ammoInMagazine}/{reserveAmmo} Bomb: {bombCount}";
         }
 
-        if (force || health != m_displayedHealth)
+        if (force || health != m_displayedHealth || maxHealth != m_displayedMaxHealth)
         {
+            float healthFraction = maxHealth > 0f ? Mathf.Clamp01(health / maxHealth) : 0f;
+            bool critical = maxHealth > 0f && healthFraction <= 0.25f;
             if (m_playerHealthText != null)
+            {
                 m_playerHealthText.text = $"Health: {health}";
+                m_playerHealthText.color = critical ? new Color32(255, 151, 140, 255) : new Color32(244, 239, 225, 255);
+            }
+            if (m_playerHealthFill != null)
+            {
+                m_playerHealthFill.fillAmount = healthFraction;
+                m_playerHealthFill.color = critical ? new Color32(230, 106, 89, 255) : new Color32(161, 190, 153, 255);
+            }
+            if (m_criticalHealthLabel != null)
+                m_criticalHealthLabel.SetActive(critical);
         }
+
+        bool canAct = gameController != null && gameController.IsGamePlaying && player != null;
+        if (m_bombButton != null)
+            m_bombButton.interactable = canAct && bombCount > 0;
+        if (m_reloadButton != null)
+            m_reloadButton.interactable = canAct && weapon != null && !weapon.IsReloading &&
+                ammoInMagazine < weapon.MagazineCapacity && reserveAmmo > 0;
+        if (m_swapButton != null)
+            m_swapButton.interactable = canAct && weapon != null;
 
         m_displayedWeapon = weapon;
         m_displayedWeaponKind = weaponKind;
@@ -236,6 +288,28 @@ public class UIInGame : UIScreen
         m_displayedBombCount = bombCount;
         m_displayedRemainingSeconds = remainingSeconds;
         m_displayedHealth = health;
+        m_displayedMaxHealth = maxHealth;
+    }
+
+    private void RefreshLayout()
+    {
+        if (m_safeArea == null || m_safeArea.rect.width <= 0f || Mathf.Approximately(m_safeArea.rect.width, m_layoutWidth))
+            return;
+
+        m_layoutWidth = m_safeArea.rect.width;
+        ResizePanels(m_topPanels, Mathf.Min(1f, m_layoutWidth / 580f));
+        ResizePanels(m_touchControls, Mathf.Min(1f, m_layoutWidth / 420f));
+    }
+
+    private static void ResizePanels(RectTransform[] panels, float factor)
+    {
+        if (panels == null)
+            return;
+        foreach (RectTransform panel in panels)
+        {
+            if (panel != null)
+                panel.localScale = new Vector3(factor, factor, 1f);
+        }
     }
 
     private static int GetTimerDisplaySeconds(float remainingTime)
@@ -248,6 +322,7 @@ public class UIInGame : UIScreen
 
     private void OnSettingButtonPressed()
     {
+        UIManager.Instance?.GetUIPopup<UISettingPopup>()?.SetReturnFocus(m_settingButton);
         GamePlayController.Instance.EnterSettingPopupStatus();
         SoundManager.Instance.OnPlaySfxAudio(ESoundId.UI_Click_Other);
     }

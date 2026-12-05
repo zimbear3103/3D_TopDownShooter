@@ -204,27 +204,21 @@ public class BaselineCombatTests : ScopeBTestFixture
         yield return null;
         var popup = Object.FindAnyObjectByType<UISettingPopup>(FindObjectsInactive.Include);
         var popupSO = new UnityEditor.SerializedObject(popup);
-        foreach (var field in new[] { "m_bgmButton", "m_sfxButton", "m_vibrationButton" })
+        foreach (var setting in new[] { "music", "sfx", "vibration" })
         {
-            var toggle = popupSO.FindProperty(field).objectReferenceValue as Christina.UI.ToggleSwitch;
+            var toggle = popupSO.FindProperty($"m_{setting}Action").objectReferenceValue as UnityEngine.UI.Button;
             Assert.That(toggle, Is.Not.Null);
-            GameObject hiddenRow = null;
-            if (!toggle.gameObject.activeInHierarchy)
-            {
-                hiddenRow = toggle.transform.parent.parent.gameObject;
-                hiddenRow.SetActive(true);
-            }
-            Assert.That(toggle.gameObject.activeInHierarchy, Is.True, field);
-            var target = toggle.onToggleOn.GetPersistentTarget(0) as ToggleSwitchButton;
-            Assert.That(target, Is.Not.Null);
-            var text = new UnityEditor.SerializedObject(target).FindProperty("m_textHandle").objectReferenceValue as TMPro.TextMeshProUGUI;
-            Assert.That(text, Is.Not.Null);
-            bool initial = toggle.CurrentValue;
-            toggle.OnPointerClick(null);
-            Assert.That(text.text, Is.EqualTo(initial ? "Off" : "On"));
-            toggle.OnPointerClick(null);
-            Assert.That(text.text, Is.EqualTo(initial ? "On" : "Off"));
-            if (hiddenRow != null) hiddenRow.SetActive(false);
+            Assert.That(toggle.isActiveAndEnabled && toggle.IsInteractable(), Is.True, setting);
+            var label = popupSO.FindProperty($"m_{setting}State").objectReferenceValue as TMPro.TMP_Text;
+            Assert.That(label, Is.Not.Null);
+            Assert.That(label.isActiveAndEnabled, Is.True, setting);
+            string initial = label.text;
+            Assert.That(initial, Is.EqualTo("ON").Or.EqualTo("OFF"), setting);
+            toggle.onClick.Invoke();
+            Assert.That(label.text, Is.EqualTo(initial == "ON" ? "OFF" : "ON"), setting);
+            toggle.onClick.Invoke();
+            Assert.That(label.text, Is.EqualTo(initial), setting);
+            Assert.That(Time.timeScale, Is.Zero, setting);
         }
 
         var middle = popupSO.FindProperty("m_middleButton").objectReferenceValue as UnityEngine.UI.Button;

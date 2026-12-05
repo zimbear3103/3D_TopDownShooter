@@ -27,6 +27,9 @@ public class WeaponController : MonoBehaviour
 
     private Transform m_origin;
     private PlayerStats m_owner;
+    private Vector3 m_equippedLocalPosition;
+    private Quaternion m_equippedLocalRotation;
+    private bool m_hasVisualRecoil;
     private int m_hitMask;
     private float m_fireInterval;
     private int m_maxMagazine;
@@ -82,8 +85,20 @@ public class WeaponController : MonoBehaviour
     public bool Initialize(WeaponScriptableObject data, Transform origin, PlayerStats owner, int hitMask)
     {
         m_weaponData = data;
+        m_equippedLocalPosition = transform.localPosition;
+        m_equippedLocalRotation = transform.localRotation;
         Configure(m_muzzle, origin, owner, hitMask);
         return m_isConfigured;
+    }
+
+    internal void SetVisualRecoil(float distance, float pitch)
+    {
+        bool hasRecoil = distance > 0f || pitch > 0f;
+        if (!hasRecoil && !m_hasVisualRecoil) return;
+
+        m_hasVisualRecoil = hasRecoil;
+        transform.SetLocalPositionAndRotation(m_equippedLocalPosition - Vector3.forward * distance,
+            Quaternion.Euler(-pitch, 0f, 0f) * m_equippedLocalRotation);
     }
 
     public void Configure(Transform muzzle, Transform origin, PlayerStats owner, int hitMask)
@@ -144,12 +159,11 @@ public class WeaponController : MonoBehaviour
         }
         else
         {
-            Debug.Log($"{name} cannot fire because the magazine is empty.");
             TryReload();
             return false;
         }
-        Debug.Log($"{name} firing at {flatDirection} with {m_ammoInMagazine}/{m_magazineCapacity} rounds loaded and {m_reserveAmmo} rounds in reserve.");
         FireBullets(flatDirection);
+        m_muzzleFlash.PlayMuzzle();
         Fired?.Invoke();
         return true;
     }
@@ -314,6 +328,7 @@ public class WeaponController : MonoBehaviour
 
     private void FireBullets(Vector3 centerDirection)
     {
+        Vector3 shotPosition = GetShotPosition();
         int bulletCount = m_weaponData.Kind == WeaponKind.Shotgun ? m_pelletCount : 1;
         float spreadStep = bulletCount > 1 ? m_spreadAngle / (bulletCount - 1) : 0f;
         float firstAngle = bulletCount > 1 ? -m_spreadAngle * 0.5f : 0f;
@@ -323,13 +338,22 @@ public class WeaponController : MonoBehaviour
                 ? UnityEngine.Random.Range(-m_spreadAngle * 0.5f, m_spreadAngle * 0.5f)
                 : firstAngle + spreadStep * index;
             Vector3 direction = Quaternion.AngleAxis(angle, Vector3.up) * centerDirection;
-            //Debug.Log($"{name} firing bullet {index + 1}/{bulletCount} at angle {angle} degrees, direction {direction}");
             var bullet = AcquireBullet();
-            m_muzzleFlash.PlayMuzzle();
-            bullet.transform.SetPositionAndRotation(m_muzzle.position, Quaternion.LookRotation(direction, Vector3.up));
+            bullet.transform.SetPositionAndRotation(shotPosition, Quaternion.LookRotation(direction, Vector3.up));
             bullet.Launch(direction, m_origin.position, m_owner, m_hitMask, m_range,
                 m_damage, m_knockbackForce, m_bulletHitCallback);
         }
+    }
+
+    private Vector3 GetShotPosition()
+    {
+        if (!m_hasVisualRecoil) return m_muzzle.position;
+
+        // Keep projectile and obstruction checks on the equipped pose while the mesh and flash recoil.
+        Vector3 localMuzzle = transform.InverseTransformPoint(m_muzzle.position);
+        Vector3 equippedMuzzle = m_equippedLocalPosition +
+            m_equippedLocalRotation * Vector3.Scale(transform.localScale, localMuzzle);
+        return transform.parent != null ? transform.parent.TransformPoint(equippedMuzzle) : equippedMuzzle;
     }
 
     private BulletBehaviour AcquireBullet()

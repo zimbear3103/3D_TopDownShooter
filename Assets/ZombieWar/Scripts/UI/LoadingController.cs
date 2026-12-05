@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class LoadingController : Singleton<LoadingController>
@@ -9,9 +10,9 @@ public class LoadingController : Singleton<LoadingController>
     [SerializeField] private Slider m_progressSlider;
     [SerializeField] private GameObject m_loadingScreen;
     [SerializeField] private GameObject m_splashScreen;
-    [SerializeField] private Button m_continueButton;
     [SerializeField] private Button m_retryButton;
     [SerializeField] private TextMeshProUGUI m_statusText;
+    [SerializeField] private TextMeshProUGUI m_progressLabel;
     private bool m_isLoading;
     private Action m_callback;
 
@@ -19,16 +20,12 @@ public class LoadingController : Singleton<LoadingController>
 
     private void OnEnable()
     {
-        if (m_continueButton != null)
-            m_continueButton.onClick.AddListener(OnContinue);
         if (m_retryButton != null)
             m_retryButton.onClick.AddListener(RetryLoading);
     }
 
     private void OnDisable()
     {
-        if (m_continueButton != null)
-            m_continueButton.onClick.RemoveListener(OnContinue);
         if (m_retryButton != null)
             m_retryButton.onClick.RemoveListener(RetryLoading);
     }
@@ -45,20 +42,6 @@ public class LoadingController : Singleton<LoadingController>
         IsInitialized = true;
     }
 
-    public void ShowWelcomeScreen(Action callback)
-    {
-        if (m_isLoading)
-            return;
-
-        m_callback = callback;
-        ShowWelcome(null);
-    }
-
-    private void OnContinue()
-    {
-        ShowLoadingScreen(m_callback);
-    }
-
     public void RetryLoading()
     {
         ShowLoadingScreen(m_callback);
@@ -73,19 +56,25 @@ public class LoadingController : Singleton<LoadingController>
         SceneController system = FindAnyObjectByType<SceneController>();
         if (system == null || system.IsLoading)
         {
-            ShowWelcome("Game loading is unavailable. Please retry.");
+            ShowLoadError("Game loading is unavailable. Please retry.");
             return;
         }
 
         m_isLoading = true;
+        if (m_splashScreen != null)
+            m_splashScreen.SetActive(false);
+        if (m_loadingScreen != null)
+            m_loadingScreen.SetActive(true);
+        OnProgress(0f);
+
         // The boot scene unloads before the destination reports success.
-        system.StartCoroutine(LoadGameplayScene(system, callback));
+        system.StartCoroutine(LoadMainMenu(system, callback));
     }
 
-    private IEnumerator LoadGameplayScene(SceneController system, Action callback)
+    private IEnumerator LoadMainMenu(SceneController system, Action callback)
     {
         bool succeeded = false;
-        yield return system.LoadGamePlay(OnProgress, () =>
+        yield return system.LoadMainMenu(OnProgress, () =>
         {
             succeeded = true;
             callback?.Invoke();
@@ -94,7 +83,7 @@ public class LoadingController : Singleton<LoadingController>
         if (!succeeded && this != null)
         {
             m_isLoading = false;
-            ShowWelcome("Could not load the game. Please retry.");
+            ShowLoadError("Could not load the game. Please retry.");
         }
     }
 
@@ -103,25 +92,25 @@ public class LoadingController : Singleton<LoadingController>
         if (this == null)
             return;
 
-        if (m_splashScreen != null && m_splashScreen.activeSelf)
-            m_splashScreen.SetActive(false);
-        if (m_loadingScreen != null && !m_loadingScreen.activeSelf)
-            m_loadingScreen.SetActive(true);
         if (m_progressSlider != null)
             m_progressSlider.value = progress;
+        if (m_progressLabel != null)
+            m_progressLabel.SetText("LOADING MAIN MENU   {0:0}%", Mathf.Round(progress * 100f));
     }
 
-    private void ShowWelcome(string error)
+    private void ShowLoadError(string error)
     {
         if (m_loadingScreen != null)
             m_loadingScreen.SetActive(false);
         if (m_splashScreen != null)
             m_splashScreen.SetActive(true);
         if (m_statusText != null)
-            m_statusText.text = error ?? string.Empty;
-        if (m_retryButton != null)
-            m_retryButton.gameObject.SetActive(!string.IsNullOrEmpty(error));
-        if (m_continueButton != null)
-            m_continueButton.interactable = true;
+            m_statusText.text = error;
+        if (m_retryButton == null)
+            return;
+
+        m_retryButton.gameObject.SetActive(true);
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(m_retryButton.gameObject);
     }
 }

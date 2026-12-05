@@ -4,7 +4,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using Christina.UI;
 using NUnit.Framework;
 using TMPro;
 using UnityEditor;
@@ -20,6 +19,7 @@ using Random = UnityEngine.Random;
 public sealed class WelcomeVisualTests
 {
     private const string k_loadPath = "Assets/ZombieWar/Scenes/LoadScene.unity";
+    private const string m_playerNameKey = "ZombieWar.LocalPlayerName";
     private readonly Dictionary<string, int?> m_prefs = new Dictionary<string, int?>();
     private string m_boardKey;
     private bool m_hadBoard;
@@ -30,6 +30,8 @@ public sealed class WelcomeVisualTests
     private int m_frameRate;
     private Random.State m_random;
     private SceneController m_system;
+    private bool m_hadPlayerName;
+    private string m_savedPlayerName;
 
     [SetUp]
     public void PreserveProfile()
@@ -37,69 +39,94 @@ public sealed class WelcomeVisualTests
         m_timeScale = Time.timeScale;
         m_frameRate = Application.targetFrameRate;
         m_random = Random.state;
+        m_hadPlayerName = PlayerPrefs.HasKey(m_playerNameKey);
+        m_savedPlayerName = PlayerPrefs.GetString(m_playerNameKey);
         foreach (string key in new[] { "UserDataSeeded", "UserCoin", "UserLevel", "UserStars",
                      "UserOnMusic", "UserOnSFX", "UserOnVibration" })
             PreserveInt(key);
 
         PlayerPrefs.SetInt("UserDataSeeded", 1);
         PlayerPrefs.SetInt("UserOnMusic", 1);
-        string directory = Path.GetFullPath(".verification/scope-b");
+        string directory = Path.GetFullPath(".verification/ui-ux");
         Directory.CreateDirectory(directory);
-        m_captureStem = Path.Combine(directory, "task08-flow-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff"));
+        m_captureStem = Path.Combine(directory, "welcome-flow-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff"));
     }
 
     [UnityTest, Timeout(90000)]
-    public IEnumerator LoadScene_ClickThroughSettingsAndResult_RestartsWithFreshHud()
+    public IEnumerator LoadScene_ClickThroughMenuBoardSettingsAndResult_RestartsWithFreshHud()
     {
         Assert.That(Object.FindAnyObjectByType<SceneController>(), Is.Null);
         yield return EditorSceneManager.LoadSceneAsyncInPlayMode(k_loadPath, new LoadSceneParameters(LoadSceneMode.Single));
         m_system = Object.FindAnyObjectByType<SceneController>();
         Assert.That(m_system, Is.Not.Null);
         var state = m_system.GetComponent<MainStateManager>();
-        yield return WaitFor(() => state.MainState == MainStateManager.MainStateType.Loading &&
-            state.MainStatus == MainStateManager.MainStatusType.Update, "Welcome");
-        var welcome = LoadingController.Instance;
-        Assert.That(Reference<GameObject>(welcome, "m_splashScreen").activeInHierarchy, Is.True);
-        Assert.That(Reference<GameObject>(welcome, "m_loadingScreen").activeInHierarchy, Is.False);
-        yield return Capture("welcome");
-        Click(Reference<Button>(welcome, "m_continueButton"));
 
         yield return WaitFor(() => state.MainState == MainStateManager.MainStateType.MainMenu &&
             state.MainStatus == MainStateManager.MainStatusType.Update, "Home");
-        Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(SceneController.GameplaySceneName));
+        Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("MainMenu"));
         var home = UIManager.Instance.GetUIScreen(ScreenType.Home);
         Assert.That(home.Panel.activeInHierarchy, Is.True);
         InstallIsolatedLevel();
         yield return Capture("home");
-        var homeSettings = Reference<Button>(home, "m_settingButton");
-        var nextLevel = Reference<Button>(home, "m_nextLevelButton");
-        Assert.That(RectTransformUtility.CalculateRelativeRectTransformBounds(home.transform, homeSettings.transform)
-            .Intersects(RectTransformUtility.CalculateRelativeRectTransformBounds(home.transform, nextLevel.transform)),
-            Is.False, "Settings must leave the level navigation visible.");
-        Click(Reference<Button>(home, "m_playButton"));
+
+        var homeBoard = Reference<UILeaderboard>(home, "m_leaderboard");
+        var openHomeBoard = Reference<Button>(home, "m_leaderboardButton");
+        yield return Click(openHomeBoard);
+        Assert.That(homeBoard.gameObject.activeInHierarchy, Is.True);
+        Assert.That(Reference<TMP_Text>(homeBoard, "m_mapName").text, Is.EqualTo(m_isolatedLevel.LevelName));
+        Assert.That(Reference<TMP_Text>(homeBoard, "m_emptyText").gameObject.activeInHierarchy, Is.True);
+        var today = Reference<Button>(homeBoard, "m_today");
+        var allTime = Reference<Button>(homeBoard, "m_allTime");
+        Color allTimeSelectedColor = allTime.colors.normalColor;
+        yield return Click(today);
+        Assert.That(today.colors.normalColor, Is.EqualTo(allTimeSelectedColor));
+        Assert.That(allTime.colors.normalColor, Is.Not.EqualTo(allTimeSelectedColor));
+        yield return Capture("leaderboard-empty");
+        yield return Click(Reference<Button>(homeBoard, "m_back"));
+        Assert.That(homeBoard.gameObject.activeInHierarchy, Is.False);
+        Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(openHomeBoard.gameObject));
+
+        var openMissions = Reference<Button>(home, "m_missionsButton");
+        yield return Click(openMissions);
+        var missions = Reference<GameObject>(home, "m_missionsPanel");
+        Assert.That(missions.activeInHierarchy, Is.True);
+        Assert.That(Reference<TMP_Text>(home, "m_missionNameText").text, Is.EqualTo(m_isolatedLevel.LevelName));
+        yield return Capture("missions");
+        yield return Click(Reference<Button>(home, "m_useMissionButton"));
+        Assert.That(missions.activeInHierarchy, Is.False);
+        Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(openMissions.gameObject));
+
+        SceneManager.sceneLoaded += OnGameplayLoaded;
+        try
+        {
+            yield return Click(Reference<Button>(home, "m_playButton"));
+            yield return WaitFor(() => GamePlayController.Instance != null && GamePlayController.Instance.IsGamePlaying,
+                "Start enters Playing");
+        }
+        finally
+        {
+            SceneManager.sceneLoaded -= OnGameplayLoaded;
+        }
 
         var game = GamePlayController.Instance;
-        yield return WaitFor(() => game.IsGamePlaying, "Start enters Playing");
         var hud = UIManager.Instance.GetUIScreen(ScreenType.Gameplay);
         Assert.That(hud.Panel.activeInHierarchy, Is.True);
         Assert.That(Reference<TMP_Text>(hud, "m_gunText").text, Is.EqualTo("Pistol"));
         yield return Capture("hud");
-        Click(Reference<Button>(hud, "m_settingButton"));
+        yield return Click(Reference<Button>(hud, "m_settingButton"));
 
         var settings = Object.FindAnyObjectByType<UISettingPopup>(FindObjectsInactive.Include);
         yield return WaitFor(() => settings.IsShowing && Time.timeScale == 0f, "Settings pauses the run");
         float frozenTime = game.RemainingTime;
-        var music = Reference<ToggleSwitch>(settings, "m_bgmButton");
-        var slider = music.GetComponent<Slider>();
-        Assert.That(slider.value, Is.EqualTo(1f));
-        yield return WaitFor(() => slider.targetGraphic.depth >= 0, "Music toggle has rendered for hit testing");
-        Click(music);
-        yield return WaitFor(() => slider.value <= 0.001f, "Music toggle reaches Off under the time lock");
+        var musicState = Reference<TMP_Text>(settings, "m_musicState");
+        Assert.That(musicState.text, Is.EqualTo("ON"));
+        yield return Click(Reference<Button>(settings, "m_musicAction"));
+        Assert.That(musicState.text, Is.EqualTo("OFF"));
         Assert.That(UserProfile.Instance.OnMusic, Is.False);
         Assert.That(Time.timeScale, Is.Zero);
         Assert.That(game.RemainingTime, Is.EqualTo(frozenTime));
         yield return Capture("settings");
-        Click(Reference<Button>(settings, "m_middleButton"));
+        yield return Click(Reference<Button>(settings, "m_middleButton"));
         yield return WaitFor(() => !settings.IsShowing && game.IsGamePlaying && game.RemainingTime < frozenTime,
             "Continue releases the time lock");
 
@@ -111,16 +138,62 @@ public sealed class WelcomeVisualTests
         Assert.That(game.LastRunResult.isWin, Is.False);
         Assert.That(Reference<TMP_Text>(result, "m_titleText").text, Is.EqualTo("GAME OVER"));
         yield return Capture("result");
-        Click(Reference<Button>(result, "m_rightButton"));
+
+        var resultBoard = Reference<UILeaderboard>(result, "m_leaderboard");
+        var openResultBoard = Reference<Button>(result, "m_leaderboardButton");
+        yield return Click(openResultBoard);
+        Assert.That(resultBoard.gameObject.activeInHierarchy, Is.True);
+        Assert.That(Reference<TMP_Text>(resultBoard, "m_playLabel").text, Is.EqualTo("Retry"));
+        Assert.That(Reference<TMP_Text>(resultBoard, "m_emptyText").gameObject.activeInHierarchy, Is.False);
+        var row = new SerializedObject(resultBoard).FindProperty("m_rows").GetArrayElementAtIndex(0);
+        var rowBackground = (Image)row.FindPropertyRelative("m_background").objectReferenceValue;
+        var rowOutcome = (TMP_Text)row.FindPropertyRelative("m_outcome").objectReferenceValue;
+        Assert.That(rowBackground.gameObject.activeInHierarchy, Is.True);
+        Assert.That(rowOutcome.text, Is.EqualTo("LOSS"));
+        Assert.That(rowBackground.color, Is.EqualTo((Color)new Color32(78, 60, 34, 255)));
+        yield return Capture("leaderboard-result");
+        yield return Click(Reference<Button>(resultBoard, "m_back"));
+        Assert.That(result.IsShowing, Is.True);
+        Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(openResultBoard.gameObject));
+
+        yield return Click(Reference<Button>(result, "m_rightButton"));
         yield return WaitFor(() => game.IsGamePlaying && !result.IsShowing, "Restart enters a new run");
         Assert.That(hud.Panel.activeInHierarchy, Is.True);
         Assert.That(game.Player.Stats.CurrentHealth, Is.EqualTo(game.Player.Stats.MaxHealth));
         Assert.That(game.KillCount, Is.Zero);
         yield return Capture("restart");
+
+        typeof(GamePlayController).GetField("m_killCount", BindingFlags.Instance | BindingFlags.NonPublic)
+            .SetValue(game, 7);
+        game.ForceWin();
+        var record = Reference<UINewRecord>(result, "m_newRecord");
+        yield return WaitFor(() => record.gameObject.activeInHierarchy, "New Record is visible for a personal best");
+        var name = Reference<TMP_InputField>(record, "m_name");
+        Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(name.gameObject));
+        yield return Capture("new-record");
+        name.SetTextWithoutNotify(" ");
+        yield return Click(Reference<Button>(record, "m_save"));
+        Assert.That(Reference<TMP_Text>(record, "m_error").text, Is.Not.Empty);
+        name.SetTextWithoutNotify("Raven");
+        yield return Click(Reference<Button>(record, "m_save"));
+        Assert.That(record.gameObject.activeInHierarchy, Is.False);
+        Assert.That(UserProfile.Instance.GetLocalTop5(m_isolatedLevel.LevelId)[0].displayName, Is.EqualTo("Raven"));
+        Assert.That(Reference<TMP_Text>(result, "m_titleText").text, Is.EqualTo("MISSION COMPLETE"));
+        yield return Capture("win");
+        yield return Click(Reference<Button>(result, "m_nextMissionButton"));
+        yield return WaitFor(() => game.IsGamePlaying && LevelManager.Instance.CurrentLevel.LevelId == "level_02",
+            "Next Mission starts Ruined City");
+        yield return Capture("city-hud");
     }
 
     private IEnumerator Capture(string screen)
     {
+        yield return null;
+        // The Editor does not present a Game view frame to ScreenCapture in batch mode.
+        if (Application.isBatchMode)
+            yield break;
+
+        yield return WaitFor(() => !ShaderUtil.anythingCompiling, "The Game view shaders have compiled");
         yield return null;
         string path = m_captureStem + "-" + screen + ".png";
         ScreenCapture.CaptureScreenshot(path);
@@ -128,11 +201,11 @@ public sealed class WelcomeVisualTests
         TestContext.WriteLine(path);
     }
 
-    private static void Click(Component control)
+    private static IEnumerator Click(Button control)
     {
         Assert.That(control.gameObject.activeInHierarchy, Is.True, control.name);
-        if (control is Button button)
-            Assert.That(button.IsInteractable(), Is.True, control.name);
+        Assert.That(control.IsInteractable(), Is.True, control.name);
+        yield return WaitFor(() => control.targetGraphic.depth >= 0, $"{control.name} is ready for pointer input");
         Canvas.ForceUpdateCanvases();
         var rect = (RectTransform)control.transform;
         var canvas = control.GetComponentInParent<Canvas>().rootCanvas;
@@ -171,6 +244,12 @@ public sealed class WelcomeVisualTests
         m_prefs.Add(key, PlayerPrefs.HasKey(key) ? PlayerPrefs.GetInt(key) : (int?)null);
     }
 
+    private void OnGameplayLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == SceneController.GameplaySceneName)
+            ReplaceSelectedLevel(LevelManager.Instance);
+    }
+
     private void InstallIsolatedLevel()
     {
         const BindingFlags instanceFields = BindingFlags.Instance | BindingFlags.NonPublic;
@@ -185,7 +264,12 @@ public sealed class WelcomeVisualTests
         m_boardKey = "ZombieWar.Top5.v1." + levelId;
         m_hadBoard = PlayerPrefs.HasKey(m_boardKey);
         m_savedBoard = m_hadBoard ? PlayerPrefs.GetString(m_boardKey) : null;
+        ReplaceSelectedLevel(manager);
+    }
 
+    private void ReplaceSelectedLevel(LevelManager manager)
+    {
+        const BindingFlags instanceFields = BindingFlags.Instance | BindingFlags.NonPublic;
         FieldInfo levelField = typeof(LevelManager).GetField("m_levels", instanceFields);
         var levels = new List<LevelScriptableObject>((List<LevelScriptableObject>)levelField.GetValue(manager));
         levels[manager.SelectedLevelIndex] = m_isolatedLevel;
@@ -231,6 +315,10 @@ public sealed class WelcomeVisualTests
                 else
                     PlayerPrefs.DeleteKey(m_boardKey);
             }
+            if (m_hadPlayerName)
+                PlayerPrefs.SetString(m_playerNameKey, m_savedPlayerName);
+            else
+                PlayerPrefs.DeleteKey(m_playerNameKey);
             PlayerPrefs.Save();
             Time.timeScale = m_timeScale;
             Random.state = m_random;

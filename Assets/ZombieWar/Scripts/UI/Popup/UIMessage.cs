@@ -57,5 +57,6 @@ public class UIMessage : UIPopup
         m_textMiddleBtn.text = textbtn;
 
         Show();
+        UISelection.Focus(m_closeButton);
     } 
 }

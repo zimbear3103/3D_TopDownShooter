@@ -1,5 +1,6 @@
 using Christina.UI;
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,6 +17,16 @@ public class UISettingPopup : UIPopup
     [SerializeField] private Button m_rightButton;
     [SerializeField] private Button m_middleButton;
     [SerializeField] private Button m_closeButton;
+    [SerializeField] private Button m_musicAction;
+    [SerializeField] private Button m_sfxAction;
+    [SerializeField] private Button m_vibrationAction;
+    [SerializeField] private TMP_Text m_musicState;
+    [SerializeField] private TMP_Text m_sfxState;
+    [SerializeField] private TMP_Text m_vibrationState;
+    [SerializeField] private TMP_Text m_viewTitle;
+    [SerializeField] private TMP_Text m_backLabel;
+    private Selectable m_returnFocus;
+    private Action m_beforeReturnFocus;
 
     private void OnEnable()
     {
@@ -33,6 +44,9 @@ public class UISettingPopup : UIPopup
         m_leftButton.onClick.AddListener(OnLeftButtonPressed);
         m_rightButton.onClick.AddListener(OnRightButtonPressed);
         m_middleButton.onClick.AddListener(OnMiddleButtonPressed);
+        m_musicAction?.onClick.AddListener(ToggleMusic);
+        m_sfxAction?.onClick.AddListener(ToggleSfx);
+        m_vibrationAction?.onClick.AddListener(ToggleVibration);
     }
 
     private void OnDisable()
@@ -51,6 +65,9 @@ public class UISettingPopup : UIPopup
         m_leftButton.onClick.RemoveListener(OnLeftButtonPressed);
         m_rightButton.onClick.RemoveListener(OnRightButtonPressed);
         m_middleButton.onClick.RemoveListener(OnMiddleButtonPressed);
+        m_musicAction?.onClick.RemoveListener(ToggleMusic);
+        m_sfxAction?.onClick.RemoveListener(ToggleSfx);
+        m_vibrationAction?.onClick.RemoveListener(ToggleVibration);
     }
 
     override public void Show()
@@ -66,9 +83,80 @@ public class UISettingPopup : UIPopup
             OnBottomButtonGroupActive(true);
         }
 
-        m_bgmButton.SetState(UserProfile.Instance.OnMusic);
-        m_sfxButton.SetState(UserProfile.Instance.OnSFX);
-        m_vibrationButton.SetState(UserProfile.Instance.OnVibration);
+        if (m_musicAction == null)
+        {
+            m_bgmButton.SetState(UserProfile.Instance.OnMusic);
+            m_sfxButton.SetState(UserProfile.Instance.OnSFX);
+            m_vibrationButton.SetState(UserProfile.Instance.OnVibration);
+        }
+        bool playing = UIManager.Instance.GetCurrentScreen() == ScreenType.Gameplay;
+        if (playing && UIManager.Instance.GetUIScreen(ScreenType.Gameplay) is UIInGame hud)
+            hud.SetControlsAvailable(false);
+        if (m_viewTitle != null)
+            m_viewTitle.text = playing ? "PAUSED" : "SETTINGS";
+        if (m_backLabel != null)
+            m_backLabel.text = playing ? "Close" : "Back";
+        RefreshActions();
+        UISelection.Focus(playing ? m_middleButton : (m_musicAction != null ? m_musicAction : m_closeButton));
+    }
+
+    public void SetReturnFocus(Selectable target, Action beforeReturnFocus = null)
+    {
+        m_returnFocus = target;
+        m_beforeReturnFocus = beforeReturnFocus;
+    }
+
+    public override void Hide()
+    {
+        if (IsShowing && UIManager.Instance?.GetUIScreen(ScreenType.Gameplay) is UIInGame hud)
+            hud.SetControlsAvailable(true);
+        base.Hide();
+    }
+
+    private void RestoreFocus()
+    {
+        Action beforeReturnFocus = m_beforeReturnFocus;
+        m_beforeReturnFocus = null;
+        beforeReturnFocus?.Invoke();
+        UISelection.Focus(m_returnFocus);
+        m_returnFocus = null;
+    }
+
+    private void ToggleMusic()
+    {
+        if (UserProfile.Instance.OnMusic)
+            OnBGMButtonToggledOff();
+        else
+            OnBGMButtonToggledOn();
+        RefreshActions();
+    }
+
+    private void ToggleSfx()
+    {
+        if (UserProfile.Instance.OnSFX)
+            OnSFXButtonToggledOff();
+        else
+            OnSFXButtonToggledOn();
+        RefreshActions();
+    }
+
+    private void ToggleVibration()
+    {
+        if (UserProfile.Instance.OnVibration)
+            OnVibrationButtonToggledOff();
+        else
+            OnVibrationButtonToggledOn();
+        RefreshActions();
+    }
+
+    private void RefreshActions()
+    {
+        if (m_musicState != null)
+            m_musicState.text = UserProfile.Instance.OnMusic ? "ON" : "OFF";
+        if (m_sfxState != null)
+            m_sfxState.text = UserProfile.Instance.OnSFX ? "ON" : "OFF";
+        if (m_vibrationState != null)
+            m_vibrationState.text = UserProfile.Instance.OnVibration ? "ON" : "OFF";
     }
 
     private void OnBGMButtonToggledOn()
@@ -146,6 +234,7 @@ public class UISettingPopup : UIPopup
         SoundManager.Instance.OnPlaySfxAudio(ESoundId.UI_Click_Other);
         Hide();
         GamePlayController.Instance.LeaveSettingPopupStatus();        
+        RestoreFocus();
     }
 
     private void OnCloseButtonPressed()
@@ -154,6 +243,7 @@ public class UISettingPopup : UIPopup
         Hide();
         if (GamePlayController.Instance != null)
             GamePlayController.Instance.LeaveSettingPopupStatus();
+        RestoreFocus();
     }
 
     public void OnBottomButtonGroupActive(bool isActive)

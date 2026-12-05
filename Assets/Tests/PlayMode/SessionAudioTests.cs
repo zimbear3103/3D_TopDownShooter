@@ -3,6 +3,7 @@ using System.Collections;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -141,7 +142,7 @@ public sealed class SessionAudioTests : ScopeBTestFixture
     }
 
     [UnityTest]
-    public IEnumerator Settings_ToggleDuringTimeLock_AnimatesToSavedPreference()
+    public IEnumerator Settings_ToggleMusicDuringTimeLock_UpdatesDisplayAndSavedPreference()
     {
         var game = GamePlayController.Instance;
         Assert.That(game.TryStartLevel(out string error), Is.True, error);
@@ -154,18 +155,22 @@ public sealed class SessionAudioTests : ScopeBTestFixture
 
         var popup = Object.FindAnyObjectByType<UISettingPopup>();
         Assert.That(popup.IsShowing, Is.True);
-        var toggle = new SerializedObject(popup).FindProperty("m_bgmButton").objectReferenceValue as Christina.UI.ToggleSwitch;
-        Assert.That(toggle.gameObject.activeInHierarchy, Is.True);
-        bool desired = !toggle.CurrentValue;
-        toggle.OnPointerClick(null);
+        var serialized = new SerializedObject(popup);
+        var toggle = serialized.FindProperty("m_musicAction").objectReferenceValue as Button;
+        var label = serialized.FindProperty("m_musicState").objectReferenceValue as TMP_Text;
+        Assert.That(toggle, Is.Not.Null);
+        Assert.That(toggle.isActiveAndEnabled && toggle.IsInteractable(), Is.True);
+        Assert.That(label, Is.Not.Null);
+        Assert.That(label.isActiveAndEnabled, Is.True);
+        bool desired = !UserProfile.Instance.OnMusic;
+        Assert.That(label.text, Is.EqualTo(desired ? "OFF" : "ON"));
+        toggle.onClick.Invoke();
         Assert.That(UserProfile.Instance.OnMusic, Is.EqualTo(desired));
-        var slider = toggle.GetComponent<Slider>();
-        float endpoint = desired ? 1f : 0f;
-        float deadline = Time.realtimeSinceStartup + 2f;
-        while (Mathf.Abs(slider.value - endpoint) > 0.001f && Time.realtimeSinceStartup < deadline)
-            yield return null;
-        Assert.That(slider.value, Is.EqualTo(endpoint).Within(0.001f));
+        Assert.That(PlayerPrefs.GetInt(k_musicPref), Is.EqualTo(desired ? 1 : 0));
+        Assert.That(GetSource(SoundManager.Instance, "m_musicSource").mute, Is.EqualTo(!desired));
+        Assert.That(label.text, Is.EqualTo(desired ? "ON" : "OFF"));
         Assert.That(Time.timeScale, Is.Zero);
+        yield return null;
     }
 
     [UnityTest]

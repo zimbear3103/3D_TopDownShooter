@@ -5,16 +5,17 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Text.RegularExpressions;
 using NUnit.Framework;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 public class RunResultSubmissionTests : LootTestFixture
 {
+    private const string m_localNameKey = "ZombieWar.LocalPlayerName";
     private LevelManager m_levelManager;
     private List<LevelScriptableObject> m_originalLevels;
     private LevelScriptableObject m_level;
@@ -119,7 +120,7 @@ public class RunResultSubmissionTests : LootTestFixture
     }
 
     [UnityTest]
-    public IEnumerator Show_StoredLocalResults_RefreshesRowsAndEmptyStateWithoutWriting()
+    public IEnumerator OpenLeaderboard_StoredLocalResults_RefreshesRowsAndEmptyStateWithoutWriting()
     {
         InstallIsolatedLevel();
         StartRun(forceAmmoRoll: false);
@@ -130,14 +131,20 @@ public class RunResultSubmissionTests : LootTestFixture
         var popup = Object.FindAnyObjectByType<UILevelComplete>(FindObjectsInactive.Include);
         Assert.That(popup, Is.Not.Null);
         var serializedPopup = new SerializedObject(popup);
-        TMP_Text title = TextReference(serializedPopup.FindProperty("m_localTopTitleText"));
-        TMP_Text empty = TextReference(serializedPopup.FindProperty("m_localTopEmptyText"));
-        SerializedProperty rowReferences = serializedPopup.FindProperty("m_localTopRows");
-        Assert.That(rowReferences, Is.Not.Null, "The Result popup needs five fixed leaderboard row references.");
+        var leaderboard = ReadReference<UILeaderboard>(serializedPopup.FindProperty("m_leaderboard"));
+        var openLeaderboard = ReadReference<Button>(serializedPopup.FindProperty("m_leaderboardButton"));
+        var serializedBoard = new SerializedObject(leaderboard);
+        var title = ReadReference<TMP_Text>(serializedBoard.FindProperty("m_mapName"));
+        var empty = ReadReference<TMP_Text>(serializedBoard.FindProperty("m_emptyText"));
+        var today = ReadReference<Button>(serializedBoard.FindProperty("m_today"));
+        var allTime = ReadReference<Button>(serializedBoard.FindProperty("m_allTime"));
+        var back = ReadReference<Button>(serializedBoard.FindProperty("m_back"));
+        SerializedProperty rowReferences = serializedBoard.FindProperty("m_rows");
+        Assert.That(rowReferences, Is.Not.Null, "The leaderboard needs five fixed row references.");
         Assert.That(rowReferences.arraySize, Is.EqualTo(5));
-        TMP_Text[] rows = Enumerable.Range(0, 5)
-            .Select(index => TextReference(rowReferences.GetArrayElementAtIndex(index))).ToArray();
-        Assert.That(rows.Distinct().Count(), Is.EqualTo(5));
+        SerializedProperty[] rows = Enumerable.Range(0, 5)
+            .Select(index => rowReferences.GetArrayElementAtIndex(index)).ToArray();
+        Assert.That(rows.Select(row => RowText(row, "m_rank")).Distinct().Count(), Is.EqualTo(5));
 
         const int legacyBest = 93;
         PlayerPrefs.SetInt(BestKey, legacyBest);
@@ -162,46 +169,126 @@ public class RunResultSubmissionTests : LootTestFixture
 
         UIManager.Instance.ShowPopup(PopupType.LevelComplete);
         Assert.That(popup.IsShowing, Is.True);
-        Assert.That(title.isActiveAndEnabled, Is.True);
-        Assert.That(title.text, Is.EqualTo($"TOP 5 LOCAL \u2014 {m_level.LevelName}"));
-        TMP_Text score = TextReference(serializedPopup.FindProperty("m_scoreText"));
-        TMP_Text best = TextReference(serializedPopup.FindProperty("m_scoreBestText"));
+        var score = ReadReference<TMP_Text>(serializedPopup.FindProperty("m_scoreText"));
+        var best = ReadReference<TMP_Text>(serializedPopup.FindProperty("m_scoreBestText"));
         Assert.That(score.isActiveAndEnabled, Is.True);
         Assert.That(score.text, Is.EqualTo("4"));
         Assert.That(best.isActiveAndEnabled, Is.True);
         Assert.That(best.text, Is.EqualTo("BEST: 41"));
+        Assert.That(leaderboard.isActiveAndEnabled, Is.False);
+        Assert.That(openLeaderboard.isActiveAndEnabled && openLeaderboard.IsInteractable(), Is.True);
+        openLeaderboard.onClick.Invoke();
+        Assert.That(leaderboard.isActiveAndEnabled, Is.True);
+        Assert.That(title.isActiveAndEnabled, Is.True);
+        Assert.That(title.text, Is.EqualTo(m_level.LevelName));
         Assert.That(empty.isActiveAndEnabled, Is.False);
-        AssertRow(rows[0], 1, 16);
-        AssertRow(rows[1], 2, 12);
-        AssertRow(rows[2], 3, 12);
-        StringAssert.IsMatch(@"\bLOSE\b", rows[1].text.ToUpperInvariant(), "The earlier tied loss ranks first.");
-        StringAssert.IsMatch(@"\bWIN\b", rows[2].text.ToUpperInvariant());
-        AssertRow(rows[3], 4, 6);
-        AssertRow(rows[4], 5, 0);
+        AssertRow(rows[0], 1, 16, "03:00", "WIN");
+        AssertRow(rows[1], 2, 12, "00:22", "LOSS");
+        AssertRow(rows[2], 3, 12, "03:00", "WIN");
+        AssertRow(rows[3], 4, 6, "00:31", "LOSS");
+        AssertRow(rows[4], 5, 0, "00:09", "LOSS");
         yield return CaptureResultAt1080p("filled");
+        today.onClick.Invoke();
+        AssertEmptyBoard(empty, rows);
+        allTime.onClick.Invoke();
+        AssertRow(rows[0], 1, 16, "03:00", "WIN");
+        back.onClick.Invoke();
+        Assert.That(leaderboard.isActiveAndEnabled, Is.False);
+        Assert.That(popup.IsShowing, Is.True);
         Assert.That(PlayerPrefs.GetString(BoardKey), Is.EqualTo(fullBoard));
         Assert.That(PlayerPrefs.GetInt(BestKey), Is.EqualTo(legacyBest));
 
         PlayerPrefs.DeleteKey(BoardKey);
-        UIManager.Instance.ShowPopup(PopupType.LevelComplete);
+        openLeaderboard.onClick.Invoke();
         AssertEmptyBoard(empty, rows);
         Assert.That(PlayerPrefs.HasKey(BoardKey), Is.False);
         Assert.That(best.text, Is.EqualTo("BEST: 41"));
         yield return CaptureResultAt1080p("empty");
+        back.onClick.Invoke();
 
         string partialBoard = SeedBoard(new Entry { kills = 8, isWin = false, survivedSeconds = 19f, completedOrder = 1 });
-        UIManager.Instance.ShowPopup(PopupType.LevelComplete);
+        openLeaderboard.onClick.Invoke();
         Assert.That(empty.isActiveAndEnabled, Is.False);
-        AssertRow(rows[0], 1, 8);
-        Assert.That(rows.Skip(1).Any(row => row.isActiveAndEnabled), Is.False);
+        AssertRow(rows[0], 1, 8, "00:19", "LOSS");
+        Assert.That(rows.Skip(1).Any(row => RowText(row, "m_rank").isActiveAndEnabled), Is.False);
         Assert.That(PlayerPrefs.GetString(BoardKey), Is.EqualTo(partialBoard));
+        back.onClick.Invoke();
 
         const string malformed = "{invalid";
         PlayerPrefs.SetString(BoardKey, malformed);
-        UIManager.Instance.ShowPopup(PopupType.LevelComplete);
+        openLeaderboard.onClick.Invoke();
         AssertEmptyBoard(empty, rows);
         Assert.That(PlayerPrefs.GetString(BoardKey), Is.EqualTo(malformed));
         Assert.That(PlayerPrefs.GetInt(BestKey), Is.EqualTo(legacyBest));
+    }
+
+    [UnityTest]
+    public IEnumerator NewRecord_ValidatesThenNamesExistingRunInEveryPeriod()
+    {
+        InstallIsolatedLevel();
+        string oldName = PlayerPrefs.HasKey(m_localNameKey) ? PlayerPrefs.GetString(m_localNameKey) : null;
+        try
+        {
+            var game = GamePlayController.Instance;
+            var profile = UserProfile.Instance;
+            string runId = Guid.NewGuid().ToString("N");
+            Assert.That(profile.SubmitLocalRun(m_levelId, runId, 8, true, 22f), Is.True);
+            string initialBoard = PlayerPrefs.GetString(BoardKey);
+            game.SetRunResult(new GamePlayController.RunResult
+            {
+                runId = runId,
+                levelId = m_levelId,
+                songName = m_level.LevelName,
+                score = 8,
+                bestScore = 8,
+                isNewBest = true,
+                isWin = true,
+                survivedSeconds = 22f
+            });
+            UIManager.Instance.ShowPopup(PopupType.LevelComplete);
+
+            var popup = Object.FindAnyObjectByType<UILevelComplete>(FindObjectsInactive.Include);
+            var serializedPopup = new SerializedObject(popup);
+            var record = ReadReference<UINewRecord>(serializedPopup.FindProperty("m_newRecord"));
+            Assert.That(record.isActiveAndEnabled, Is.True);
+            var serializedRecord = new SerializedObject(record);
+            var name = ReadReference<TMP_InputField>(serializedRecord.FindProperty("m_name"));
+            var save = ReadReference<Button>(serializedRecord.FindProperty("m_save"));
+            var error = ReadReference<TMP_Text>(serializedRecord.FindProperty("m_error"));
+
+            name.text = " ";
+            save.onClick.Invoke();
+            Assert.That(record.isActiveAndEnabled, Is.True);
+            Assert.That(error.text, Is.Not.Empty);
+            Assert.That(PlayerPrefs.GetString(BoardKey), Is.EqualTo(initialBoard));
+
+            name.text = "  <b>Rook</b>  ";
+            save.onClick.Invoke();
+            Assert.That(record.isActiveAndEnabled, Is.False);
+            Assert.That(popup.IsShowing, Is.True);
+            Assert.That(profile.LocalPlayerName, Is.EqualTo("<b>Rook</b>"));
+            foreach (LocalLeaderboardPeriod period in Enum.GetValues(typeof(LocalLeaderboardPeriod)))
+            {
+                LocalScoreEntry entry = profile.GetLocalTop5(m_levelId, period).Single();
+                Assert.That(entry.runId, Is.EqualTo(runId), period.ToString());
+                Assert.That(entry.displayName, Is.EqualTo("<b>Rook</b>"), period.ToString());
+            }
+
+            string savedBoard = PlayerPrefs.GetString(BoardKey);
+            UIManager.Instance.ShowPopup(PopupType.LevelComplete);
+            Assert.That(record.isActiveAndEnabled, Is.False, "The same run should not prompt twice.");
+            Assert.That(PlayerPrefs.GetString(BoardKey), Is.EqualTo(savedBoard));
+        }
+        finally
+        {
+            if (oldName == null)
+                PlayerPrefs.DeleteKey(m_localNameKey);
+            else
+                PlayerPrefs.SetString(m_localNameKey, oldName);
+            PlayerPrefs.Save();
+        }
+
+        yield return null;
     }
 
     [UnityTest]
@@ -372,27 +459,36 @@ public class RunResultSubmissionTests : LootTestFixture
         return raw;
     }
 
-    private static TMP_Text TextReference(SerializedProperty property)
+    private static T ReadReference<T>(SerializedProperty property) where T : Object
     {
-        Assert.That(property, Is.Not.Null, "A Result TMP reference is missing from UILevelComplete.");
-        var text = property.objectReferenceValue as TMP_Text;
-        Assert.That(text, Is.Not.Null, $"The Result TMP reference '{property.propertyPath}' must be wired.");
-        return text;
+        Assert.That(property, Is.Not.Null, "A required UI property is missing.");
+        var value = property.objectReferenceValue as T;
+        Assert.That(value, Is.Not.Null, $"The UI reference '{property.propertyPath}' must be wired.");
+        return value;
     }
 
-    private static void AssertRow(TMP_Text row, int rank, int kills)
+    private static TMP_Text RowText(SerializedProperty row, string name)
     {
-        Assert.That(row.isActiveAndEnabled, Is.True, $"Rank {rank} must be visible.");
-        string text = Regex.Replace(row.text, "<[^>]+>", string.Empty);
-        string[] values = Regex.Matches(text, @"\d+").Cast<Match>().Select(match => match.Value).Take(2).ToArray();
-        Assert.That(values, Is.EqualTo(new[] { rank.ToString(), kills.ToString() }), row.text);
+        return ReadReference<TMP_Text>(row.FindPropertyRelative(name));
     }
 
-    private static void AssertEmptyBoard(TMP_Text empty, TMP_Text[] rows)
+    private static void AssertRow(SerializedProperty row, int rank, int kills, string time, string outcome)
+    {
+        var rankLabel = RowText(row, "m_rank");
+        Assert.That(rankLabel.isActiveAndEnabled, Is.True, $"Rank {rank} must be visible.");
+        Assert.That(rankLabel.text, Is.EqualTo(rank.ToString()));
+        Assert.That(RowText(row, "m_name").text, Is.EqualTo("Survivor"));
+        Assert.That(RowText(row, "m_kills").text, Is.EqualTo(kills.ToString()));
+        Assert.That(RowText(row, "m_time").text, Is.EqualTo(time));
+        Assert.That(RowText(row, "m_outcome").text, Is.EqualTo(outcome));
+    }
+
+    private static void AssertEmptyBoard(TMP_Text empty, SerializedProperty[] rows)
     {
         Assert.That(empty.isActiveAndEnabled, Is.True);
         Assert.That(string.IsNullOrWhiteSpace(empty.text), Is.False);
-        Assert.That(rows.Any(row => row.isActiveAndEnabled), Is.False, "No old or placeholder entries should remain visible.");
+        Assert.That(rows.Any(row => RowText(row, "m_rank").isActiveAndEnabled), Is.False,
+            "No old or placeholder entries should remain visible.");
     }
 
     private static IEnumerator CaptureResultAt1080p(string state)
@@ -405,7 +501,9 @@ public class RunResultSubmissionTests : LootTestFixture
 
         Canvas.ForceUpdateCanvases();
         yield return null;
-        string path = $".verification/scope-b/task09-result-{DateTime.UtcNow:yyyyMMddHHmmssfff}-{state}.png";
+        const string directory = ".verification/ui-ux";
+        Directory.CreateDirectory(directory);
+        string path = $"{directory}/legacy-leaderboard-{DateTime.UtcNow:yyyyMMddHHmmssfff}-{state}.png";
         ScreenCapture.CaptureScreenshot(path);
         float deadline = Time.realtimeSinceStartup + 10f;
         while ((!File.Exists(path) || new FileInfo(path).Length == 0) && Time.realtimeSinceStartup < deadline)

@@ -83,6 +83,7 @@ public class GamePlayController : Singleton<GamePlayController>
         public string runId;
         public string levelId;
         public float survivedSeconds;
+        public int waveReached;
     }
 
     public RunResult LastRunResult { get; private set; }
@@ -584,6 +585,7 @@ public class GamePlayController : Singleton<GamePlayController>
             score = m_killCount,
             bestScore = m_killCount,
             isWin = isWin,
+            waveReached = m_zombieSpawner != null ? m_zombieSpawner.CurrentWaveNumber : 0,
             survivedSeconds = Mathf.Clamp(m_runDuration - m_remainingTime, 0f, m_runDuration)
         };
 

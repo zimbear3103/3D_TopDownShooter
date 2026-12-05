@@ -7,8 +7,10 @@ using UnityEngine.SceneManagement;
 public class SceneController : PersistenceSingleton<SceneController>
 {
     public const string LoadingSceneName = "LoadScene";
+    public const string MainMenuSceneName = "MainMenu";
     public const string GameplaySceneName = "GameplayZombie";
 
+    [SerializeField] private string m_mainMenuSceneName = MainMenuSceneName;
     [SerializeField] private string m_gameplaySceneName = GameplaySceneName;
     private static SceneController m_activeController;
     private AsyncOperation m_asyncOp;
@@ -16,6 +18,8 @@ public class SceneController : PersistenceSingleton<SceneController>
     public AsyncOperation AsyncOp => m_asyncOp;
     public bool IsLoading => m_asyncOp != null;
     public bool LastLoadSucceeded { get; private set; }
+    public static bool IsMainMenuSceneActive => SceneManager.GetActiveScene().name ==
+        (m_activeController != null ? m_activeController.m_mainMenuSceneName : MainMenuSceneName);
     public static bool IsGameplaySceneActive => SceneManager.GetActiveScene().name ==
         (m_activeController != null ? m_activeController.m_gameplaySceneName : GameplaySceneName);
 
@@ -47,8 +51,7 @@ public class SceneController : PersistenceSingleton<SceneController>
 
     public IEnumerator LoadMainMenu(Action<float> updateCallback = null, Action callback = null)
     {
-        // Home is a screen inside GameplayZombie, not a separate scene.
-        return LoadScene(m_gameplaySceneName, updateCallback, callback);
+        return LoadScene(m_mainMenuSceneName, updateCallback, callback);
     }
 
     public IEnumerator LoadStartup(Action<float> updateCallback = null, Action callback = null)

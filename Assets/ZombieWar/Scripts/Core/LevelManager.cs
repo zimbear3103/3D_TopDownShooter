@@ -10,12 +10,15 @@ public class LevelManager : Singleton<LevelManager>
     [SerializeField, Min(0)] private int m_selectedLevelIndex;
     [Tooltip("Optional parent for the instantiated map. Uses this transform when empty. Keep its world scale at (1, 1, 1).")]
     [SerializeField] private Transform m_mapRoot;
+    [Tooltip("Optional scene backdrop displayed on Home. Its terrain and NavMesh are disabled during a run.")]
+    [SerializeField] private Transform m_homeBackdrop;
 
     [FormerlySerializedAs("m_player")]
     [Tooltip("Player prefab with PlayerController and PlayerStats on its root. A fresh player is created for each run.")]
     [SerializeField] private GameObject m_playerPrefab;
     private LevelScriptableObject m_currentLevel;
     private LevelMap m_currentMap;
+    private Transform m_hiddenHomeBackdrop;
     private PlayerController m_currentPlayer;
     private CameraManager m_cameraManager;
 
@@ -27,6 +30,19 @@ public class LevelManager : Singleton<LevelManager>
     public LevelScriptableObject CurrentLevel => m_currentLevel;
     public LevelMap CurrentMap => m_currentMap;
     public PlayerController CurrentPlayer => m_currentPlayer;
+
+    public LevelScriptableObject GetLevel(int index)
+    {
+        return index >= 0 && index < LevelCount ? m_levels[index] : null;
+    }
+
+    public int FindLevelIndex(string levelId)
+    {
+        if (string.IsNullOrWhiteSpace(levelId))
+            return -1;
+
+        return m_levels != null ? m_levels.FindIndex(level => level != null && level.LevelId == levelId) : -1;
+    }
 
     public bool TrySelectLevel(int index)
     {
@@ -79,16 +95,22 @@ public class LevelManager : Singleton<LevelManager>
             return false;
         }
 
+        if (m_homeBackdrop != null && m_homeBackdrop.gameObject.activeSelf)
+        {
+            m_hiddenHomeBackdrop = m_homeBackdrop;
+            m_homeBackdrop.gameObject.SetActive(false);
+        }
+
         // Final pose is supplied before OnEnable registers the map's baked NavMesh.
         LevelMap map = Instantiate(selectedLevel.MapPrefab, mapRoot.position, mapRoot.rotation, mapRoot);
+        m_currentMap = map;
         if (!map.TryValidate(out error))
         {
-            DestroyMap(map);
+            ClearLevel();
             return false;
         }
 
         m_currentLevel = selectedLevel;
-        m_currentMap = map;
         Transform spawn = map.PlayerSpawnPoint;
         GameObject playerObject = Instantiate(m_playerPrefab, spawn.position, spawn.rotation);
         m_currentPlayer = playerObject.GetComponent<PlayerController>();
@@ -124,10 +146,17 @@ public class LevelManager : Singleton<LevelManager>
             Destroy(player.gameObject);
         }
         DestroyMap(map);
+        if (m_hiddenHomeBackdrop != null && m_currentMap == null)
+        {
+            Transform backdrop = m_hiddenHomeBackdrop;
+            m_hiddenHomeBackdrop = null;
+            backdrop.gameObject.SetActive(true);
+        }
     }
 
     protected override void OnDestroy()
     {
+        m_hiddenHomeBackdrop = null;
         ClearLevel();
         base.OnDestroy();
     }
