@@ -204,6 +204,12 @@ public class PlayerController : MonoBehaviour
         return weapon != null ? weapon.ReserveAmmoRoom : 0;
     }
 
+    internal int GetMagazineCapacity(WeaponKind kind)
+    {
+        var weapon = FindOwnedWeapon(kind);
+        return weapon != null ? weapon.MagazineCapacity : 0;
+    }
+
     public int TryCollectAmmo(WeaponKind kind, int requestedRounds)
     {
         if (!CanAct) return 0;

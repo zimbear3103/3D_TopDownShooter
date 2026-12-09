@@ -59,7 +59,7 @@ public class WeaponController : MonoBehaviour
     public int MaxMagazine => m_maxMagazine;
     public int MagazineCapacity => m_magazineCapacity;
     public int AmmoInMagazine => m_ammoInMagazine;
-    public int ReserveCapacity => m_isConfigured ? (m_maxMagazine - 1) * m_magazineCapacity : 0;
+    public int ReserveCapacity => m_isConfigured ? m_maxMagazine * m_magazineCapacity - m_ammoInMagazine : 0;
     public int ReserveAmmoRoom => Mathf.Max(0, ReserveCapacity - m_reserveAmmo);
 
     public int AddReserveAmmo(int requestedRounds)
@@ -116,7 +116,7 @@ public class WeaponController : MonoBehaviour
         {
             EnsureBulletPool();
             m_ammoInMagazine = m_magazineCapacity;
-            m_reserveAmmo = (m_maxMagazine - 1) * m_magazineCapacity;
+            m_reserveAmmo = ReserveCapacity;
             m_reportedInvalidConfiguration = false;
         }
     }
@@ -267,7 +267,7 @@ public class WeaponController : MonoBehaviour
         CancelReload();
         m_nextShotTime = float.NegativeInfinity;
         m_ammoInMagazine = m_magazineCapacity;
-        m_reserveAmmo = (m_maxMagazine - 1) * m_magazineCapacity;
+        m_reserveAmmo = ReserveCapacity;
         RecycleBullets();
     }
 

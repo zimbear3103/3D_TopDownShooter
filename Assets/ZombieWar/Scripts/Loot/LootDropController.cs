@@ -121,7 +121,7 @@ public class LootDropController : MonoBehaviour
         int count = 0;
         for (WeaponKind kind = WeaponKind.Pistol; kind <= WeaponKind.Shotgun; kind++)
         {
-            if (m_player.HasWeapon(kind) && m_player.GetAmmoRoom(kind) > 0)
+            if (m_player.GetAmmoRoom(kind) > 0)
                 eligible[count++] = kind;
         }
         return count > 0 ? eligible[AmmoKindIndex(count)] : (WeaponKind?)null;
@@ -136,13 +136,14 @@ public class LootDropController : MonoBehaviour
             WeaponKind.Shotgun => m_shotgunAmmoPrefab,
             _ => null
         };
-        if (prefab == null)
+        int rounds = m_player.GetMagazineCapacity(kind);
+        if (prefab == null || rounds <= 0)
             return false;
 
         GameObject instance = m_pool.AcquireInactive(prefab.gameObject, transform);
         AmmoPickup pickup = instance.GetComponent<AmmoPickup>();
         instance.transform.SetPositionAndRotation(position, Quaternion.identity);
-        pickup.Configure(kind, kind == WeaponKind.Shotgun ? 3 : 12, runVersion,
+        pickup.Configure(kind, rounds, runVersion,
             m_releaseAmmoHandler, m_ammoCollectedHandler);
         m_activeAmmo.Add((pickup, m_elapsedSeconds + m_ammoLifetime));
         instance.SetActive(true);
