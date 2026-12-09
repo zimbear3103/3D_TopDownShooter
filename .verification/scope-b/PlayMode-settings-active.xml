@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 06:17:43Z" end-time="2026-11-17 06:17:49Z" duration="6.3287905">
+  <test-suite type="TestSuite" id="1011" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-11-17 06:17:43Z" end-time="2026-11-17 06:17:49Z" duration="6.328791" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1021" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-11-17 06:17:43Z" end-time="2026-11-17 06:17:49Z" duration="6.298399" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1015" name="BaselineCombatTests" fullname="BaselineCombatTests" classname="BaselineCombatTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-11-17 06:17:43Z" end-time="2026-11-17 06:17:49Z" duration="6.284640" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1019" name="Settings_ContinueAndRestart_ResumeGameplay" fullname="BaselineCombatTests.Settings_ContinueAndRestart_ResumeGameplay" methodname="Settings_ContinueAndRestart_ResumeGameplay" classname="BaselineCombatTests" runstate="Runnable" seed="1308565150" result="Failed" start-time="2026-11-17 06:17:43Z" end-time="2026-11-17 06:17:49Z" duration="6.240172" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  m_vibrationButton
+  Expected: True
+  But was:  False
+]]></message>
+            <stack-trace><![CDATA[at BaselineCombatTests+<Settings_ContinueAndRestart_ResumeGameplay>d__3.MoveNext () [0x003d4] in F:\3D_TopDownShooter\Assets\Tests\PlayMode\BaselineCombatTests.cs:117
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

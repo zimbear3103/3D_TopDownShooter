@@ -1,0 +1,30 @@
+Discovered tree: 125 cases
+Editor options: originalEnabled=True originalFlags=3 runEnabled=True runFlags=2
+MilitaryBaseRouteQa.Camera_ThreeAngles_CapturesSameRouteAndReadabilityMarkers Passed 
+
+MilitaryBaseRouteQa.Map_AllAuthoredSpawns_HaveSafeCompletePathsToPlayer Passed 
+
+MilitaryBaseRouteQa.Map_AllSpawnAgents_TravelToCombatArea Passed 
+
+MilitaryBaseRouteQa.Map_CombatCenter_HasBossSpaceAndTwoConnectedExits Passed 
+
+MilitaryBaseRouteQa.Map_MissingSurface_IsRejected Passed 
+
+MilitaryBaseRouteQa.Map_RefillCrates_IncludeReachableApproach Passed 
+
+MilitaryBaseRouteQa.Map_StaticGunPickups_AreInactiveForCarrierUnlocks Passed 
+
+MilitaryBaseRouteQa.PlayerInput_WestExitAndSupplyTurn_AreTraversableAtFortyDegrees Passed 
+
+MilitaryBaseRouteQa.RefillCrate_PlayerCollision_RefillsOwnedWeapon Passed 
+
+MilitaryBaseRouteQa.Spawner_NoSafePoint_RejectsSetup Passed 
+
+MilitaryBaseRouteQa Passed 
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Passed 
+
+3D_TopDownShooter Passed 
+
+Result: Passed passed: 10 failed: 0 skipped: 0
+Restored Editor options: enabled=True flags=3

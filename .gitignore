@@ -105,3 +105,23 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Local assistant configuration and working files
+/.agents/
+/.claude/
+/.codex/
+/.mcp.json
+/.superpowers/
+/.github/copilot-instructions.md
+/.vscode/mcp.json
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/docs/superpowers/
+/ProjectSettings/Packages/com.unity.ai.assistant/
+
+# Generated local QA reports and builds
+/.verification/*
+!/.verification/scope-b/
+/.verification/scope-b/*
+!/.verification/scope-b/.gitkeep

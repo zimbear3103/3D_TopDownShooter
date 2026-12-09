@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 06:01:10Z" end-time="2026-11-17 06:01:13Z" duration="3.1487437">
+  <test-suite type="TestSuite" id="1009" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-11-17 06:01:10Z" end-time="2026-11-17 06:01:13Z" duration="3.148744" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1017" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-11-17 06:01:10Z" end-time="2026-11-17 06:01:13Z" duration="3.122678" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1013" name="BaselineCombatTests" fullname="BaselineCombatTests" classname="BaselineCombatTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-11-17 06:01:10Z" end-time="2026-11-17 06:01:13Z" duration="3.107910" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1015" name="PlayerInput_KeyboardAndGamepad_InvokesMoveAndAim" fullname="BaselineCombatTests.PlayerInput_KeyboardAndGamepad_InvokesMoveAndAim" methodname="PlayerInput_KeyboardAndGamepad_InvokesMoveAndAim" classname="BaselineCombatTests" runstate="Runnable" seed="335105238" result="Failed" label="Error" start-time="2026-11-17 06:01:10Z" end-time="2026-11-17 06:01:13Z" duration="3.067681" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[TearDown : System.ArgumentNullException : Value cannot be null.
+Parameter name: value]]></message>
+            <stack-trace><![CDATA[--TearDown
+  at UnityEngine.InputSystem.InputSystem.set_settings (UnityEngine.InputSystem.InputSettings value) [0x0000c] in .\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputSystem.cs:2863 
+  at ScopeBTestFixture+<TearDown>d__6.MoveNext () [0x00085] in F:\3D_TopDownShooter\Assets\Tests\PlayMode\ScopeBTestFixture.cs:47 
+  at UnityEngine.TestTools.EnumeratorHelper+<ProgressOnEnumerator>d__5.MoveNext () [0x00029] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\EnumeratorHelper.cs:43 
+  at UnityEngine.TestTools.BeforeAfterTestCommandBase`1+<ExecuteEnumerable>d__16[T].MoveNext () [0x0057d] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Commands\BeforeAfterTestCommandBase.cs:249 ]]></stack-trace>
+          </failure>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+IMMEDIATE focus=False inputEnabled=True actionEnabled=True key=True action=(0.00, 1.00)
+PistolGun(Clone) firing at (1.00, 0.00, 0.00) with 11/12 rounds loaded and 24 rounds in reserve.
+Before PLay Sound
+Play Sound
+INPUT_DIAGNOSTIC canAct=True scheme=Keyboard paired=Keyboard:/Keyboard1,Mouse:/Mouse1 controls=Key:/Keyboard1/w,Key:/Keyboard1/s,Key:/Keyboard1/a,Key:/Keyboard1/d action=(0.00, 1.00) callback=(0.00, 1.00)
+IMMEDIATE focus=False inputEnabled=True actionEnabled=True key=True action=(1.00, 0.00)
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

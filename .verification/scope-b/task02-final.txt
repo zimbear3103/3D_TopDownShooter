@@ -1,0 +1,18 @@
+Discovered tree: 13 cases
+Editor options: originalEnabled=True originalFlags=3 runEnabled=True runFlags=2
+AmmoInventoryTests.Collect_DuringReload_PreservesShotReloadAndProjectile Passed 
+
+AmmoInventoryTests.Collect_InvalidRequestsAndCapacity_ClampsWithoutOverflow Passed 
+
+AmmoInventoryTests.DuplicateWeapon_Collect_EquipsExistingInstanceWithoutRefill Passed 
+
+AmmoInventoryTests.Inventory_OwnershipAndCapacity_UsesHolsteredWeapon Passed 
+
+AmmoInventoryTests Passed 
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Passed 
+
+3D_TopDownShooter Passed 
+
+Result: Passed passed: 4 failed: 0 skipped: 0
+Restored Editor options: enabled=True flags=3

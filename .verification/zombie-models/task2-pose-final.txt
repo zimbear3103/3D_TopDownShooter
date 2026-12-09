@@ -1,0 +1,12 @@
+Discovered tree: 112 cases
+Editor options: originalEnabled=True originalFlags=3 runEnabled=True runFlags=2
+CarrierPoseCapture.RecordRunAndMeleeAtGameplayScale Passed 
+
+CarrierPoseCapture Passed 
+
+F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Passed 
+
+3D_TopDownShooter Passed 
+
+Result: Passed passed: 1 failed: 0 skipped: 0
+Restored Editor options: enabled=True flags=3

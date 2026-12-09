@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-26 08:16:50Z" end-time="2026-11-26 08:16:51Z" duration="0.962558">
+  <test-suite type="TestSuite" id="1000" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="54" result="Failed" site="Child" start-time="2026-11-26 08:16:50Z" end-time="2026-11-26 08:16:51Z" duration="0.962558" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1078" name="ZombieWar.EditMode.Tests.dll" fullname="F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll" runstate="Runnable" testcasecount="54" result="Failed" site="Child" start-time="2026-11-26 08:16:50Z" end-time="2026-11-26 08:16:51Z" duration="0.953331" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24896" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1073" name="ZombieModelAssetTests" fullname="ZombieModelAssetTests" classname="ZombieModelAssetTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-11-26 08:16:50Z" end-time="2026-11-26 08:16:51Z" duration="0.951894" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="ParameterizedMethod" id="1077" name="Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment" fullname="ZombieModelAssetTests.Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment" classname="ZombieModelAssetTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-11-26 08:16:50Z" end-time="2026-11-26 08:16:50Z" duration="0.022989" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-case id="1075" name="Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment(&quot;RifleCarrier&quot;,&quot;RiflePack&quot;,False)" fullname="ZombieModelAssetTests.Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment(&quot;RifleCarrier&quot;,&quot;RiflePack&quot;,False)" methodname="Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment" classname="ZombieModelAssetTests" runstate="Runnable" seed="578493329" result="Failed" start-time="2026-11-26 08:16:50Z" end-time="2026-11-26 08:16:50Z" duration="0.013961" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <failure>
+              <message><![CDATA[  The baked RifleCarrier mesh is missing.
+  Expected: not null
+  But was:  null
+]]></message>
+              <stack-trace><![CDATA[at ZombieModelAssetTests.Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment (System.String carrier, System.String pack, System.Boolean hasArmor) [0x00017] in F:\3D_TopDownShooter\.zmodelqa\Assets\Tests\EditMode\ZombieModelAssetTests.cs:71
+]]></stack-trace>
+            </failure>
+          </test-case>
+          <test-case id="1076" name="Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment(&quot;ShotgunCarrier&quot;,&quot;ShotgunPack&quot;,True)" fullname="ZombieModelAssetTests.Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment(&quot;ShotgunCarrier&quot;,&quot;ShotgunPack&quot;,True)" methodname="Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment" classname="ZombieModelAssetTests" runstate="Runnable" seed="84874161" result="Failed" start-time="2026-11-26 08:16:50Z" end-time="2026-11-26 08:16:50Z" duration="0.000349" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <failure>
+              <message><![CDATA[  The baked ShotgunCarrier mesh is missing.
+  Expected: not null
+  But was:  null
+]]></message>
+              <stack-trace><![CDATA[at ZombieModelAssetTests.Carriers_BakedMesh_KeepsOriginalBodyAndBackAttachment (System.String carrier, System.String pack, System.Boolean hasArmor) [0x00017] in F:\3D_TopDownShooter\.zmodelqa\Assets\Tests\EditMode\ZombieModelAssetTests.cs:71
+]]></stack-trace>
+            </failure>
+          </test-case>
+        </test-suite>
+        <test-case id="1074" name="Tank_Rebake_PreservesAssetAndBindPose" fullname="ZombieModelAssetTests.Tank_Rebake_PreservesAssetAndBindPose" methodname="Tank_Rebake_PreservesAssetAndBindPose" classname="ZombieModelAssetTests" runstate="Runnable" seed="773201858" result="Passed" start-time="2026-11-26 08:16:50Z" end-time="2026-11-26 08:16:51Z" duration="0.919436" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

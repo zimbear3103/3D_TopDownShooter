@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa0915b57025b7b47849b0a5f60464ad, type: 3}
+  m_Name: LevelData
+  m_EditorClassIdentifier: Assembly-CSharp::LevelScriptableObject
+  m_levelId: level_01
+  m_levelName: Forest Outpost
+  m_mapPrefab: {fileID: 1596819601098508901, guid: b37cbfd6fa00c80488ceb3f264068c05, type: 3}
+  m_survivalDuration: 180
+  m_waveProgression: 1
+  m_waves:
+  - m_waveName: Wave 1
+    m_startSecond: 0
+    m_zombieGroups:
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: bd373850fe1b463fb2c0e3009d0a2afb, type: 3}
+      m_zombieName: Walker
+      m_zombieCount: 1
+    m_spawnInterval: 2.5
+  - m_waveName: Wave 2
+    m_startSecond: 15
+    m_zombieGroups:
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: bd373850fe1b463fb2c0e3009d0a2afb, type: 3}
+      m_zombieName: Walker
+      m_zombieCount: 2
+    m_spawnInterval: 2.1
+  - m_waveName: Wave 3
+    m_startSecond: 30
+    m_zombieGroups:
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: bd373850fe1b463fb2c0e3009d0a2afb, type: 3}
+      m_zombieName: Walker
+      m_zombieCount: 3
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: 6267c9f175e243a1a2d5b2aa951ad6b9, type: 3}
+      m_zombieName: Runner
+      m_zombieCount: 1
+    m_spawnInterval: 1.85
+  - m_waveName: Wave 4
+    m_startSecond: 45
+    m_zombieGroups:
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: bd373850fe1b463fb2c0e3009d0a2afb, type: 3}
+      m_zombieName: Walker
+      m_zombieCount: 2
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: 6267c9f175e243a1a2d5b2aa951ad6b9, type: 3}
+      m_zombieName: Runner
+      m_zombieCount: 1
+    m_spawnInterval: 1.65
+  - m_waveName: Wave 5
+    m_startSecond: 60
+    m_zombieGroups:
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: bd373850fe1b463fb2c0e3009d0a2afb, type: 3}
+      m_zombieName: Walker
+      m_zombieCount: 3
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: 6267c9f175e243a1a2d5b2aa951ad6b9, type: 3}
+      m_zombieName: Runner
+      m_zombieCount: 2
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: b9e33941b684461589124a8df4fb6270, type: 3}
+      m_zombieName: Tank
+      m_zombieCount: 1
+    m_spawnInterval: 1.55
+  - m_waveName: Wave 6
+    m_startSecond: 75
+    m_zombieGroups:
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: bd373850fe1b463fb2c0e3009d0a2afb, type: 3}
+      m_zombieName: Walker
+      m_zombieCount: 3
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: 6267c9f175e243a1a2d5b2aa951ad6b9, type: 3}
+      m_zombieName: Runner
+      m_zombieCount: 3
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: b9e33941b684461589124a8df4fb6270, type: 3}
+      m_zombieName: Tank
+      m_zombieCount: 1
+    m_spawnInterval: 1.45
+  - m_waveName: Wave 7
+    m_startSecond: 90
+    m_zombieGroups:
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: bd373850fe1b463fb2c0e3009d0a2afb, type: 3}
+      m_zombieName: Walker
+      m_zombieCount: 2
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: 6267c9f175e243a1a2d5b2aa951ad6b9, type: 3}
+      m_zombieName: Runner
+      m_zombieCount: 3
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: b9e33941b684461589124a8df4fb6270, type: 3}
+      m_zombieName: Tank
+      m_zombieCount: 1
+    m_spawnInterval: 1.35
+  - m_waveName: Wave 8
+    m_startSecond: 105
+    m_zombieGroups:
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: bd373850fe1b463fb2c0e3009d0a2afb, type: 3}
+      m_zombieName: Walker
+      m_zombieCount: 2
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: 6267c9f175e243a1a2d5b2aa951ad6b9, type: 3}
+      m_zombieName: Runner
+      m_zombieCount: 3
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: b9e33941b684461589124a8df4fb6270, type: 3}
+      m_zombieName: Tank
+      m_zombieCount: 2
+    m_spawnInterval: 1.25
+  - m_waveName: Wave 9
+    m_startSecond: 120
+    m_zombieGroups:
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: bd373850fe1b463fb2c0e3009d0a2afb, type: 3}
+      m_zombieName: Walker
+      m_zombieCount: 2
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: 6267c9f175e243a1a2d5b2aa951ad6b9, type: 3}
+      m_zombieName: Runner
+      m_zombieCount: 4
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: b9e33941b684461589124a8df4fb6270, type: 3}
+      m_zombieName: Tank
+      m_zombieCount: 2
+    m_spawnInterval: 1.15
+  - m_waveName: Wave 10
+    m_startSecond: 135
+    m_zombieGroups:
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: bd373850fe1b463fb2c0e3009d0a2afb, type: 3}
+      m_zombieName: Walker
+      m_zombieCount: 3
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: 6267c9f175e243a1a2d5b2aa951ad6b9, type: 3}
+      m_zombieName: Runner
+      m_zombieCount: 1
+    - m_zombiePrefab: {fileID: 8777715326002827088, guid: b9e33941b684461589124a8df4fb6270, type: 3}
+      m_zombieName: Tank
+      m_zombieCount: 1
+    m_spawnInterval: 2.8
+  m_namedEncounters:
+  - m_id: rifle_carrier
+    m_dueWaveNumber: 3
+    m_prefab: {fileID: 5857706274235446776, guid: 4850146f411446e0a274a5dc06fe3edd, type: 3}
+  - m_id: shotgun_carrier
+    m_dueWaveNumber: 6
+    m_prefab: {fileID: 5857706274235446776, guid: d6432bbeaab740bea4bd16ad770d4e84, type: 3}
+  - m_id: boss
+    m_dueWaveNumber: 10
+    m_prefab: {fileID: 5857706274235446776, guid: 02c75f35f85b499ab0566d6c804acf41, type: 3}
+  m_aliveCap: 100
+  m_playerSafetyRadius: 5

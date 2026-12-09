@@ -1,0 +1,17 @@
+Discovered tree: 5 cases
+BaselineCombatTests.Settings_ContinueAndRestart_ResumeGameplay Failed Unhandled log message: '[Error] Coroutine couldn't be started because the the game object 'Content' is inactive!'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+Christina.UI.ToggleSwitch:SetStateAndStartAnimation (bool) (at Assets/ZombieWar/Scripts/UI/Buttons/ToggleSwitch.cs:114)
+Christina.UI.ToggleSwitch:Toggle () (at Assets/ZombieWar/Scripts/UI/Buttons/ToggleSwitch.cs:89)
+Christina.UI.ToggleSwitch:OnPointerClick (UnityEngine.EventSystems.PointerEventData) (at Assets/ZombieWar/Scripts/UI/Buttons/ToggleSwitch.cs:80)
+BaselineCombatTests/<Settings_ContinueAndRestart_ResumeGameplay>d__3:MoveNext () (at Assets/Tests/PlayMode/BaselineCombatTests.cs:120)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+
+BaselineCombatTests Failed(Child) One or more child tests had errors
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Failed(Child) One or more child tests had errors
+
+3D_TopDownShooter Failed(Child) One or more child tests had errors
+
+Result: Failed(Child) passed: 0 failed: 1 skipped: 0

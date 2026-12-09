@@ -1,0 +1,14 @@
+Discovered tree: 57 cases
+MilitaryBasePolishTests.Prototype_VisualDressingPreservesMapNavigationAndCollision Failed   The editable map prototype is missing.
+  Expected: not null
+  But was:  null
+
+at MilitaryBasePolishTests.Prototype_VisualDressingPreservesMapNavigationAndCollision () [0x0000c] in F:\3D_TopDownShooter\Assets\Tests\EditMode\MilitaryBasePolishTests.cs:16
+
+MilitaryBasePolishTests Failed(Child) One or more child tests had errors
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll Failed(Child) One or more child tests had errors
+
+3D_TopDownShooter Failed(Child) One or more child tests had errors
+
+Result: Failed(Child) passed: 0 failed: 1 skipped: 0

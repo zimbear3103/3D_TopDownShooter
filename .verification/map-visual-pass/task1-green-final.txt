@@ -1,0 +1,10 @@
+Discovered tree: 57 cases
+MilitaryBasePolishTests.Prototype_VisualDressingPreservesMapNavigationAndCollision Passed 
+
+MilitaryBasePolishTests Passed 
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll Passed 
+
+3D_TopDownShooter Passed 
+
+Result: Passed passed: 1 failed: 0 skipped: 0

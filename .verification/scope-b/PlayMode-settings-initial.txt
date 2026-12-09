@@ -1,0 +1,14 @@
+Discovered tree: 5 cases
+BaselineCombatTests.Settings_ContinueAndRestart_ResumeGameplay Failed:Error System.InvalidOperationException : Setting a name on a saved scene is not allowed (the filename is used as name). Scene: 'Assets/ZombieWar/Scenes/Tests/ScopeBTest.unity'
+  at (wrapper managed-to-native) UnityEngine.SceneManagement.Scene.SetNameInternal_Injected(UnityEngine.SceneManagement.SceneHandle&,UnityEngine.Bindings.ManagedSpanWrapper&)
+  at UnityEngine.SceneManagement.Scene.SetNameInternal (UnityEngine.SceneManagement.SceneHandle sceneHandle, System.String name) [0x0002b] in <d5ea965f39d74501b56f4006ef80da34>:0 
+  at UnityEngine.SceneManagement.Scene.set_name (System.String value) [0x00006] in <d5ea965f39d74501b56f4006ef80da34>:0 
+  at BaselineCombatTests+<Settings_ContinueAndRestart_ResumeGameplay>d__3.MoveNext () [0x00060] in F:\3D_TopDownShooter\Assets\Tests\PlayMode\BaselineCombatTests.cs:86 
+  at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52 
+BaselineCombatTests Failed(Child) One or more child tests had errors
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Failed(Child) One or more child tests had errors
+
+3D_TopDownShooter Failed(Child) One or more child tests had errors
+
+Result: Failed(Child) passed: 0 failed: 1 skipped: 0

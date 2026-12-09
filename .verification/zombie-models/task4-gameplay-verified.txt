@@ -1,0 +1,14 @@
+Discovered tree: 116 cases
+Editor options: originalEnabled=True originalFlags=3 runEnabled=True runFlags=2
+ZombieModelLifecycleTests.Encounter_PrototypeLineupMovementDropsAndStomp_AppearInGameView Passed 
+
+ZombieModelLifecycleTests.Variants_DamageDeathAndPoolReuse_RestoreVisual Passed 
+
+ZombieModelLifecycleTests Passed 
+
+F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Passed 
+
+3D_TopDownShooter Passed 
+
+Result: Passed passed: 2 failed: 0 skipped: 0
+Restored Editor options: enabled=True flags=3

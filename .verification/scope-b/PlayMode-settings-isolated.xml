@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 06:16:22Z" end-time="2026-11-17 06:16:28Z" duration="6.4218012">
+  <test-suite type="TestSuite" id="1011" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-11-17 06:16:22Z" end-time="2026-11-17 06:16:28Z" duration="6.421801" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1021" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-11-17 06:16:22Z" end-time="2026-11-17 06:16:28Z" duration="6.392986" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1015" name="BaselineCombatTests" fullname="BaselineCombatTests" classname="BaselineCombatTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-11-17 06:16:22Z" end-time="2026-11-17 06:16:28Z" duration="6.378464" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1019" name="Settings_ContinueAndRestart_ResumeGameplay" fullname="BaselineCombatTests.Settings_ContinueAndRestart_ResumeGameplay" methodname="Settings_ContinueAndRestart_ResumeGameplay" classname="BaselineCombatTests" runstate="Runnable" seed="1617677902" result="Failed" start-time="2026-11-17 06:16:22Z" end-time="2026-11-17 06:16:28Z" duration="6.334796" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[Unhandled log message: '[Error] Coroutine couldn't be started because the the game object 'Content' is inactive!'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+            <stack-trace><![CDATA[UnityEngine.MonoBehaviour:StartCoroutine (System.Collections.IEnumerator)
+Christina.UI.ToggleSwitch:SetStateAndStartAnimation (bool) (at Assets/ZombieWar/Scripts/UI/Buttons/ToggleSwitch.cs:114)
+Christina.UI.ToggleSwitch:Toggle () (at Assets/ZombieWar/Scripts/UI/Buttons/ToggleSwitch.cs:89)
+Christina.UI.ToggleSwitch:OnPointerClick (UnityEngine.EventSystems.PointerEventData) (at Assets/ZombieWar/Scripts/UI/Buttons/ToggleSwitch.cs:80)
+BaselineCombatTests/<Settings_ContinueAndRestart_ResumeGameplay>d__3:MoveNext () (at Assets/Tests/PlayMode/BaselineCombatTests.cs:120)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Coroutine couldn't be started because the the game object 'Content' is inactive!
+Coroutine couldn't be started because the the game object 'Content' is inactive!
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

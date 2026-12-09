@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 03:32:30Z" end-time="2026-12-03 03:32:37Z" duration="7.0629716">
+  <test-suite type="TestSuite" id="1139" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-12-03 03:32:30Z" end-time="2026-12-03 03:32:37Z" duration="7.062972" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1138" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-12-03 03:32:30Z" end-time="2026-12-03 03:32:37Z" duration="7.034388" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5064" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1041" name="DamagePresentationTests" fullname="DamagePresentationTests" classname="DamagePresentationTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-03 03:32:30Z" end-time="2026-12-03 03:32:37Z" duration="7.023673" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1050" name="Feedback_AtFortyDegrees_CapturesLiveCombatAndAmmo" fullname="DamagePresentationTests.Feedback_AtFortyDegrees_CapturesLiveCombatAndAmmo" methodname="Feedback_AtFortyDegrees_CapturesLiveCombatAndAmmo" classname="DamagePresentationTests" runstate="Runnable" seed="1682681741" result="Passed" start-time="2026-12-03 03:32:30Z" end-time="2026-12-03 03:32:37Z" duration="6.990095" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+PistolGun(Clone) firing at (-1.00, 0.00, 0.10) with 11/12 rounds loaded and 24 rounds in reserve.
+Before PLay Sound
+Play Sound
+DAMAGE_FEEDBACK_CAPTURE .verification/scope-b/task05-view-20261203033232330-muzzle.png
+DAMAGE_FEEDBACK_CAPTURE .verification/scope-b/task05-view-20261203033232330-trail.png
+Zombie took damage: 45 from ScopeBPlayer(Clone) at (249.66, 1.30, 240.24)
+DAMAGE_FEEDBACK_CAPTURE .verification/scope-b/task05-view-20261203033232330-accepted-hit.png
+On Throw
+throw bomb
+Zombie took damage: 80 from ScopeBPlayer(Clone) at (249.45, 0.08, 240.26)
+DAMAGE_FEEDBACK_CAPTURE .verification/scope-b/task05-view-20261203033232330-explosion.png
+DAMAGE_FEEDBACK_CAPTURE .verification/scope-b/task05-view-20261203033232330-dissolve.png
+Zombie took damage: 100 from Unknown at (158.30, 0.08, 250.00)
+Zombie took damage: 100 from Unknown at (261.10, 0.08, 287.40)
+Zombie took damage: 100 from Unknown at (296.40, 0.08, 221.80)
+DAMAGE_FEEDBACK_CAPTURE .verification/scope-b/task05-view-20261203033232330-ammo-labels.png
+DAMAGE_FEEDBACK_CAPTURE .verification/scope-b/task05-view-20261203033232330-ammo-feedback.png
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

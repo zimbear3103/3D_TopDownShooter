@@ -1,0 +1,13 @@
+Run started: 4 cases
+BaselineCombatTests.WeaponPickup_OverlappingPlayer_CollectsRifle Failed Unhandled log message: '[Error] Tag: Bomb is not defined.'. Use UnityEngine.TestTools.LogAssert.Expect
+UnityEngine.Component:CompareTag (string)
+PlayerCollector:OnTriggerEnter (UnityEngine.Collider) (at Assets/ZombieWar/Scripts/Player/PlayerCollector.cs:21)
+
+
+BaselineCombatTests Failed(Child) One or more child tests had errors
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Failed(Child) One or more child tests had errors
+
+3D_TopDownShooter Failed(Child) One or more child tests had errors
+
+Result: Failed(Child) passed: 0 failed: 1 skipped: 0

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Passed" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 06:31:25Z" end-time="2026-11-17 06:31:36Z" duration="10.7568795">
+  <test-suite type="TestSuite" id="1014" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-17 06:31:25Z" end-time="2026-11-17 06:31:36Z" duration="10.756880" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1027" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-17 06:31:25Z" end-time="2026-11-17 06:31:36Z" duration="10.731004" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1018" name="BaselineCombatTests" fullname="BaselineCombatTests" classname="BaselineCombatTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-17 06:31:25Z" end-time="2026-11-17 06:31:36Z" duration="10.718986" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1023" name="BombPickup_OverlappingPlayer_IncreasesBombCount" fullname="BaselineCombatTests.BombPickup_OverlappingPlayer_IncreasesBombCount" methodname="BombPickup_OverlappingPlayer_IncreasesBombCount" classname="BaselineCombatTests" runstate="Runnable" seed="745208236" result="Passed" start-time="2026-11-17 06:31:25Z" end-time="2026-11-17 06:31:29Z" duration="3.642753" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+]]></output>
+        </test-case>
+        <test-case id="1026" name="MissingPlayerPrefab_Start_ReturnsControlledError" fullname="BaselineCombatTests.MissingPlayerPrefab_Start_ReturnsControlledError" methodname="MissingPlayerPrefab_Start_ReturnsControlledError" classname="BaselineCombatTests" runstate="Runnable" seed="353953574" result="Passed" start-time="2026-11-17 06:31:29Z" end-time="2026-11-17 06:31:29Z" duration="0.396881" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+]]></output>
+        </test-case>
+        <test-case id="1020" name="PlayerInput_KeyboardAndGamepad_InvokesMoveAndAim" fullname="BaselineCombatTests.PlayerInput_KeyboardAndGamepad_InvokesMoveAndAim" methodname="PlayerInput_KeyboardAndGamepad_InvokesMoveAndAim" classname="BaselineCombatTests" runstate="Runnable" seed="826277515" result="Passed" start-time="2026-11-17 06:31:29Z" end-time="2026-11-17 06:31:30Z" duration="0.655070" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+IMMEDIATE focus=False inputEnabled=True actionEnabled=True key=True action=(0.00, 1.00)
+PistolGun(Clone) firing at (1.00, 0.00, 0.00) with 11/12 rounds loaded and 24 rounds in reserve.
+Before PLay Sound
+Play Sound
+INPUT_DIAGNOSTIC canAct=True scheme=Keyboard paired=Keyboard:/Keyboard1,Mouse:/Mouse1 controls=Key:/Keyboard1/w,Key:/Keyboard1/s,Key:/Keyboard1/a,Key:/Keyboard1/d action=(0.00, 1.00) callback=(0.00, 1.00)
+IMMEDIATE focus=False inputEnabled=True actionEnabled=True key=True action=(1.00, 0.00)
+]]></output>
+        </test-case>
+        <test-case id="1021" name="PlayerInput_UnpairedKeyboardActivity_AutoSwitchesFromGamepad" fullname="BaselineCombatTests.PlayerInput_UnpairedKeyboardActivity_AutoSwitchesFromGamepad" methodname="PlayerInput_UnpairedKeyboardActivity_AutoSwitchesFromGamepad" classname="BaselineCombatTests" runstate="Runnable" seed="313793584" result="Passed" start-time="2026-11-17 06:31:30Z" end-time="2026-11-17 06:31:30Z" duration="0.576730" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+]]></output>
+        </test-case>
+        <test-case id="1024" name="ReloadSwapAndGrenade_ActiveRun_KeepWorking" fullname="BaselineCombatTests.ReloadSwapAndGrenade_ActiveRun_KeepWorking" methodname="ReloadSwapAndGrenade_ActiveRun_KeepWorking" classname="BaselineCombatTests" runstate="Runnable" seed="1859250682" result="Passed" start-time="2026-11-17 06:31:30Z" end-time="2026-11-17 06:31:33Z" duration="2.232028" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+PistolGun(Clone) firing at (0.00, 0.00, 1.00) with 11/12 rounds loaded and 24 rounds in reserve.
+Before PLay Sound
+Play Sound
+PistolGun(Clone) starting reload with 24 rounds in reserve.
+PistolGun(Clone) reloading to 12/12 rounds.
+On Throw
+throw bomb
+Can't call Animator.Update on inactive object
+Can't call Animator.Update on inactive object
+]]></output>
+        </test-case>
+        <test-case id="1025" name="Settings_ContinueAndRestart_ResumeGameplay" fullname="BaselineCombatTests.Settings_ContinueAndRestart_ResumeGameplay" methodname="Settings_ContinueAndRestart_ResumeGameplay" classname="BaselineCombatTests" runstate="Runnable" seed="1001245406" result="Passed" start-time="2026-11-17 06:31:33Z" end-time="2026-11-17 06:31:35Z" duration="2.225699" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+]]></output>
+        </test-case>
+        <test-case id="1019" name="Start_ValidTestScene_CreatesPlayerAndWeapon" fullname="BaselineCombatTests.Start_ValidTestScene_CreatesPlayerAndWeapon" methodname="Start_ValidTestScene_CreatesPlayerAndWeapon" classname="BaselineCombatTests" runstate="Runnable" seed="1940224273" result="Passed" start-time="2026-11-17 06:31:35Z" end-time="2026-11-17 06:31:35Z" duration="0.510382" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+]]></output>
+        </test-case>
+        <test-case id="1022" name="WeaponPickup_OverlappingPlayer_CollectsRifle" fullname="BaselineCombatTests.WeaponPickup_OverlappingPlayer_CollectsRifle" methodname="WeaponPickup_OverlappingPlayer_CollectsRifle" classname="BaselineCombatTests" runstate="Runnable" seed="324755889" result="Passed" start-time="2026-11-17 06:31:35Z" end-time="2026-11-17 06:31:36Z" duration="0.436128" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,39 @@
+﻿========== OUTPUTTING STACK TRACE ==================
+
+0x00007FFA478B6E9D (Unity) ``anonymous namespace'::ParallelFilterChangedInstancesAndCreateScriptingArray'::`2'::FilterInstancesAndCollectScriptingObjectsJobData::ExecuteJob_NoScriptingArray
+0x00007FFA47D0517A (Unity) ujob_execute_job
+0x00007FFA47D0790E (Unity) ujob_wait_for
+0x00007FFA47D0B5A7 (Unity) CompleteFenceInternal
+0x00007FFA478BBB62 (Unity) `anonymous namespace'::ParallelFilterChangedInstancesAndCreateScriptingArray
+0x00007FFA478B5D0C (Unity) ObjectDispatcher::DispatchTypeChangesAndClear
+0x00007FFA47112B8A (Unity) ObjectDispatcher_CUSTOM_DispatchTypeChangesAndClear
+0x0000021C54445104 (UnityEngine.CoreModule) (wrapper managed-to-native) UnityEngine.ObjectDispatcher:DispatchTypeChangesAndClear (intptr,System.Type,System.Action`6<UnityEngine.Object[], intptr, intptr, int, int, System.Action`1<UnityEngine.TypeDispatchData>>,bool,bool,System.Action`1<UnityEngine.TypeDispatchData>)
+0x0000021C54444F8B (UnityEngine.CoreModule) UnityEngine.ObjectDispatcher:DispatchTypeChangesAndClear (System.Type,System.Action`1<UnityEngine.TypeDispatchData>,bool,bool)
+0x0000021C54444D33 (UnityEngine.CoreModule) UnityEngine.ObjectDispatcher:GetTypeChangesAndClear (System.Type,Unity.Collections.Allocator,bool,bool)
+0x0000021C54444BA3 (UnityEngine.CoreModule) UnityEngine.ObjectDispatcher:GetTypeChangesAndClear<T_REF> (Unity.Collections.Allocator,bool,bool)
+0x0000021C54440B93 (Unity.RenderPipelines.GPUDriven.Runtime) [.\Library\PackageCache\com.unity.render-pipelines.core@2d66c71e606e\Runtime\GPUDriven\SceneProcessors\WorldProcessor.cs:176] UnityEngine.Rendering.WorldProcessor:Update () 
+0x0000021C5443AEDB (Unity.RenderPipelines.GPUDriven.Runtime) [.\Library\PackageCache\com.unity.render-pipelines.core@2d66c71e606e\Runtime\GPUDriven\GPUResidentDrawer.cs:747] UnityEngine.Rendering.GPUResidentDrawer:PostPostLateUpdate () 
+0x0000021C5443AD2B (Unity.RenderPipelines.GPUDriven.Runtime) [.\Library\PackageCache\com.unity.render-pipelines.core@2d66c71e606e\Runtime\GPUDriven\GPUResidentDrawer.cs:605] UnityEngine.Rendering.GPUResidentDrawer:PostPostLateUpdateStatic () 
+0x00000211AFF43E98 (mscorlib) (wrapper runtime-invoke) object:runtime_invoke_void__this__ (object,intptr,intptr,intptr)
+0x00007FFA421478AE (mono-2.0-bdwgc) [C:\build\output\Unity-Technologies\mono\mono\mini\mini-runtime.c:3445] mono_jit_runtime_invoke 
+0x00007FFA42089104 (mono-2.0-bdwgc) [C:\build\output\Unity-Technologies\mono\mono\metadata\object.c:3068] do_runtime_invoke 
+0x00007FFA420891F0 (mono-2.0-bdwgc) [C:\build\output\Unity-Technologies\mono\mono\metadata\object.c:3115] mono_runtime_invoke 
+0x00007FFA47D1DD1A (Unity) scripting_method_invoke
+0x00007FFA47D21A1E (Unity) ScriptingInvocation::Invoke
+0x00007FFA478B708C (Unity) ExecutePlayerLoop
+0x00007FFA478B70FA (Unity) ExecutePlayerLoop
+0x00007FFA478BC208 (Unity) PlayerLoop
+0x00007FFA45CCBF7A (Unity) EditorPlayerLoop::Execute
+0x00007FFA45CC4FFC (Unity) PlayerLoopController::InternalUpdateScene
+0x00007FFA45CC730A (Unity) PlayerLoopController::UpdateSceneIfNeededFromMainLoop
+0x00007FFA45CDF2DF (Unity) Application::TickTimer
+0x00007FFA455ABE5C (Unity) MainMessageLoop
+0x00007FFA455B4A01 (Unity) UnityMain
+0x00007FF64858260A (Unity) __scrt_common_main_seh
+0x00007FFB3591DDA7 (KERNEL32) BaseThreadInitThunk
+0x00007FFB36D3EE4C (ntdll) RtlUserThreadStart
+
+========== END OF STACKTRACE ===========
+
+A crash has been intercepted by the crash handler. For call stack and other details, see the latest crash report generated in:
+ * C:/Users/kiend/AppData/Local/Temp/Unity/Editor/Crashes

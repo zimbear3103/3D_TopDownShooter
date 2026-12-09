@@ -1,0 +1,15 @@
+Run started: 3 cases
+BaselineCombatTests.PlayerInput_KeyboardAndGamepad_InvokesMoveAndAim Failed:Error TearDown : System.ArgumentNullException : Value cannot be null.
+Parameter name: value
+--TearDown
+  at UnityEngine.InputSystem.InputSystem.set_settings (UnityEngine.InputSystem.InputSettings value) [0x0000c] in .\Library\PackageCache\com.unity.inputsystem@7a4e1a2a8194\InputSystem\Runtime\InputSystem.cs:2863 
+  at ScopeBTestFixture+<TearDown>d__6.MoveNext () [0x00085] in F:\3D_TopDownShooter\Assets\Tests\PlayMode\ScopeBTestFixture.cs:47 
+  at UnityEngine.TestTools.EnumeratorHelper+<ProgressOnEnumerator>d__5.MoveNext () [0x00029] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\EnumeratorHelper.cs:43 
+  at UnityEngine.TestTools.BeforeAfterTestCommandBase`1+<ExecuteEnumerable>d__16[T].MoveNext () [0x0057d] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Commands\BeforeAfterTestCommandBase.cs:249 
+BaselineCombatTests Failed(Child) One or more child tests had errors
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Failed(Child) One or more child tests had errors
+
+3D_TopDownShooter Failed(Child) One or more child tests had errors
+
+Result: Failed(Child) passed: 0 failed: 1 skipped: 0

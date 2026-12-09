@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 03:24:56Z" end-time="2026-12-03 03:25:05Z" duration="9.5038927">
+  <test-suite type="TestSuite" id="1139" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="114" result="Failed" site="Child" start-time="2026-12-03 03:24:56Z" end-time="2026-12-03 03:25:05Z" duration="9.503893" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1138" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="114" result="Failed" site="Child" start-time="2026-12-03 03:24:56Z" end-time="2026-12-03 03:25:05Z" duration="9.472554" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24128" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1136" name="ZombieModelProductionTests" fullname="ZombieModelProductionTests" classname="ZombieModelProductionTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-03 03:24:56Z" end-time="2026-12-03 03:25:05Z" duration="9.468486" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1137" name="HomeStart_ProductionSpawnerUsesApprovedVisuals" fullname="ZombieModelProductionTests.HomeStart_ProductionSpawnerUsesApprovedVisuals" methodname="HomeStart_ProductionSpawnerUsesApprovedVisuals" classname="ZombieModelProductionTests" runstate="Runnable" seed="1256604089" result="Failed" start-time="2026-12-03 03:24:56Z" end-time="2026-12-03 03:25:05Z" duration="9.440181" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Runner
+  String lengths are both 32. Strings differ at index 0.
+  Expected: "f3124c7451afeb444b06f6723a6f7be3"
+  But was:  "52c2e284f2a14994a9edb70ff0fbef39"
+  -----------^
+]]></message>
+            <stack-trace><![CDATA[at ZombieModelProductionTests.AssertApprovedVisual (System.String name, ZombieController zombie) [0x00208] in F:\3D_TopDownShooter\.zmodelqa\Assets\Tests\PlayMode\ZombieModelProductionTests.cs:131
+at ZombieModelProductionTests+<HomeStart_ProductionSpawnerUsesApprovedVisuals>d__6.MoveNext () [0x00459] in F:\3D_TopDownShooter\.zmodelqa\Assets\Tests\PlayMode\ZombieModelProductionTests.cs:71
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.333333  width = 640  height = 480  MatchWidthOrHeight = 1
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.333333  width = 640  height = 480  MatchWidthOrHeight = 1
+Walker prefab=bd373850fe1b463fb2c0e3009d0a2afb mesh=Assets/ZombieWar/Model/Zombie/Zombie.fbx bones=62 materialSlots=1
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

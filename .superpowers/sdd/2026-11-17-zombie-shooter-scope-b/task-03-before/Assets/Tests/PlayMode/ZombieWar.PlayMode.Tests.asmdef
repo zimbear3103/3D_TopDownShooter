@@ -1,0 +1,13 @@
+{
+  "name": "ZombieWar.PlayMode.Tests",
+  "references": [
+    "ZombieWar.PlayerCore",
+    "Unity.InputSystem",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

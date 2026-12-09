@@ -1,0 +1,17 @@
+InputSchemeTests.KeyboardBindings_HaveKeyboardGroup Failed   <Keyboard>/w
+  Expected string length 8 but was 0. Strings differ at index 0.
+  Expected: "Keyboard"
+  But was:  <string.Empty>
+  -----------^
+
+InputSchemeTests Failed(Child) One or more child tests had errors
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll Failed(Child) One or more child tests had errors
+3D_TopDownShooter Failed(Child) One or more child tests had errors
+InputSchemeTests.KeyboardBindings_HaveKeyboardGroup Passed 
+InputSchemeTests.KeyboardBindings_HaveKeyboardGroup Passed 
+InputSchemeTests Passed 
+InputSchemeTests Passed 
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll Passed 
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll Passed 
+3D_TopDownShooter Passed 
+3D_TopDownShooter Passed 

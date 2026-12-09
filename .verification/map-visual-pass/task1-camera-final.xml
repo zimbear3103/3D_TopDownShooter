@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 09:41:23Z" end-time="2026-12-03 09:41:31Z" duration="7.6810384">
+  <test-suite type="TestSuite" id="1151" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-12-03 09:41:23Z" end-time="2026-12-03 09:41:31Z" duration="7.681038" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1150" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-12-03 09:41:23Z" end-time="2026-12-03 09:41:31Z" duration="7.657851" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21932" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1065" name="MilitaryBaseCameraQa" fullname="MilitaryBaseCameraQa" classname="MilitaryBaseCameraQa" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 09:41:23Z" end-time="2026-12-03 09:41:31Z" duration="7.646153" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1067" name="GameplayCamera_PrototypeMap_CapturesMatchedRoutePoses" fullname="MilitaryBaseCameraQa.GameplayCamera_PrototypeMap_CapturesMatchedRoutePoses" methodname="GameplayCamera_PrototypeMap_CapturesMatchedRoutePoses" classname="MilitaryBaseCameraQa" runstate="Runnable" seed="1488464560" result="Passed" start-time="2026-12-03 09:41:23Z" end-time="2026-12-03 09:41:30Z" duration="6.715652" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+MILITARY_MAP_CAPTURE after center F:\3D_TopDownShooter\.verification\map-visual-pass\task1-after-center.png player=(254.9800, 0.1807, 239.5700) camera=(253.3544, 66.9651, 158.5411) angle=(40.0000, 0.0000, 0.2700) fov=5.00
+MILITARY_MAP_CAPTURE after west-exit F:\3D_TopDownShooter\.verification\map-visual-pass\task1-after-west-exit.png player=(242.0000, 0.1807, 239.5700) camera=(240.3743, 66.9651, 158.5411) angle=(40.0000, 0.0000, 0.2700) fov=5.00
+MILITARY_MAP_CAPTURE after supply-turn F:\3D_TopDownShooter\.verification\map-visual-pass\task1-after-supply-turn.png player=(242.0000, 0.1807, 246.5000) camera=(240.3743, 66.9651, 165.4711) angle=(40.0000, 0.0000, 0.2700) fov=5.00
+]]></output>
+        </test-case>
+        <test-case id="1066" name="GameplayCamera_StockMap_CapturesMatchedRoutePoses" fullname="MilitaryBaseCameraQa.GameplayCamera_StockMap_CapturesMatchedRoutePoses" methodname="GameplayCamera_StockMap_CapturesMatchedRoutePoses" classname="MilitaryBaseCameraQa" runstate="Runnable" seed="1474866440" result="Passed" start-time="2026-12-03 09:41:30Z" end-time="2026-12-03 09:41:31Z" duration="0.895117" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+MILITARY_MAP_CAPTURE before center F:\3D_TopDownShooter\.verification\map-visual-pass\task1-before-center.png player=(254.9800, 0.1807, 239.5700) camera=(253.3544, 66.9651, 158.5411) angle=(40.0000, 0.0000, 0.2700) fov=5.00
+MILITARY_MAP_CAPTURE before west-exit F:\3D_TopDownShooter\.verification\map-visual-pass\task1-before-west-exit.png player=(242.0000, 0.1807, 239.5700) camera=(240.3743, 66.9651, 158.5411) angle=(40.0000, 0.0000, 0.2700) fov=5.00
+MILITARY_MAP_CAPTURE before supply-turn F:\3D_TopDownShooter\.verification\map-visual-pass\task1-before-supply-turn.png player=(242.0000, 0.1807, 246.5000) camera=(240.3743, 66.9651, 165.4711) angle=(40.0000, 0.0000, 0.2700) fov=5.00
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

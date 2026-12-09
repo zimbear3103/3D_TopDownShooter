@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="10" result="Passed" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 09:42:01Z" end-time="2026-12-03 09:42:34Z" duration="32.6962113">
+  <test-suite type="TestSuite" id="1151" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-12-03 09:42:01Z" end-time="2026-12-03 09:42:34Z" duration="32.696211" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1150" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-12-03 09:42:01Z" end-time="2026-12-03 09:42:34Z" duration="32.669377" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21932" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1068" name="MilitaryBaseRouteQa" fullname="MilitaryBaseRouteQa" classname="MilitaryBaseRouteQa" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-03 09:42:01Z" end-time="2026-12-03 09:42:34Z" duration="32.653852" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1078" name="Camera_ThreeAngles_CapturesSameRouteAndReadabilityMarkers" fullname="MilitaryBaseRouteQa.Camera_ThreeAngles_CapturesSameRouteAndReadabilityMarkers" methodname="Camera_ThreeAngles_CapturesSameRouteAndReadabilityMarkers" classname="ScopeBMapTests" runstate="Runnable" seed="345764238" result="Passed" start-time="2026-12-03 09:42:01Z" end-time="2026-12-03 09:42:20Z" duration="19.098473" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+MILITARY_MAP_ROUTE_VARIANT Assets/ZombieWar/Prefabs/Tests/Maps/MilitaryBasePolish.prefab fe0ba3127f7421a4b8eee128105de307
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+CAMERA_CAPTURE .verification/scope-b/task04-view-20261203094202271-30-0.png
+CAMERA_CAPTURE .verification/scope-b/task04-view-20261203094202271-30-1.png
+CAMERA_CAPTURE .verification/scope-b/task04-view-20261203094202271-30-2.png
+CAMERA_CAPTURE .verification/scope-b/task04-view-20261203094202271-40-0.png
+CAMERA_CAPTURE .verification/scope-b/task04-view-20261203094202271-40-1.png
+CAMERA_CAPTURE .verification/scope-b/task04-view-20261203094202271-40-2.png
+CAMERA_CAPTURE .verification/scope-b/task04-view-20261203094202271-50-0.png
+CAMERA_CAPTURE .verification/scope-b/task04-view-20261203094202271-50-1.png
+CAMERA_CAPTURE .verification/scope-b/task04-view-20261203094202271-50-2.png
+]]></output>
+        </test-case>
+        <test-case id="1070" name="Map_AllAuthoredSpawns_HaveSafeCompletePathsToPlayer" fullname="MilitaryBaseRouteQa.Map_AllAuthoredSpawns_HaveSafeCompletePathsToPlayer" methodname="Map_AllAuthoredSpawns_HaveSafeCompletePathsToPlayer" classname="ScopeBMapTests" runstate="Runnable" seed="1637203744" result="Passed" start-time="2026-12-03 09:42:20Z" end-time="2026-12-03 09:42:20Z" duration="0.369419" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+MILITARY_MAP_ROUTE_VARIANT Assets/ZombieWar/Prefabs/Tests/Maps/MilitaryBasePolish.prefab fe0ba3127f7421a4b8eee128105de307
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+]]></output>
+        </test-case>
+        <test-case id="1076" name="Map_AllSpawnAgents_TravelToCombatArea" fullname="MilitaryBaseRouteQa.Map_AllSpawnAgents_TravelToCombatArea" methodname="Map_AllSpawnAgents_TravelToCombatArea" classname="ScopeBMapTests" runstate="Runnable" seed="1769450061" result="Passed" start-time="2026-12-03 09:42:20Z" end-time="2026-12-03 09:42:25Z" duration="4.266313" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+MILITARY_MAP_ROUTE_VARIANT Assets/ZombieWar/Prefabs/Tests/Maps/MilitaryBasePolish.prefab fe0ba3127f7421a4b8eee128105de307
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+ROUTE_ARRIVED RouteProbe Spawn1
+ROUTE_ARRIVED RouteProbe Spawn1 (1)
+ROUTE_ARRIVED RouteProbe Spawn1 (2)
+ROUTE_ARRIVED RouteProbe Spawn1 (3)
+ROUTE_ARRIVED RouteProbe Spawn1 (4)
+ROUTE_ARRIVED RouteProbe Spawn1 (5)
+ROUTE_ARRIVED RouteProbe Spawn1 (6)
+ROUTE_ARRIVED RouteProbe Spawn1 (7)
+ROUTE_ARRIVED RouteProbe Spawn1 (8)
+ROUTE_ARRIVED RouteProbe Spawn1 (9)
+ROUTE_ARRIVED RouteProbe Spawn1 (10)
+ROUTE_ARRIVED RouteProbe Spawn1 (11)
+ROUTE_ARRIVED RouteProbe Spawn1 (12)
+ROUTE_ARRIVED RouteProbe Spawn1 (13)
+]]></output>
+        </test-case>
+        <test-case id="1072" name="Map_CombatCenter_HasBossSpaceAndTwoConnectedExits" fullname="MilitaryBaseRouteQa.Map_CombatCenter_HasBossSpaceAndTwoConnectedExits" methodname="Map_CombatCenter_HasBossSpaceAndTwoConnectedExits" classname="ScopeBMapTests" runstate="Runnable" seed="1582392187" result="Passed" start-time="2026-12-03 09:42:25Z" end-time="2026-12-03 09:42:25Z" duration="0.423099" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+MILITARY_MAP_ROUTE_VARIANT Assets/ZombieWar/Prefabs/Tests/Maps/MilitaryBasePolish.prefab fe0ba3127f7421a4b8eee128105de307
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+CONNECTED_EXIT (242.00, 0.08, 240.00) corners=2
+CONNECTED_EXIT (267.00, 0.08, 240.00) corners=2
+]]></output>
+        </test-case>
+        <test-case id="1074" name="Map_MissingSurface_IsRejected" fullname="MilitaryBaseRouteQa.Map_MissingSurface_IsRejected" methodname="Map_MissingSurface_IsRejected" classname="ScopeBMapTests" runstate="Runnable" seed="1818299473" result="Passed" start-time="2026-12-03 09:42:25Z" end-time="2026-12-03 09:42:25Z" duration="0.362865" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+MILITARY_MAP_ROUTE_VARIANT Assets/ZombieWar/Prefabs/Tests/Maps/MilitaryBasePolish.prefab fe0ba3127f7421a4b8eee128105de307
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+]]></output>
+        </test-case>
+        <test-case id="1071" name="Map_RefillCrates_IncludeReachableApproach" fullname="MilitaryBaseRouteQa.Map_RefillCrates_IncludeReachableApproach" methodname="Map_RefillCrates_IncludeReachableApproach" classname="ScopeBMapTests" runstate="Runnable" seed="1001228553" result="Passed" start-time="2026-12-03 09:42:25Z" end-time="2026-12-03 09:42:26Z" duration="0.403559" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+MILITARY_MAP_ROUTE_VARIANT Assets/ZombieWar/Prefabs/Tests/Maps/MilitaryBasePolish.prefab fe0ba3127f7421a4b8eee128105de307
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+REACHABLE_CRATE Box_003 at (245.48, 0.00, 250.45)
+]]></output>
+        </test-case>
+        <test-case id="1069" name="Map_StaticGunPickups_AreInactiveForCarrierUnlocks" fullname="MilitaryBaseRouteQa.Map_StaticGunPickups_AreInactiveForCarrierUnlocks" methodname="Map_StaticGunPickups_AreInactiveForCarrierUnlocks" classname="ScopeBMapTests" runstate="Runnable" seed="1843744609" result="Passed" start-time="2026-12-03 09:42:26Z" end-time="2026-12-03 09:42:26Z" duration="0.375340" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+MILITARY_MAP_ROUTE_VARIANT Assets/ZombieWar/Prefabs/Tests/Maps/MilitaryBasePolish.prefab fe0ba3127f7421a4b8eee128105de307
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+]]></output>
+        </test-case>
+        <test-case id="1077" name="PlayerInput_WestExitAndSupplyTurn_AreTraversableAtFortyDegrees" fullname="MilitaryBaseRouteQa.PlayerInput_WestExitAndSupplyTurn_AreTraversableAtFortyDegrees" methodname="PlayerInput_WestExitAndSupplyTurn_AreTraversableAtFortyDegrees" classname="ScopeBMapTests" runstate="Runnable" seed="715419443" result="Passed" start-time="2026-12-03 09:42:26Z" end-time="2026-12-03 09:42:33Z" duration="6.382405" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+MILITARY_MAP_ROUTE_VARIANT Assets/ZombieWar/Prefabs/Tests/Maps/MilitaryBasePolish.prefab fe0ba3127f7421a4b8eee128105de307
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+WALK_CAPTURE A (254.98, 0.18, 239.57) -> (242.67, 0.01, 239.57) .verification/scope-b/task04-live-route-20261203094226998-west-hedgehogs.png
+WALK_CAPTURE W (242.67, 0.01, 239.57) -> (242.67, 0.01, 246.18) .verification/scope-b/task04-live-route-20261203094226998-supply-tent.png
+]]></output>
+        </test-case>
+        <test-case id="1073" name="RefillCrate_PlayerCollision_RefillsOwnedWeapon" fullname="MilitaryBaseRouteQa.RefillCrate_PlayerCollision_RefillsOwnedWeapon" methodname="RefillCrate_PlayerCollision_RefillsOwnedWeapon" classname="ScopeBMapTests" runstate="Runnable" seed="322273253" result="Passed" start-time="2026-12-03 09:42:33Z" end-time="2026-12-03 09:42:33Z" duration="0.500991" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+MILITARY_MAP_ROUTE_VARIANT Assets/ZombieWar/Prefabs/Tests/Maps/MilitaryBasePolish.prefab fe0ba3127f7421a4b8eee128105de307
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Refill Ammo
+]]></output>
+        </test-case>
+        <test-case id="1075" name="Spawner_NoSafePoint_RejectsSetup" fullname="MilitaryBaseRouteQa.Spawner_NoSafePoint_RejectsSetup" methodname="Spawner_NoSafePoint_RejectsSetup" classname="ScopeBMapTests" runstate="Runnable" seed="1064159686" result="Passed" start-time="2026-12-03 09:42:33Z" end-time="2026-12-03 09:42:34Z" duration="0.429698" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+MILITARY_MAP_ROUTE_VARIANT Assets/ZombieWar/Prefabs/Tests/Maps/MilitaryBasePolish.prefab fe0ba3127f7421a4b8eee128105de307
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+ZombieSpawner cannot begin: player and zombie spawns must share a connected NavMesh, with at least one zombie spawn outside the safety radius.
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

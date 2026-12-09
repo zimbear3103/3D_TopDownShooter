@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-26 08:23:30Z" end-time="2026-11-26 08:23:30Z" duration="0.1418443">
+  <test-suite type="TestSuite" id="1000" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="55" result="Failed" site="Child" start-time="2026-11-26 08:23:30Z" end-time="2026-11-26 08:23:30Z" duration="0.141844" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1079" name="ZombieWar.EditMode.Tests.dll" fullname="F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll" runstate="Runnable" testcasecount="55" result="Failed" site="Child" start-time="2026-11-26 08:23:30Z" end-time="2026-11-26 08:23:30Z" duration="0.133055" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24896" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1073" name="ZombieModelAssetTests" fullname="ZombieModelAssetTests" classname="ZombieModelAssetTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-11-26 08:23:30Z" end-time="2026-11-26 08:23:30Z" duration="0.131219" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1075" name="RunnerAndRifleCarrier_RunOverride_PreservesOtherClips" fullname="ZombieModelAssetTests.RunnerAndRifleCarrier_RunOverride_PreservesOtherClips" methodname="RunnerAndRifleCarrier_RunOverride_PreservesOtherClips" classname="ZombieModelAssetTests" runstate="Runnable" seed="1794985681" result="Failed" start-time="2026-11-26 08:23:30Z" end-time="2026-11-26 08:23:30Z" duration="0.113678" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Runner is missing its dedicated run pose.
+  Expected: not null
+  But was:  null
+]]></message>
+            <stack-trace><![CDATA[at ZombieModelAssetTests.RunnerAndRifleCarrier_RunOverride_PreservesOtherClips () [0x0003f] in F:\3D_TopDownShooter\.zmodelqa\Assets\Tests\EditMode\ZombieModelAssetTests.cs:75
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

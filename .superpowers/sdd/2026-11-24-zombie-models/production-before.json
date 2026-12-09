@@ -1,0 +1,26 @@
+{
+  "Assets/ZombieWar/Prefabs/Ingame/Enemies/Walker.prefab": {
+    "sha256": "6784902c43505da944b62700fdcfb086d4381944d64aa807733e0f7486904ff8",
+    "guid": "bd373850fe1b463fb2c0e3009d0a2afb"
+  },
+  "Assets/ZombieWar/Prefabs/Ingame/Enemies/Runner.prefab": {
+    "sha256": "dec3f84ddf8bc83fd567849ac859dbc8330c7985330f5f5efb9f3fb7e9f68b06",
+    "guid": "6267c9f175e243a1a2d5b2aa951ad6b9"
+  },
+  "Assets/ZombieWar/Prefabs/Ingame/Enemies/Tank.prefab": {
+    "sha256": "a9b90bf94264122a0f1f50fe134e47e35f050cd49c35527ef32c0661bd5b98db",
+    "guid": "b9e33941b684461589124a8df4fb6270"
+  },
+  "Assets/ZombieWar/Prefabs/Ingame/Enemies/RifleCarrier.prefab": {
+    "sha256": "98cb372de75c9f46b672fb3c505b95b2abaf5b196fc119c1ced12f490bc4480e",
+    "guid": "4850146f411446e0a274a5dc06fe3edd"
+  },
+  "Assets/ZombieWar/Prefabs/Ingame/Enemies/ShotgunCarrier.prefab": {
+    "sha256": "dadc6a267e2e88e9775e1ddcda3e8fd8eeaf0b4fe7d1dc007f864bdaf66e18b4",
+    "guid": "d6432bbeaab740bea4bd16ad770d4e84"
+  },
+  "Assets/ZombieWar/Prefabs/Ingame/Enemies/BossBrute.prefab": {
+    "sha256": "a03a91ff6394a9c2d17a33a8eddb73f00b2e2a5e52892e9c52b243a9c57c4d91",
+    "guid": "02c75f35f85b499ab0566d6c804acf41"
+  }
+}

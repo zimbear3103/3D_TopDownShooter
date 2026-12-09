@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 03:33:11Z" end-time="2026-12-03 03:33:20Z" duration="9.8496961">
+  <test-suite type="TestSuite" id="1139" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-12-03 03:33:11Z" end-time="2026-12-03 03:33:20Z" duration="9.849696" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1138" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-12-03 03:33:11Z" end-time="2026-12-03 03:33:20Z" duration="9.823618" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5064" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1133" name="ZombieModelLifecycleTests" fullname="ZombieModelLifecycleTests" classname="ZombieModelLifecycleTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 03:33:11Z" end-time="2026-12-03 03:33:20Z" duration="9.809987" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1134" name="Variants_DamageDeathAndPoolReuse_RestoreVisual" fullname="ZombieModelLifecycleTests.Variants_DamageDeathAndPoolReuse_RestoreVisual" methodname="Variants_DamageDeathAndPoolReuse_RestoreVisual" classname="ZombieModelLifecycleTests" runstate="Runnable" seed="564880327" result="Passed" start-time="2026-12-03 03:33:11Z" end-time="2026-12-03 03:33:20Z" duration="9.779707" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+Error reason is 'NoSubscription' and no additional error information was provided (https://generators.ai.unity.com).
+[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.777778  width = 1920  height = 1080  MatchWidthOrHeight = 1
+Zombie took damage: 1 from ScopeBPlayer(Clone) at (296.04, 0.08, 221.96)
+Zombie took damage: 99 from ScopeBPlayer(Clone) at (296.04, 0.08, 221.96)
+Zombie took damage: 1 from ScopeBPlayer(Clone) at (214.73, 0.08, 272.99)
+Zombie took damage: 59 from ScopeBPlayer(Clone) at (214.73, 0.08, 272.99)
+Zombie took damage: 1 from ScopeBPlayer(Clone) at (238.00, 0.08, 181.70)
+Zombie took damage: 299 from ScopeBPlayer(Clone) at (238.00, 0.08, 181.70)
+Zombie took damage: 1 from ScopeBPlayer(Clone) at (296.67, 0.08, 221.69)
+Zombie took damage: 59 from ScopeBPlayer(Clone) at (296.67, 0.08, 221.69)
+Zombie took damage: 1 from ScopeBPlayer(Clone) at (296.40, 0.08, 268.70)
+Zombie took damage: 299 from ScopeBPlayer(Clone) at (296.40, 0.08, 268.70)
+Zombie took damage: 1 from ScopeBPlayer(Clone) at (212.00, 0.08, 181.70)
+Zombie took damage: 1199 from ScopeBPlayer(Clone) at (212.00, 0.08, 181.70)
+MODEL LIFECYCLE Walker sameInstance=53629:256 peakParticles=288
+MODEL LIFECYCLE Runner sameInstance=53798:256 peakParticles=288
+MODEL LIFECYCLE Tank sameInstance=53949:256 peakParticles=288
+MODEL LIFECYCLE RifleCarrier sameInstance=54100:256 peakParticles=288
+MODEL LIFECYCLE ShotgunCarrier sameInstance=54251:256 peakParticles=288
+MODEL LIFECYCLE BossBrute sameInstance=54402:256 peakParticles=288
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

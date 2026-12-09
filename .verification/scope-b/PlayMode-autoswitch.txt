@@ -1,0 +1,10 @@
+Discovered tree: 8 cases
+BaselineCombatTests.PlayerInput_UnpairedKeyboardActivity_AutoSwitchesFromGamepad Passed 
+
+BaselineCombatTests Passed 
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Passed 
+
+3D_TopDownShooter Passed 
+
+Result: Passed passed: 1 failed: 0 skipped: 0

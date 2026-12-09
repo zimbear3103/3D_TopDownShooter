@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &6190456728883015753
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3186400148902723353, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_Name
+      value: BossBrute
+      objectReference: {fileID: 0}
+    - target: {fileID: 1646963875381551904, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1646963875381551904, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1646963875381551904, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6738212907535058371, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_zombieData
+      value:
+      objectReference: {fileID: 11400000, guid: fed1c0c323804310a3aed97274910f19, type: 2}
+    - target: {fileID: 4621353867707274801, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_Speed
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4224263752416950735, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 4224263752416950735, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 4224263752416950735, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 333876921758565809, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_animationReferenceScale
+      value: 0.06666667
+      objectReference: {fileID: 0}
+    - target: {fileID: 4621353867707274801, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_Radius
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3738160201020478441, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_Radius
+      value: 0.4095
+      objectReference: {fileID: 0}
+    - target: {fileID: 3738160201020478441, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_Height
+      value: 2.517281
+      objectReference: {fileID: 0}
+    - target: {fileID: 3738160201020478441, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_Center.y
+      value: 1.226271
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_Mesh
+      value:
+      objectReference: {fileID: 4300000, guid: bba9210d112548c4f80f084f401dce9d, type: 2}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: -0.12500012
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: -0.030330598
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 1.0200003
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 1.1450005
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 1.1450005
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778142668883967534, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value:
+      objectReference: {fileID: 2100000, guid: fc755e92d041af14dadee646a00c6e2b, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3186400148902723353, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2153213953655997922}
+  m_SourcePrefab: {fileID: 100100000, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+--- !u!1 &5788600391645260487 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3186400148902723353, guid: abfba03f435abbc47a2d28f3f68e1296, type: 3}
+  m_PrefabInstance: {fileID: 6190456728883015753}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2153213953655997922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5788600391645260487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 283ebc2fd5ad438f9263ea9d29a794ee, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: ZombieWar.PlayerCore::BossAoEController
+  m_radius: 3
+  m_windUpDuration: 1.2
+  m_cooldown: 6
+  m_damage: 25
+  m_telegraphPrefab: {fileID: 4913670526178039011, guid: d5582901afc54e8389652182bb1d23ad, type: 3}

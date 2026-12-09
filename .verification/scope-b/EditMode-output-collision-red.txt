@@ -1,0 +1,22 @@
+Discovered tree: 6 cases
+ScopeBTestRunnerCaptureTests.Run_DirtyOwnedScene_RejectsBeforeSessionOrOutput Passed 
+
+ScopeBTestRunnerCaptureTests.Run_ExistingXml_PreservesSentinelAndState Failed   Expected: String containing "XML"
+  But was:  "Mode must be EditMode or PlayMode."
+
+at ScopeBTestRunnerCaptureTests.Run_ExistingXml_PreservesSentinelAndState () [0x00089] in F:\3D_TopDownShooter\Assets\Tests\EditMode\ScopeBTestRunnerCaptureTests.cs:23
+
+ScopeBTestRunnerCaptureTests.Run_InvalidMode_PreservesSessionOutputAndOptions Passed 
+
+ScopeBTestRunnerCaptureTests.Run_XmlTextPath_RejectsBeforeStateMutation Failed   Expected: String containing ".txt"
+  But was:  "Mode must be EditMode or PlayMode."
+
+at ScopeBTestRunnerCaptureTests.Run_XmlTextPath_RejectsBeforeStateMutation () [0x0006b] in F:\3D_TopDownShooter\Assets\Tests\EditMode\ScopeBTestRunnerCaptureTests.cs:41
+
+ScopeBTestRunnerCaptureTests Failed(Child) One or more child tests had errors
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll Failed(Child) One or more child tests had errors
+
+3D_TopDownShooter Failed(Child) One or more child tests had errors
+
+Result: Failed(Child) passed: 2 failed: 2 skipped: 0

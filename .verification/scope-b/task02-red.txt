@@ -1,0 +1,17 @@
+Discovered tree: 10 cases
+Editor options: originalEnabled=True originalFlags=3 runEnabled=True runFlags=2
+AmmoInventoryTests.OwnedWeapon_ReserveApi_IsAvailable Failed   HasWeapon API is missing
+  Expected: not null
+  But was:  null
+
+at AmmoInventoryTests+<OwnedWeapon_ReserveApi_IsAvailable>d__0.MoveNext () [0x00080] in F:\3D_TopDownShooter\Assets\Tests\PlayMode\AmmoInventoryTests.cs:15
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+
+AmmoInventoryTests Failed(Child) One or more child tests had errors
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll Failed(Child) One or more child tests had errors
+
+3D_TopDownShooter Failed(Child) One or more child tests had errors
+
+Result: Failed(Child) passed: 0 failed: 1 skipped: 0
+Restored Editor options: enabled=True flags=3

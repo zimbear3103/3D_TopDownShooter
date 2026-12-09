@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="0" result="Passed" total="0" passed="0" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 06:04:31Z" end-time="2026-11-17 06:04:31Z" duration="3.63E-05">
+  <test-suite type="TestSuite" id="1021" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="0" result="Passed" start-time="2026-11-17 06:04:31Z" end-time="2026-11-17 06:04:31Z" duration="0.000036" total="0" passed="0" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="0" />
+    </properties>
+  </test-suite>
+</test-run>

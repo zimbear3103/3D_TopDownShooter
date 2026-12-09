@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-17 06:35:46Z" end-time="2026-11-17 06:35:47Z" duration="1.5756945">
+  <test-suite type="TestSuite" id="1000" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-17 06:35:46Z" end-time="2026-11-17 06:35:47Z" duration="1.575695" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1015" name="ZombieWar.EditMode.Tests.dll" fullname="F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-17 06:35:46Z" end-time="2026-11-17 06:35:47Z" duration="1.474237" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1011" name="InputSchemeTests" fullname="InputSchemeTests" classname="InputSchemeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-17 06:35:46Z" end-time="2026-11-17 06:35:47Z" duration="0.521176" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1012" name="KeyboardBindings_HaveKeyboardGroup" fullname="InputSchemeTests.KeyboardBindings_HaveKeyboardGroup" methodname="KeyboardBindings_HaveKeyboardGroup" classname="InputSchemeTests" runstate="Runnable" seed="100205189" result="Passed" start-time="2026-11-17 06:35:46Z" end-time="2026-11-17 06:35:47Z" duration="0.404414" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1013" name="SettingsEventTests" fullname="SettingsEventTests" classname="SettingsEventTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-17 06:35:47Z" end-time="2026-11-17 06:35:47Z" duration="0.949472" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1014" name="ToggleEvents_Prefab_PreserveTargetsAndVoidArguments" fullname="SettingsEventTests.ToggleEvents_Prefab_PreserveTargetsAndVoidArguments" methodname="ToggleEvents_Prefab_PreserveTargetsAndVoidArguments" classname="SettingsEventTests" runstate="Runnable" seed="340315944" result="Passed" start-time="2026-11-17 06:35:47Z" end-time="2026-11-17 06:35:47Z" duration="0.946966" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

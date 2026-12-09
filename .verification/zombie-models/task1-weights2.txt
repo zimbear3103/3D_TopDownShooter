@@ -1,0 +1,15 @@
+Discovered tree: 52 cases
+ZombieModelAssetTests.Tank_Rebake_PreservesAssetAndBindPose Failed   Weight, influence 0
+  Expected: 0.811450362f
+  But was:  0.811450243f
+
+at ZombieModelAssetTests.AssertBody (UnityEngine.Mesh body, UnityEngine.Mesh combined) [0x0017d] in F:\3D_TopDownShooter\.zmodelqa\Assets\Tests\EditMode\ZombieModelAssetTests.cs:82
+at ZombieModelAssetTests.Tank_Rebake_PreservesAssetAndBindPose () [0x0010d] in F:\3D_TopDownShooter\.zmodelqa\Assets\Tests\EditMode\ZombieModelAssetTests.cs:36
+
+ZombieModelAssetTests Failed(Child) One or more child tests had errors
+
+F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll Failed(Child) One or more child tests had errors
+
+3D_TopDownShooter Failed(Child) One or more child tests had errors
+
+Result: Failed(Child) passed: 0 failed: 1 skipped: 0

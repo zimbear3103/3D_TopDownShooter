@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 13:29:53Z" end-time="2026-12-01 13:30:31Z" duration="38.0695775">
+  <test-suite type="TestSuite" id="1138" name="3D_TopDownShooter" fullname="3D_TopDownShooter" runstate="Runnable" testcasecount="113" result="Failed" site="Child" start-time="2026-12-01 13:29:53Z" end-time="2026-12-01 13:30:31Z" duration="38.069578" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1137" name="ZombieWar.PlayMode.Tests.dll" fullname="F:/3D_TopDownShooter/.zmodelqa/Library/ScriptAssemblies/ZombieWar.PlayMode.Tests.dll" runstate="Runnable" testcasecount="113" result="Failed" site="Child" start-time="2026-12-01 13:29:53Z" end-time="2026-12-01 13:30:31Z" duration="38.040947" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="11928" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1041" name="BruteMotionCapture" fullname="BruteMotionCapture" classname="BruteMotionCapture" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-01 13:29:53Z" end-time="2026-12-01 13:30:31Z" duration="38.037262" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1042" name="RecordBossChaseStompAndDying" fullname="BruteMotionCapture.RecordBossChaseStompAndDying" methodname="RecordBossChaseStompAndDying" classname="BruteMotionCapture" runstate="Runnable" seed="694572995" result="Failed" start-time="2026-12-01 13:29:53Z" end-time="2026-12-01 13:30:31Z" duration="38.012667" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="120000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Skinned geometry escaped the culling bounds.
+  Expected: less than 0.0199999996f
+  But was:  0.530944824f
+]]></message>
+            <stack-trace><![CDATA[at BruteMotionCapture+<RecordBossChaseStompAndDying>d__0.MoveNext () [0x006f1] in F:\3D_TopDownShooter\.zmodelqa\Assets\Tests\PlayMode\BruteMotionCapture.cs:125
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0004e] in .\Library\PackageCache\com.unity.test-framework@7a3849e09bd0\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[[UserProfile] called LoadGameData
+[UserProfile] called Start
+[UserProfile] called LoadGameData
+[UIScaler] Adjust Scaler ratio = 1.333333  width = 640  height = 480  MatchWidthOrHeight = 1
+Zombie took damage: 1200 from ScopeBPlayer(Clone) at (255.84, 1.30, 236.73)
+Saving results to: C:/Users/kiend/AppData/LocalLow/DefaultCompany/3D_TopDownShooter\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

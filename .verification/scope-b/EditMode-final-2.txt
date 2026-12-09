@@ -1,0 +1,14 @@
+Discovered tree: 2 cases
+InputSchemeTests.KeyboardBindings_HaveKeyboardGroup Passed 
+
+InputSchemeTests Passed 
+
+SettingsEventTests.ToggleEvents_Prefab_PreserveTargetsAndVoidArguments Passed 
+
+SettingsEventTests Passed 
+
+F:/3D_TopDownShooter/Library/ScriptAssemblies/ZombieWar.EditMode.Tests.dll Passed 
+
+3D_TopDownShooter Passed 
+
+Result: Passed passed: 2 failed: 0 skipped: 0
